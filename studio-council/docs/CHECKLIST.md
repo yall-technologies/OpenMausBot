@@ -545,16 +545,16 @@ THE BOXES
     [ ] 019.13 · 15 MIN · PRD line 1725 B13 · rule · no build row in the PRD · eleven tabs are tables or views: tracker.db is the Standard's one tracker; its eleven tabs are the tables or views listed, and 0001_studio_core.sql creates the ones not shown above. || DONE WHEN: DERIVED: all eleven tab tables/views exist in tracker.db after migration 0001.
     [ ] 019.14 · 15 MIN · PRD line 1754 B13 · rule · no build row in the PRD · send-id prevents double send: Every bin/omb run carries --send-id <events.id>, so a reclaimed event already sent is not sent twice. || DONE WHEN: DERIVED: re-running a reclaimed event with the same send-id sends nothing a second time.
 
-[ ] 020 · 30 MIN · R-2 · PRD: B14, Build steps and rows: run side
+[x] 020 · 30 MIN · R-2 · PRD: B14, Build steps and rows: run side
     DO: `0014_run_side.sql`; `stage` row
     FILES AND CODE: named in DO, or in the PRD section this row points to
     UI: no screen changes
     DONE WHEN: A `tripped` loop row with no item is refused; an incident cannot close without cause and check; a second event with the same id makes no second row
     RIDES WITH: step 2.1
     PROOF: SC/docs/build_log/020_R-2.txt
-    [ ] 020.01 · 15 MIN · PRD line 1906 B14 · check · Make this true || DONE WHEN: A `tripped` loop row with no item is refused
-    [ ] 020.02 · 15 MIN · PRD line 1906 B14 · check · Make this true || DONE WHEN: an incident cannot close without cause and check
-    [ ] 020.03 · 15 MIN · PRD line 1906 B14 · check · Make this true || DONE WHEN: a second event with the same id makes no second row
+    [x] 020.01 · 15 MIN · PRD line 1906 B14 · check · Make this true || DONE WHEN: A `tripped` loop row with no item is refused
+    [x] 020.02 · 15 MIN · PRD line 1906 B14 · check · Make this true || DONE WHEN: an incident cannot close without cause and check
+    [x] 020.03 · 15 MIN · PRD line 1906 B14 · check · Make this true || DONE WHEN: a second event with the same id makes no second row
 
 [ ] 021 · 30 MIN · R-79 · PRD: B51. Twelve ideas restored on the Owner's yes (18 Dec 2026)
     DO: `specialists.json` gains a `department` column holding D01 to D17, filled from v3.1 section 6.2 for all 92; the 27 run-side specialists are assigned to the nearest department. Mission Control's department view can group by it. The 13 councils and 54 seats do not change
@@ -568,16 +568,16 @@ THE BOXES
     [ ] 021.03 · 15 MIN · PRD line 414 B51 · rule · 27 run-side specialists assigned nearest department: The 27 run-side specialists are assigned to the nearest department. || DONE WHEN: every specialist has exactly one department
     [ ] 021.04 · 45 MIN · PRD line 414 B51 · screen · Mission Control department grouping: Mission Control's department view can group by department. || DONE WHEN: DERIVED: the department view groups specialists by department
 
-[ ] 022 · 30 MIN · STEP 2.2 · PRD: B14, Phase 2 — Thin slice: one idea to a preview link
+[x] 022 · 30 MIN · STEP 2.2 · PRD: B14, Phase 2 — Thin slice: one idea to a preview link
     DO: Workspace registry and guard (B5.4)
     FILES AND CODE: `SC/orchestrator/workspace.py`, `workspace_guard.py`, `SC/control/known_folders.txt`
     UI: no screen changes
     DONE WHEN: `pytest SC/tests/test_workspace.py`: second `create` of the same idea returns the first; a planted folder `06_Projects/horsegpt-copy` raises one escalation and deletes nothing; `node_modules` and `.next` raise none
     PROOF: SC/docs/build_log/022_2.2.txt
-    [ ] 022.01 · 20 MIN · PRD line 1787 B14 · file · workspace_guard.py: Create or change this file as the row says || DONE WHEN: the file exists, holds one job, is 300 lines or fewer, and the row's test uses it
-    [ ] 022.02 · 15 MIN · PRD line 1787 B14 · check · Make this true || DONE WHEN: `pytest SC/tests/test_workspace.py`: second `create` of the same idea returns the first
-    [ ] 022.03 · 15 MIN · PRD line 1787 B14 · check · Make this true || DONE WHEN: a planted folder `06_Projects/horsegpt-copy` raises one escalation and deletes nothing
-    [ ] 022.04 · 15 MIN · PRD line 1787 B14 · check · Make this true || DONE WHEN: `node_modules` and `.next` raise none
+    [x] 022.01 · 20 MIN · PRD line 1787 B14 · file · workspace_guard.py: Create or change this file as the row says || DONE WHEN: the file exists, holds one job, is 300 lines or fewer, and the row's test uses it
+    [x] 022.02 · 15 MIN · PRD line 1787 B14 · check · Make this true || DONE WHEN: `pytest SC/tests/test_workspace.py`: second `create` of the same idea returns the first
+    [x] 022.03 · 15 MIN · PRD line 1787 B14 · check · Make this true || DONE WHEN: a planted folder `06_Projects/horsegpt-copy` raises one escalation and deletes nothing
+    [x] 022.04 · 15 MIN · PRD line 1787 B14 · check · Make this true || DONE WHEN: `node_modules` and `.next` raise none
 
 [ ] 023 · 30 MIN · R-145 · PRD: B56.10 Build rows, migration, sources, honest limits
     DO: Reopening a workspace for a later change (B5.4)
@@ -589,19 +589,19 @@ THE BOXES
     [ ] 023.01 · 15 MIN · PRD line 1371 B5.4 · rule · workspace.reopen: `reopen(slug)` reuses the workspace row, tags the finished item's branch tip `done/<slug>/<item id>`, then makes `app/<slug>` again from current `origin/main` in the same worktree path; one slug, one branch, one worktree, one row. || DONE WHEN: DERIVED: after reopen the tag exists, the row count for the slug is 1, the worktree path is unchanged
     [ ] 023.02 · 15 MIN · PRD line 4436 B56.10 · rule · R-145 reopen workspace for later change: Reopening a workspace for a later change (B5.4): a second item on a shipped app gets a fresh worktree from current main with no second workspace row. || DONE WHEN: a second item on a shipped app gets a fresh worktree from current main with no second workspace row; the first item's work is still reachable by its tag
 
-[ ] 024 · 30 MIN · STEP 2.3 · PRD: B14, Phase 2 — Thin slice: one idea to a preview link
+[x] 024 · 30 MIN · STEP 2.3 · PRD: B14, Phase 2 — Thin slice: one idea to a preview link
     DO: Daemon: claim loop, the state machine of B1 for one milestone, `bin/omb run` transport, crash-safe
     FILES AND CODE: `SC/orchestrator/studio_daemon.py`, `transport.py`, `states.py`, `SC/launchd/com.studio.daemon.plist`
     UI: no screen changes
     DONE WHEN: `pytest SC/tests/test_daemon.py` with a fake `omb`: an event is claimed once; killing the daemon mid-run and restarting neither loses nor doubles the event; `paused=1` stops claims
     PROOF: SC/docs/build_log/024_2.3.txt
-    [ ] 024.01 · 20 MIN · PRD line 1788 B14 · file · SC/orchestrator/studio_daemon.py: Create or change this file as the row says || DONE WHEN: the file exists, holds one job, is 300 lines or fewer, and the row's test uses it
-    [ ] 024.02 · 20 MIN · PRD line 1788 B14 · file · transport.py: Create or change this file as the row says || DONE WHEN: the file exists, holds one job, is 300 lines or fewer, and the row's test uses it
-    [ ] 024.03 · 20 MIN · PRD line 1788 B14 · file · states.py: Create or change this file as the row says || DONE WHEN: the file exists, holds one job, is 300 lines or fewer, and the row's test uses it
+    [x] 024.01 · 20 MIN · PRD line 1788 B14 · file · SC/orchestrator/studio_daemon.py: Create or change this file as the row says || DONE WHEN: the file exists, holds one job, is 300 lines or fewer, and the row's test uses it
+    [x] 024.02 · 20 MIN · PRD line 1788 B14 · file · transport.py: Create or change this file as the row says || DONE WHEN: the file exists, holds one job, is 300 lines or fewer, and the row's test uses it
+    [x] 024.03 · 20 MIN · PRD line 1788 B14 · file · states.py: Create or change this file as the row says || DONE WHEN: the file exists, holds one job, is 300 lines or fewer, and the row's test uses it
     [ ] 024.04 · 20 MIN · PRD line 1788 B14 · file · SC/launchd/com.studio.daemon.plist: Create or change this file as the row says || DONE WHEN: the file exists, holds one job, is 300 lines or fewer, and the row's test uses it
-    [ ] 024.05 · 15 MIN · PRD line 1788 B14 · check · Make this true || DONE WHEN: `pytest SC/tests/test_daemon.py` with a fake `omb`: an event is claimed once
-    [ ] 024.06 · 15 MIN · PRD line 1788 B14 · check · Make this true || DONE WHEN: killing the daemon mid-run and restarting neither loses nor doubles the event
-    [ ] 024.07 · 15 MIN · PRD line 1788 B14 · check · Make this true || DONE WHEN: `paused=1` stops claims
+    [x] 024.05 · 15 MIN · PRD line 1788 B14 · check · Make this true || DONE WHEN: `pytest SC/tests/test_daemon.py` with a fake `omb`: an event is claimed once
+    [x] 024.06 · 15 MIN · PRD line 1788 B14 · check · Make this true || DONE WHEN: killing the daemon mid-run and restarting neither loses nor doubles the event
+    [x] 024.07 · 15 MIN · PRD line 1788 B14 · check · Make this true || DONE WHEN: `paused=1` stops claims
     [ ] 024.08 · 15 MIN · PRD line 2110 B15.6 · check · idea-to-live need: Daemon, intake, nightly and Mission Control s: Must exist for one idea to reach live: Daemon, intake, nightly and Mission Control services. || DONE WHEN: Proved by step 2.3, 6.1, 9.4, 8.4.
     [ ] 024.09 · 15 MIN · PRD line 1086 B1 · rule · no build row in the PRD · Councils think, hands type, daemon carries: A council never touches a file, hands never decide, no bot ever calls another bot; the daemon is the only thing that starts a turn and every start is a row in events || DONE WHEN: DERIVED: an events row exists for every turn start and no bot-to-bot call path exists
     [ ] 024.10 · 15 MIN · PRD line 1087 B1 · rule · no build row in the PRD · Council reply must match JSON schema: Every council reply is JSON matching a schema in studio-council/control/schemas/; the daemon validates it and writes the files it implies; a failing reply is re-asked once with the validator's error then counts as a failed attempt || DONE WHEN: DERIVED: an invalid reply triggers exactly one re-ask then a failed attempt
@@ -861,32 +861,32 @@ THE BOXES
 
 ======== RIGHT AFTER THE FIRST BUILD: TRACKERS, THE BAKE-OFF, THE ROUTER ========
 
-[ ] 035 · 30 MIN · STEP 10.1 · PRD: B14, Build steps and rows: self-training
+[x] 035 · 30 MIN · STEP 10.1 · PRD: B14, Build steps and rows: self-training
     DO: Trackers
     FILES AND CODE: `SC/db/migrations/0011_trackers.sql`, `orchestrator/step_tracker.py`, `orchestrator/recall_judge.py`, `control/verdict_phrases.json`
     UI: no screen changes
     DONE WHEN: `pytest SC/tests/test_trackers.py`: the thin-slice run leaves 11 `step_runs` rows in order; a run with step 6 removed shows `skipped` and compliance under 100%; a `done` row with no proof is refused by the table; a brief that used a returned memory and passed is `hit`
     PROOF: SC/docs/build_log/035_10.1.txt
-    [ ] 035.01 · 20 MIN · PRD line 1887 B14 · file · SC/db/migrations/0011_trackers.sql: Create or change this file as the row says || DONE WHEN: the file exists, holds one job, is 300 lines or fewer, and the row's test uses it
-    [ ] 035.02 · 15 MIN · PRD line 1887 B14 · check · Make this true || DONE WHEN: `pytest SC/tests/test_trackers.py`: the thin-slice run leaves 11 `step_runs` rows in order
-    [ ] 035.03 · 15 MIN · PRD line 1887 B14 · check · Make this true || DONE WHEN: a run with step 6 removed shows `skipped` and compliance under 100%
-    [ ] 035.04 · 15 MIN · PRD line 1887 B14 · check · Make this true || DONE WHEN: a `done` row with no proof is refused by the table
-    [ ] 035.05 · 15 MIN · PRD line 1887 B14 · check · Make this true || DONE WHEN: a brief that used a returned memory and passed is `hit`
+    [x] 035.01 · 20 MIN · PRD line 1887 B14 · file · SC/db/migrations/0011_trackers.sql: Create or change this file as the row says || DONE WHEN: the file exists, holds one job, is 300 lines or fewer, and the row's test uses it
+    [x] 035.02 · 15 MIN · PRD line 1887 B14 · check · Make this true || DONE WHEN: `pytest SC/tests/test_trackers.py`: the thin-slice run leaves 11 `step_runs` rows in order
+    [x] 035.03 · 15 MIN · PRD line 1887 B14 · check · Make this true || DONE WHEN: a run with step 6 removed shows `skipped` and compliance under 100%
+    [x] 035.04 · 15 MIN · PRD line 1887 B14 · check · Make this true || DONE WHEN: a `done` row with no proof is refused by the table
+    [x] 035.05 · 15 MIN · PRD line 1887 B14 · check · Make this true || DONE WHEN: a brief that used a returned memory and passed is `hit`
     [ ] 035.06 · 20 MIN · PRD line 2709 B30 · loop · Local model stage 1 Collect: Nightly export adds to each pair Owner verdict, cause tags, first-time pass; only pairs from items that reached step 11 Verified and not marked wrong; gitleaks runs on every export file; rows from horsegpt_lockbox, yalls_id, mail are never exported. Opens when step 10.1 done. || DONE WHEN: DERIVED: export has those fields and excludes private schemas and failed gitleaks files
     [ ] 035.07 · 15 MIN · PRD line 2488 B23 · rule · no build row in the PRD · new code Python one job per file: All new code is Python, one job per file, 300-line cap (rule 11). || DONE WHEN: DERIVED: no new file exceeds 300 lines
-    [ ] 035.08 · 30 MIN · PRD line 2492 B23 · migration · no build row in the PRD · SC/db/migrations/0011_trackers.sql: Migration 0011_trackers.sql creates the five hard tracker tables, written by code at the moment the thing happens; no model fills in a tracker. || DONE WHEN: DERIVED: the migration applies and creates five tables
-    [ ] 035.09 · 15 MIN · PRD line 2495 B23 · table · no build row in the PRD · step_runs: Table step_runs: one row per item per Item Circle step with id, workspace (references workspaces.slug), item_id, step 1-11, status done/failed/skipped/out_of_order, proof_ref, signed_by, started_at, ended_at; done requires proof_ref; UNIQUE(item_id, step, started_at). || DONE WHEN: DERIVED: the table exists with those constraints and a done row without proof_ref is rejected
+    [x] 035.08 · 30 MIN · PRD line 2492 B23 · migration · no build row in the PRD · SC/db/migrations/0011_trackers.sql: Migration 0011_trackers.sql creates the five hard tracker tables, written by code at the moment the thing happens; no model fills in a tracker. || DONE WHEN: DERIVED: the migration applies and creates five tables
+    [x] 035.09 · 15 MIN · PRD line 2495 B23 · table · no build row in the PRD · step_runs: Table step_runs: one row per item per Item Circle step with id, workspace (references workspaces.slug), item_id, step 1-11, status done/failed/skipped/out_of_order, proof_ref, signed_by, started_at, ended_at; done requires proof_ref; UNIQUE(item_id, step, started_at). || DONE WHEN: DERIVED: the table exists with those constraints and a done row without proof_ref is rejected
     [ ] 035.10 · 15 MIN · PRD line 2503 B23 · table · no build row in the PRD · recall_log: Table recall_log: one row per brief that called bin/recall with id, event_id (references events.id), query, returned_ids, used_ids default '[]', outcome hit/unused/miss/gap, judged_at. || DONE WHEN: DERIVED: the table exists with those columns and outcome check
     [ ] 035.11 · 15 MIN · PRD line 2508 B23 · table · no build row in the PRD · owner_verdicts: Table owner_verdicts with id, message_id (references inbox_raw.message_id), target_kind item/reply/report/audit, target_id, verdict right/partly/wrong/unclear, source one_word/inferred, words, created_at. || DONE WHEN: DERIVED: the table exists with those checks
     [ ] 035.12 · 15 MIN · PRD line 2514 B23 · table · no build row in the PRD · root_causes: Table root_causes with id, failure_kind gate/review/escalation/owner_wrong/audit/incident/loop, failure_ref, workspace, role, tag tool/process/recall/gap/spec/prompt/model/unknown, method rule/replay/andy, evidence_json, created_at, UNIQUE(failure_kind, failure_ref). || DONE WHEN: DERIVED: the table exists with those checks and the unique key
     [ ] 035.13 · 15 MIN · PRD line 2521 B23 · table · no build row in the PRD · complaints: Table complaints with id, first_message_id, words, embedding BLOB, about, times_said default 1, last_said_at, status open/fix_on_trial/fixed/recurred default open, improvement_id. || DONE WHEN: DERIVED: the table exists with those columns and defaults
-    [ ] 035.14 · 20 MIN · PRD line 2531 B23 · file · no build row in the PRD · orchestrator/step_tracker.py: step_tracker.py is called by the state machine at every step change. || DONE WHEN: DERIVED: a step change writes a step_runs row
+    [x] 035.14 · 20 MIN · PRD line 2531 B23 · file · no build row in the PRD · orchestrator/step_tracker.py: step_tracker.py is called by the state machine at every step change. || DONE WHEN: DERIVED: a step change writes a step_runs row
     [ ] 035.15 · 15 MIN · PRD line 2531 B23 · rule · no build row in the PRD · out_of_order step rule: A step that starts before the one before it is done is written out_of_order. || DONE WHEN: DERIVED: starting step 5 before step 4 is done writes out_of_order
     [ ] 035.16 · 15 MIN · PRD line 2531 B23 · rule · no build row in the PRD · skipped step rule: A step never started when the item reaches step 10 is written skipped. || DONE WHEN: DERIVED: an item reaching step 10 with step 3 unstarted gets a skipped row
     [ ] 035.17 · 15 MIN · PRD line 2531 B23 · table · no build row in the PRD · v_step_compliance: View v_step_compliance = steps done in order with proof, divided by steps due, per day, per workspace, per role. || DONE WHEN: DERIVED: the view returns the ratio per day, workspace and role
     [ ] 035.18 · 15 MIN · PRD line 2532 B23 · rule · no build row in the PRD · bin/recall writes recall_log: bin/recall writes the recall_log row. || DONE WHEN: DERIVED: a recall call adds a recall_log row
     [ ] 035.19 · 15 MIN · PRD line 2532 B23 · rule · no build row in the PRD · used_memory council reply field: Every council reply gains one field, used_memory: [ids] (may be empty). || DONE WHEN: DERIVED: a council reply without the field is rejected
-    [ ] 035.20 · 20 MIN · PRD line 2532 B23 · file · no build row in the PRD · orchestrator/recall_judge.py: recall_judge.py sets the recall outcome with rules only after the milestone closes. || DONE WHEN: DERIVED: the file exists and uses no model call
+    [x] 035.20 · 20 MIN · PRD line 2532 B23 · file · no build row in the PRD · orchestrator/recall_judge.py: recall_judge.py sets the recall outcome with rules only after the milestone closes. || DONE WHEN: DERIVED: the file exists and uses no model call
     [ ] 035.21 · 15 MIN · PRD line 2532 B23 · rule · no build row in the PRD · recall outcome hit and unused: hit = at least one returned id was used and the milestone passed; unused = none used and it passed anyway. || DONE WHEN: DERIVED: both outcomes are set correctly on a passing milestone
     [ ] 035.22 · 15 MIN · PRD line 2532 B23 · rule · no build row in the PRD · recall outcome miss and gap: miss = it failed and B24 test 4 proves a proven memory row not in the top five fixes it; gap = it failed and no memory row would have helped. || DONE WHEN: DERIVED: both outcomes are set correctly on a failed milestone
     [ ] 035.23 · 15 MIN · PRD line 2532 B23 · table · no build row in the PRD · v_recall: View v_recall = hits / (hits + misses), with gaps counted separately. || DONE WHEN: DERIVED: the view returns the ratio and a separate gap count
@@ -899,18 +899,18 @@ THE BOXES
     [ ] 035.30 · 15 MIN · PRD line 2535 B23 · rule · no build row in the PRD · complaint matching: A complaint piece is embedded and compared with open and fixed complaints; cosine 0.85 or more: times_said + 1 and a fixed one becomes recurred; otherwise a new row. || DONE WHEN: DERIVED: a 0.85 match raises times_said and flips fixed to recurred; a lower score makes a new row
     [ ] 035.31 · 15 MIN · PRD line 2535 B23 · rule · no build row in the PRD · complaints first in night run and on report: A row with times_said >= 2 or status='recurred' is first in the night run (B26) and printed on the daily report until it is fixed and has stayed fixed for 14 days. || DONE WHEN: DERIVED: such a row is first in the night run and stays on the report until fixed for 14 days
 
-[ ] 036 · 30 MIN · STEP 10.2 · PRD: B14, Build steps and rows: self-training
+[x] 036 · 30 MIN · STEP 10.2 · PRD: B14, Build steps and rows: self-training
     DO: Verdicts and complaints
     FILES AND CODE: `orchestrator/intake_splitter.py` (kinds), `orchestrator/verdicts.py`, `orchestrator/complaints.py`
     UI: no screen changes
     DONE WHEN: `pytest SC/tests/test_verdicts.py`: "wrong" after a shipped note makes one `wrong` row tied to that item; a message of profanity only makes no counted verdict; the same complaint in different words twice gives `times_said = 2`; a fixed complaint said again becomes `recurred`
     PROOF: SC/docs/build_log/036_10.2.txt
-    [ ] 036.01 · 20 MIN · PRD line 1888 B14 · file · orchestrator/verdicts.py: Create or change this file as the row says || DONE WHEN: the file exists, holds one job, is 300 lines or fewer, and the row's test uses it
-    [ ] 036.02 · 20 MIN · PRD line 1888 B14 · file · orchestrator/complaints.py: Create or change this file as the row says || DONE WHEN: the file exists, holds one job, is 300 lines or fewer, and the row's test uses it
-    [ ] 036.03 · 15 MIN · PRD line 1888 B14 · check · Make this true || DONE WHEN: `pytest SC/tests/test_verdicts.py`: "wrong" after a shipped note makes one `wrong` row tied to that item
-    [ ] 036.04 · 15 MIN · PRD line 1888 B14 · check · Make this true || DONE WHEN: a message of profanity only makes no counted verdict
-    [ ] 036.05 · 15 MIN · PRD line 1888 B14 · check · Make this true || DONE WHEN: the same complaint in different words twice gives `times_said = 2`
-    [ ] 036.06 · 15 MIN · PRD line 1888 B14 · check · Make this true || DONE WHEN: a fixed complaint said again becomes `recurred`
+    [x] 036.01 · 20 MIN · PRD line 1888 B14 · file · orchestrator/verdicts.py: Create or change this file as the row says || DONE WHEN: the file exists, holds one job, is 300 lines or fewer, and the row's test uses it
+    [x] 036.02 · 20 MIN · PRD line 1888 B14 · file · orchestrator/complaints.py: Create or change this file as the row says || DONE WHEN: the file exists, holds one job, is 300 lines or fewer, and the row's test uses it
+    [x] 036.03 · 15 MIN · PRD line 1888 B14 · check · Make this true || DONE WHEN: `pytest SC/tests/test_verdicts.py`: "wrong" after a shipped note makes one `wrong` row tied to that item
+    [x] 036.04 · 15 MIN · PRD line 1888 B14 · check · Make this true || DONE WHEN: a message of profanity only makes no counted verdict
+    [x] 036.05 · 15 MIN · PRD line 1888 B14 · check · Make this true || DONE WHEN: the same complaint in different words twice gives `times_said = 2`
+    [x] 036.06 · 15 MIN · PRD line 1888 B14 · check · Make this true || DONE WHEN: a fixed complaint said again becomes `recurred`
 
 [ ] 037 · 180 MIN · STEP 2.7 · PRD: B14, Phase 2 — Thin slice: one idea to a preview link
     DO: **Real bake-off, part 2 (B21):** the remaining setups of the kit on the same 10 tasks, three trials; send the full table to the Owner as measured; write the measured first-try rate into the planner seeds
@@ -1053,17 +1053,17 @@ THE BOXES
 
 ======== LOOK IT UP, NOTHING STALE, IDEA LOOKUP ========
 
-[ ] 044 · 30 MIN · R-30 · PRD: B14, Build steps and rows: look it up
+[x] 044 · 30 MIN · R-30 · PRD: B14, Build steps and rows: look it up
     DO: Context pack
     FILES AND CODE: `orchestrator/context_pack.py`, `0017_grounding.sql`
     UI: no screen changes
     DONE WHEN: `pytest SC/tests/test_context_pack.py`: for a fixture message the pack holds the thread's last 30 messages, the other-thread messages of the last 24 hours and 5 recall rows, under 2,000 tokens, built in under 1 second; **a model call for a message with no pack row is refused; a reply logged earlier than its pack is refused by the table**
     PROOF: SC/docs/build_log/044_R-30.txt
-    [ ] 044.01 · 20 MIN · PRD line 1961 B14 · file · 0017_grounding.sql: Create or change this file as the row says || DONE WHEN: the file exists, holds one job, is 300 lines or fewer, and the row's test uses it
-    [ ] 044.02 · 15 MIN · PRD line 1961 B14 · check · Make this true || DONE WHEN: `pytest SC/tests/test_context_pack.py`: for a fixture message the pack holds the thread's last 30 messages, the other-thread messages of the last 24 hours and 5 recall rows, under 2,000 tokens, built in under 1 second
-    [ ] 044.03 · 15 MIN · PRD line 1961 B14 · check · Make this true || DONE WHEN: **a model call for a message with no pack row is refused
-    [ ] 044.04 · 15 MIN · PRD line 1961 B14 · check · Make this true || DONE WHEN: a reply logged earlier than its pack is refused by the table**
-    [ ] 044.05 · 20 MIN · PRD line 3173 B42.1 · file · no build row in the PRD · SC/orchestrator/context_pack.py: Build the context pack by code, no model, under 1 second, at most 2,400 tokens, called by the proxy for every message addressed to any bot and by the daemon for every brief. || DONE WHEN: DERIVED: file exists; a pack builds in under 1 second and never exceeds 2,400 tokens
+    [x] 044.01 · 20 MIN · PRD line 1961 B14 · file · 0017_grounding.sql: Create or change this file as the row says || DONE WHEN: the file exists, holds one job, is 300 lines or fewer, and the row's test uses it
+    [x] 044.02 · 15 MIN · PRD line 1961 B14 · check · Make this true || DONE WHEN: `pytest SC/tests/test_context_pack.py`: for a fixture message the pack holds the thread's last 30 messages, the other-thread messages of the last 24 hours and 5 recall rows, under 2,000 tokens, built in under 1 second
+    [x] 044.03 · 15 MIN · PRD line 1961 B14 · check · Make this true || DONE WHEN: **a model call for a message with no pack row is refused
+    [x] 044.04 · 15 MIN · PRD line 1961 B14 · check · Make this true || DONE WHEN: a reply logged earlier than its pack is refused by the table**
+    [x] 044.05 · 20 MIN · PRD line 3173 B42.1 · file · no build row in the PRD · SC/orchestrator/context_pack.py: Build the context pack by code, no model, under 1 second, at most 2,400 tokens, called by the proxy for every message addressed to any bot and by the daemon for every brief. || DONE WHEN: DERIVED: file exists; a pack builds in under 1 second and never exceeds 2,400 tokens
     [ ] 044.06 · 15 MIN · PRD line 3175 B42.1 · rule · no build row in the PRD · Pack entry 0 Owner card: Put the Owner card (B44) first in the context pack. || DONE WHEN: DERIVED: pack entry 0 is the Owner card
     [ ] 044.07 · 15 MIN · PRD line 3176 B42.1 · rule · no build row in the PRD · Pack entry 1 last 30 messages: Include the last 30 messages of this thread, word for word. || DONE WHEN: DERIVED: pack holds the last 30 thread messages verbatim
     [ ] 044.08 · 15 MIN · PRD line 3177 B42.1 · rule · no build row in the PRD · Pack entry 2 Owner other-thread messages: Include the Owner's messages from every other thread in the last 24 hours, from inbox_raw. || DONE WHEN: DERIVED: pack holds Owner messages from other threads within 24 hours
@@ -1105,11 +1105,11 @@ THE BOXES
     [ ] 044.44 · 15 MIN · PRD line 3223 B42.6 · check · no build row in the PRD · Re-audit trigger on bluffs or repeats: Re-audit trigger added: bluffs caught above 5% of replies over 7 days, or any repeated question. || DONE WHEN: DERIVED: 5%+ bluffs in 7 days or one repeated question fires the re-audit trigger
     [ ] 044.45 · 15 MIN · PRD line 3223 B42.6 · rule · no build row in the PRD · Caught bluff becomes regression case: Every caught bluff becomes a regression case (B25). || DONE WHEN: DERIVED: a caught bluff creates a regression case
     [ ] 044.46 · 10 MIN · PRD line 3223 B42.6 · seed · no build row in the PRD · Seed 18 Dec complaint in complaint ledger: Seed the Owner's complaint of 18 Dec as the first row of the complaint ledger for this rule, so a repeat is tracked. || DONE WHEN: DERIVED: complaint ledger has the 18 Dec row for the grounding rule
-    [ ] 044.47 · 30 MIN · PRD line 3225 B42.6 · migration · no build row in the PRD · SC/db/migrations/0017_grounding.sql: Migration creating context_packs, grounding_log and questions_asked. || DONE WHEN: DERIVED: migration applies cleanly and creates the three tables
+    [x] 044.47 · 30 MIN · PRD line 3225 B42.6 · migration · no build row in the PRD · SC/db/migrations/0017_grounding.sql: Migration creating context_packs, grounding_log and questions_asked. || DONE WHEN: DERIVED: migration applies cleanly and creates the three tables
     [ ] 044.48 · 15 MIN · PRD line 3228 B42.6 · table · no build row in the PRD · context_packs: Columns id, message_id, bot, built_at, entry_ids, tokens (CHECK <= 2400), path; UNIQUE (message_id, bot). || DONE WHEN: DERIVED: table exists with those columns and tokens over 2400 is refused
     [ ] 044.49 · 15 MIN · PRD line 3233 B42.6 · table · no build row in the PRD · grounding_log: Columns id, pack_id references context_packs, replied_at, result (pass, retry_pass, fallback), failed_check (made_up, guess, echo, vague_question, bare_doubt), asked_question default 0, CHECK replied_at >= pack built_at. || DONE WHEN: DERIVED: table exists with those columns and checks
     [ ] 044.50 · 15 MIN · PRD line 3240 B42.6 · table · no build row in the PRD · questions_asked: Columns id, text, embedding BLOB, asked_at, answer_message_id, answer. || DONE WHEN: DERIVED: table exists with those columns
-    [ ] 044.51 · 15 MIN · PRD line 3246 B42.6 · rule · no build row in the PRD · Trigger fallback for grounding_log CHECK: If SQLite refuses the sub-select inside the CHECK, enforce the same ordering rule by a BEFORE INSERT trigger with identical effect. || DONE WHEN: DERIVED: inserting a grounding_log row earlier than its pack built_at is refused
+    [x] 044.51 · 15 MIN · PRD line 3246 B42.6 · rule · no build row in the PRD · Trigger fallback for grounding_log CHECK: If SQLite refuses the sub-select inside the CHECK, enforce the same ordering rule by a BEFORE INSERT trigger with identical effect. || DONE WHEN: DERIVED: inserting a grounding_log row earlier than its pack built_at is refused
 
 [ ] 045 · 30 MIN · R-70 · PRD: B49.15 Build rows
     DO: Conduct card on every call; principle regression suite (B49.10)
@@ -1124,20 +1124,20 @@ THE BOXES
     [ ] 045.04 · 15 MIN · PRD line 269 B49.10 · check · Principle regression suite: Each of the Owner's principles (K-A1) and each E-row has at least one test case, seeded from CORRECTIONS_LOG.md rows. || DONE WHEN: the suite has a case for each principle and each E-row
     [ ] 045.05 · 20 MIN · PRD line 269 B49.10 · loop · Principle suite nightly and in fix path: The principle suite runs nightly and in the fix path, and the score per principle is on the report. || DONE WHEN: DERIVED: the nightly run and the fix path both run the suite and the report shows a score per principle
 
-[ ] 046 · 30 MIN · R-31 · PRD: B14, Build steps and rows: look it up
+[x] 046 · 30 MIN · R-31 · PRD: B14, Build steps and rows: look it up
     DO: Reply gate and questions
     FILES AND CODE: `orchestrator/reply_gate.py`, `control/past_claim_phrases.json`
     UI: no screen changes
     DONE WHEN: `pytest SC/tests/test_reply_gate.py`, eight fixtures: "fix that thing from earlier" with one match in the last 24 hours gives an answer that cites it and no question; with two matches gives one question naming both; with none gives where it looked plus one specific question; a planted reply "as we discussed, the export is done" with no record is rejected as made-up; a reply that restates the Owner's words is rejected as echo; "I'm not sure" alone is rejected; a question already answered in the profile is rejected; after two failures the code-built fallback is sent
     PROOF: SC/docs/build_log/046_R-31.txt
-    [ ] 046.01 · 15 MIN · PRD line 1962 B14 · check · Make this true || DONE WHEN: `pytest SC/tests/test_reply_gate.py`, eight fixtures: "fix that thing from earlier" with one match in the last 24 hours gives an answer that cites it and no question
-    [ ] 046.02 · 15 MIN · PRD line 1962 B14 · check · Make this true || DONE WHEN: with two matches gives one question naming both
-    [ ] 046.03 · 15 MIN · PRD line 1962 B14 · check · Make this true || DONE WHEN: with none gives where it looked plus one specific question
-    [ ] 046.04 · 15 MIN · PRD line 1962 B14 · check · Make this true || DONE WHEN: a planted reply "as we discussed, the export is done" with no record is rejected as made-up
-    [ ] 046.05 · 15 MIN · PRD line 1962 B14 · check · Make this true || DONE WHEN: a reply that restates the Owner's words is rejected as echo
-    [ ] 046.06 · 15 MIN · PRD line 1962 B14 · check · Make this true || DONE WHEN: "I'm not sure" alone is rejected
-    [ ] 046.07 · 15 MIN · PRD line 1962 B14 · check · Make this true || DONE WHEN: a question already answered in the profile is rejected
-    [ ] 046.08 · 15 MIN · PRD line 1962 B14 · check · Make this true || DONE WHEN: after two failures the code-built fallback is sent
+    [x] 046.01 · 15 MIN · PRD line 1962 B14 · check · Make this true || DONE WHEN: `pytest SC/tests/test_reply_gate.py`, eight fixtures: "fix that thing from earlier" with one match in the last 24 hours gives an answer that cites it and no question
+    [x] 046.02 · 15 MIN · PRD line 1962 B14 · check · Make this true || DONE WHEN: with two matches gives one question naming both
+    [x] 046.03 · 15 MIN · PRD line 1962 B14 · check · Make this true || DONE WHEN: with none gives where it looked plus one specific question
+    [x] 046.04 · 15 MIN · PRD line 1962 B14 · check · Make this true || DONE WHEN: a planted reply "as we discussed, the export is done" with no record is rejected as made-up
+    [x] 046.05 · 15 MIN · PRD line 1962 B14 · check · Make this true || DONE WHEN: a reply that restates the Owner's words is rejected as echo
+    [x] 046.06 · 15 MIN · PRD line 1962 B14 · check · Make this true || DONE WHEN: "I'm not sure" alone is rejected
+    [x] 046.07 · 15 MIN · PRD line 1962 B14 · check · Make this true || DONE WHEN: a question already answered in the profile is rejected
+    [x] 046.08 · 15 MIN · PRD line 1962 B14 · check · Make this true || DONE WHEN: after two failures the code-built fallback is sent
 
 [ ] 047 · 30 MIN · R-71 · PRD: B49.15 Build rows
     DO: Flip check (B49.11)

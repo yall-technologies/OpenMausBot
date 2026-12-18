@@ -1,0 +1,8 @@
+022
+test_second_create_returns_the_first_and_copies_do_not_get_deleted (tests.test_workspace.WorkspaceTest.test_second_create_returns_the_first_and_copies_do_not_get_deleted) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.009s
+
+OK
+exit:0

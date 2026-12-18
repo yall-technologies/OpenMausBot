@@ -1,0 +1,8 @@
+046
+test_eight_fixtures (tests.test_reply_gate.ReplyGateTest.test_eight_fixtures) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+exit:0
