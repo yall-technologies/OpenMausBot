@@ -36,6 +36,15 @@ def main(argv: list[str] | None = None) -> int:
     serve.add_argument("--port", type=int, default=8811)
     copy = sub.add_parser("context-copy")
     copy.add_argument("--dest", required=True)
+    release = sub.add_parser("release")
+    release.add_argument("--health", required=True)
+    release.add_argument("--family", required=True)
+    release.add_argument("--small", required=True)
+    release.add_argument("--everyone", required=True)
+    release.add_argument("--at", required=True)
+    claim = sub.add_parser("claim-lane")
+    claim.add_argument("--slug", required=True)
+    claim.add_argument("--at", required=True)
     args = parser.parse_args(argv)
     if args.cmd == "serve":
         studio = _studio(args)
@@ -45,6 +54,21 @@ def main(argv: list[str] | None = None) -> int:
     studio = _studio(args)
     if args.cmd == "context-copy":
         studio.copy_context(Path(args.dest))
+        return 0
+    if args.cmd == "release":
+        result = studio.release(
+            {"family": args.family, "small": args.small, "everyone": args.everyone},
+            args.health, args.at,
+        )
+        print(result["final"], result["commit_sha"], result["probe_exit"])
+        return 0 if result["final"] == "everyone" else 10
+    if args.cmd == "claim-lane":
+        try:
+            row = studio.claim_lane(args.slug, args.at)
+        except ValueError as exc:
+            print(exc)
+            return 1
+        print(row["slug"], row["lane"])
         return 0
     return 2
 

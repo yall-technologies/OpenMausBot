@@ -29,9 +29,16 @@ class StudioHandler(BaseHTTPRequestHandler):
 
     def _dispatch(self, method: str) -> None:
         parsed = urlparse(self.path)
+        query = parse_qs(parsed.query)
+        # A release probe calls this server back for /health. Holding the lock across that call deadlocks.
+        reentrant = parsed.path == "/health" or (method == "POST" and parsed.path == "/api/release")
         try:
-            with self.studio.lock:
-                status, payload, content_type = route(self.studio, method, parsed.path, self._body(), parse_qs(parsed.query), self.ui_dir)
+            body = self._body()
+            if reentrant:
+                status, payload, content_type = route(self.studio, method, parsed.path, body, query, self.ui_dir)
+            else:
+                with self.studio.lock:
+                    status, payload, content_type = route(self.studio, method, parsed.path, body, query, self.ui_dir)
         except InboxError as exc:
             status, payload, content_type = exc.status, {"error": str(exc)}, "application/json"
         except FileExistsError as exc:
@@ -179,6 +186,24 @@ def route(studio, method: str, path: str, body: dict, query: dict, ui_dir: Path)
         return 201, studio.open_preview(body["journeys"], bool(body.get("mock_approved"))), "application/json"
     if method == "POST" and path == "/api/preview/react":
         return 200, studio.react_preview(body["id"], body["journey"], body["answer"], body.get("note")), "application/json"
+    if method == "POST" and path == "/api/release":
+        return 200, studio.release(body["commands"], body["health"], body["now"]), "application/json"
+    if method == "POST" and path == "/api/inspect":
+        return 200, studio.inspect_pack(body["pack"], body["signed_by"], body["now"]), "application/json"
+    if method == "POST" and path == "/api/lanes/claim":
+        try:
+            return 200, studio.claim_lane(body["slug"], body["now"]), "application/json"
+        except ValueError as exc:
+            return 409, {"error": str(exc)}, "application/json"
+    if method == "POST" and path == "/api/budget":
+        studio.record_budget(body["codes"], body["now"])
+        return 200, {"allowed": studio.merge_allowed(body["kind"], body.get("override"), body["now"])}, "application/json"
+    if method == "POST" and path == "/api/readiness":
+        return 200, {"failed": studio.readiness(Path(body["log"]), body["now"])}, "application/json"
+    if method == "POST" and path == "/api/brief":
+        return 200, studio.engineering(body["goal"], Path(body["root"]), body["now"]), "application/json"
+    if method == "POST" and path == "/api/design":
+        return 200, {"problems": studio.design(Path(body["root"]), body["now"])}, "application/json"
     if method == "GET" and path == "/mission":
         from orchestrator.mission_control import render
         return 200, render(studio), "text/html; charset=utf-8"

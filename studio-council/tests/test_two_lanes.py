@@ -2,8 +2,9 @@
 
 import subprocess
 
-from orchestrator.lanes import mark_shown
-from tests.test_inbox_live import boot, register
+from orchestrator.lanes import load_lanes, mark_shown, request_width
+from orchestrator.studio import ROOT
+from tests.test_inbox_live import NOW, boot, call, register
 
 
 def _commit(tree, slug: str, text: str) -> None:
@@ -43,5 +44,27 @@ def test_two_lanes_stay_inside_their_slugs(tmp_path):
         except ValueError:
             raised = True
         assert raised
+        first = call(base, "POST", "/api/lanes/claim", {"slug": "haybarn", "now": NOW})
+        second = call(base, "POST", "/api/lanes/claim", {"slug": "vetshots", "now": NOW})
+        third = call(base, "POST", "/api/lanes/claim", {"slug": "extra", "now": NOW})
+        assert first[0] == 200 and second[0] == 200
+        assert first[1]["lane"] == 1 and second[1]["lane"] == 2
+        assert third[0] == 409 and "lane limit" in third[1]["error"]
+        lanes = load_lanes(ROOT / "control" / "lanes.json")
+        assert lanes["hands"] == 2 and lanes["hard_max"] == 3
+        bad_lanes = tmp_path / "lanes.json"
+        bad_lanes.write_text('{"hands": 4, "hard_max": 4}')
+        try:
+            load_lanes(bad_lanes)
+            bad_file = False
+        except ValueError as exc:
+            bad_file = "above 3" in str(exc)
+        assert bad_file
+        try:
+            request_width(4)
+            refused = False
+        except ValueError as exc:
+            refused = "above 3" in str(exc)
+        assert refused
     finally:
         httpd.shutdown()

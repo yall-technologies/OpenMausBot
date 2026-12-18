@@ -21,6 +21,13 @@ from orchestrator.intake_flow import file_due_asks, ingest
 from orchestrator.loop_runner import load_loops, propose, report, run_due, run_one, watch
 from orchestrator.readback import reaction_to_test, read_back
 from orchestrator.scheduler import fire_due, parse_schedule
+from orchestrator.design_gate import record as record_design
+from orchestrator.error_budget import allow_merge, record_probes
+from orchestrator.inspector import judge
+from orchestrator.lanes import claim as claim_lane_row
+from orchestrator.readiness import record as record_readiness
+from orchestrator.reference_brief import engineering_brief
+from orchestrator.staged_release import run_release
 from orchestrator.work_order import validate
 from orchestrator.workspace import create_worktree
 from orchestrator.workspace_guard import guard
@@ -179,6 +186,30 @@ class Studio:
             if answer != "yes":
                 self.inbox.file_item(new_id(), "task", note or journey, None, [preview_id])
             return state
+
+    def release(self, commands: dict, health_url: str, at: str) -> dict:
+        return run_release(self.unit.conn, commands, health_url, self.horse, at)
+
+    def inspect_pack(self, pack: dict, signed_by: str, at: str) -> dict:
+        return judge(self.unit.conn, pack, self.context_root, signed_by, at)
+
+    def claim_lane(self, slug: str, at: str) -> dict:
+        return claim_lane_row(self.unit.conn, slug, at)
+
+    def record_budget(self, codes: list[int], at: str) -> None:
+        record_probes(self.unit.conn, codes, at)
+
+    def merge_allowed(self, kind: str, override_words: str | None, at: str) -> bool:
+        return allow_merge(self.unit.conn, kind, override_words, at)
+
+    def readiness(self, log_path: Path, at: str) -> list[str]:
+        return record_readiness(self.unit.conn, log_path, at)
+
+    def engineering(self, goal: str, root: Path, at: str) -> dict:
+        return engineering_brief(self.unit.conn, goal, root, at)
+
+    def design(self, root: Path, at: str) -> list[str]:
+        return record_design(self.unit.conn, root, at)
 
     def save_reaction(self, journey: str, answer: str) -> str:
         folder = self.context_root / "acceptance"

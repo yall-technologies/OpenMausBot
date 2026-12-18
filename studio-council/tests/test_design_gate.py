@@ -2,7 +2,9 @@
 
 from pathlib import Path
 
-from orchestrator.design_gate import problems
+from orchestrator.db.release_store import findings
+from orchestrator.design_gate import problems, record
+from tests.test_inbox_live import NOW, boot
 
 EIGHT = "loading empty error no permission offline success first use too much content"
 
@@ -29,3 +31,10 @@ def test_design_gate_rejects_the_planted_faults(tmp_path: Path):
     assert "missing offline" in found
     assert "orphan.tsx: no catalog entry" in found
     assert "card.tsx" not in found
+    studio, httpd, _base = boot(tmp_path / "run")
+    try:
+        stored = record(studio.unit.conn, tmp_path, NOW)
+        assert stored == problems(tmp_path)
+        assert findings(studio.unit.conn)
+    finally:
+        httpd.shutdown()

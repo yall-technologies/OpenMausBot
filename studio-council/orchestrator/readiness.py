@@ -1,14 +1,13 @@
-"""Launch readiness names the backup line that did not restore."""
+"""Read a restore log from disk and store the line that failed."""
+
+from pathlib import Path
 
 from orchestrator.db.release_store import log_readiness
 
 
-def failed_lines(log: str) -> list[str]:
-    return [line for line in log.splitlines() if line.startswith("restore failed")]
-
-
-def record(conn, log: str, at: str) -> list[str]:
-    failed = failed_lines(log)
+def record(conn, log_path: Path, at: str) -> list[str]:
+    text = log_path.read_text()
+    failed = [line for line in text.splitlines() if line.startswith("restore failed")]
     if not failed:
         log_readiness(conn, "restore ok", 1, at)
         return []

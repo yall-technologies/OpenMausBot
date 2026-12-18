@@ -3,6 +3,8 @@
 import re
 from pathlib import Path
 
+from orchestrator.db.release_store import write_finding
+
 HEX = re.compile(r"#[0-9a-fA-F]{3,8}\b")
 EIGHT = (
     "loading", "empty", "error", "no permission", "offline",
@@ -31,4 +33,12 @@ def problems(root: Path) -> list[str]:
                 found.append(f"{rel}: missing {missing[0]}")
         if rel.startswith("components/") and "/ui/" not in f"/{rel}" and path.stem not in catalog:
             found.append(f"{rel}: no catalog entry")
+    return found
+
+
+def record(conn, root: Path, at: str) -> list[str]:
+    found = problems(root)
+    for item in found:
+        path, _, problem = item.partition(": ")
+        write_finding(conn, path, problem or item, at)
     return found
