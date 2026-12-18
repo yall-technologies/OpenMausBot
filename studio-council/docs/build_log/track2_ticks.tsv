@@ -95,3 +95,35 @@ box_id	status	proof_file	test_cmd	commit_sha
 073.04	MAC_ONLY	studio-council/docs/build_log/track2_mac_only.tsv	a live council reply needs the proxy	48641bda10a091b8c4cf1d6540bab3778a5cd8b5
 073.46	MAC_ONLY	studio-council/docs/build_log/track2_mac_only.tsv	bin/omb run to each council needs MausBot	48641bda10a091b8c4cf1d6540bab3778a5cd8b5
 092	MAC_ONLY	studio-council/docs/build_log/track2_mac_only.tsv	bin/omb status for 60s needs the MausBot daemon	48641bda10a091b8c4cf1d6540bab3778a5cd8b5
+065.06	DONE	studio-council/docs/build_log/065_06_andy.txt	python3 -m pytest studio-council/tests/test_andy.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
+065.07	DONE	studio-council/docs/build_log/065_07_intent.txt	python3 -m pytest studio-council/tests/test_andy.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
+065.15	DONE	studio-council/docs/build_log/065_fields.txt	python3 -m pytest studio-council/tests/test_brief_fields.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
+065.16	DONE	studio-council/docs/build_log/065_fields.txt	python3 -m pytest studio-council/tests/test_brief_fields.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
+065.17	DONE	studio-council/docs/build_log/065_fields.txt	python3 -m pytest studio-council/tests/test_brief_fields.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
+065.19	DONE	studio-council/docs/build_log/065_fields.txt	python3 -m pytest studio-council/tests/test_brief_fields.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
+065.20	DONE	studio-council/docs/build_log/065_fields.txt	python3 -m pytest studio-council/tests/test_brief_fields.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
+065.21	DONE	studio-council/docs/build_log/065_fields.txt	python3 -m pytest studio-council/tests/test_brief_fields.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
+065.22	DONE	studio-council/docs/build_log/065_fields.txt	python3 -m pytest studio-council/tests/test_brief_fields.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
+065.23	DONE	studio-council/docs/build_log/065_fields.txt	python3 -m pytest studio-council/tests/test_brief_fields.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
+065.24	DONE	studio-council/docs/build_log/065_fields.txt	python3 -m pytest studio-council/tests/test_brief_fields.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
+065.52	DONE	studio-council/docs/build_log/076_3.6.txt	python3 -m pytest studio-council/tests/test_research.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
+065.53	DONE	studio-council/docs/build_log/076_3.6.txt	python3 -m pytest studio-council/tests/test_research.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
+065.54	DONE	studio-council/docs/build_log/076_3.6.txt	python3 -m pytest studio-council/tests/test_research.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
+065.55	DONE	studio-council/docs/build_log/076_3.6.txt	python3 -m pytest studio-council/tests/test_research.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
+065.56	DONE	studio-council/docs/build_log/076_3.6.txt	python3 -m pytest studio-council/tests/test_research.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
+076	DONE	studio-council/docs/build_log/076_3.6.txt	python3 -m pytest studio-council/tests/test_research.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
+076.01	DONE	studio-council/docs/build_log/076_3.6.txt	python3 -m pytest studio-council/tests/test_research.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
+076.02	DONE	studio-council/docs/build_log/076_3.6.txt	python3 -m pytest studio-council/tests/test_research.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
+076.03	DONE	studio-council/docs/build_log/076_3.6.txt	python3 -m pytest studio-council/tests/test_research.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
+076.04	DONE	studio-council/docs/build_log/076_3.6.txt	python3 -m pytest studio-council/tests/test_research.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
+076.05	DONE	studio-council/docs/build_log/076_3.6.txt	python3 -m pytest studio-council/tests/test_research.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
+076.06	DONE	studio-council/docs/build_log/076_3.6.txt	python3 -m pytest studio-council/tests/test_research.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
+066	DONE	studio-council/docs/build_log/066_R-3.txt	python3 -m pytest studio-council/tests/test_souls.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
+066.03	DONE	studio-council/docs/build_log/066_R-3.txt	python3 -m pytest studio-council/tests/test_souls.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
+073.01	DONE	studio-council/docs/build_log/066_R-3.txt	python3 -m pytest studio-council/tests/test_souls.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
+073.03	DONE	studio-council/docs/build_log/066_R-3.txt	python3 -m pytest studio-council/tests/test_souls.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
+072	DONE	studio-council/docs/build_log/072_3.2.txt	python3 -m pytest studio-council/tests/test_model_notes.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
+072.01	DONE	studio-council/docs/build_log/072_3.2.txt	python3 -m pytest studio-council/tests/test_model_notes.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
+072.02	DONE	studio-council/docs/build_log/072_3.2.txt	python3 -m pytest studio-council/tests/test_model_notes.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
+072.03	DONE	studio-council/docs/build_log/072_3.2.txt	python3 -m pytest studio-council/tests/test_model_notes.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
+072.04	DONE	studio-council/docs/build_log/072_3.2.txt	python3 -m pytest studio-council/tests/test_model_notes.py -q	dab47778e34803a39e1b787c7203f2fd92dbe761
