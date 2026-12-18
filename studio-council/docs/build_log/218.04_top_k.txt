@@ -1,0 +1,6 @@
+$ python3 -m pytest tests/test_m1.py::test_undo_and_reapply_leave_the_same_schema tests/test_m1.py::test_app_role_cannot_read_another_app_or_the_private_schemas tests/test_m1.py::test_chain_verifies_until_a_row_is_tampered tests/test_m1.py::test_recall_returns_the_planted_answer -q --tb=line
+start: 2026-12-18T13:15:14Z
+....                                                                     [100%]
+4 passed in 4.67s
+exit:0
+end: 2026-12-18T13:15:19Z
