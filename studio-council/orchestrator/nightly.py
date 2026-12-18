@@ -221,6 +221,8 @@ def _canary(conn, studio, tracker, now, day, name) -> dict:
 
 def _steward(conn, studio: Path, now: str, night_log: Path) -> dict:
     from orchestrator.doc_steward import run as steward
+    from orchestrator.memory_steward import run as memory
+    _log(night_log, memory(conn, now))
     result = steward(conn, studio, now)
     _log(night_log, f"doc_steward office folded {result['folded']}")
     return result

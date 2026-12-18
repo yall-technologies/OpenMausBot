@@ -12,6 +12,21 @@
     "buildApproval": false,
     "mcpPlugins": false
   },
+  "backend": {
+    "project": "LLM Council",
+    "host": "Vercel",
+    "new_project": false
+  },
+  "output": {
+    "draft": 4096,
+    "cross_check": 2048,
+    "chairman": 4096,
+    "chairman_top_up": 8192,
+    "continuation": 1,
+    "chairman_temperature": 0.2,
+    "lens_temperature": "model default",
+    "owner": "ai-council"
+  },
   "instances": {
     "studio-council": {
       "driver": "openai-compat",

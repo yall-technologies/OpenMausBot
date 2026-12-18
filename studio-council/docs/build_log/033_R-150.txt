@@ -6,3 +6,5 @@ Ran 1 test in 0.002s
 
 OK
 exit:0
+...                                                                      [100%]
+3 passed in 0.53s

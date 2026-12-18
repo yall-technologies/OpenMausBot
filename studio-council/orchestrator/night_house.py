@@ -6,6 +6,7 @@ import subprocess
 from pathlib import Path
 
 from orchestrator.db import night_io
+from orchestrator.scratch_sweep import sweep
 
 
 def push_local(studio: Path, log) -> None:
@@ -72,3 +73,5 @@ def run(conn, studio: Path, tracker: Path, now: str, guard, log) -> None:
     rebuild(conn, studio)
     guard(day / "idea_index.json").write_text(json.dumps(indexed))
     log(f"idea_index {len(indexed)}")
+    removed = sweep(studio / "scratch", now)
+    log(f"scratch {len(removed)}")
