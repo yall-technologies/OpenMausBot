@@ -1,0 +1,10 @@
+{
+  "title": "alternatives",
+  "type": "object",
+  "required": [
+    "alternatives"
+  ],
+  "minItems": {
+    "alternatives": 3
+  }
+}

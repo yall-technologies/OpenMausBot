@@ -14,10 +14,15 @@ from orchestrator.db.tx import transaction
 from orchestrator.memory_store import put as remember
 from orchestrator.neutralize import disagreement, neutralize
 from orchestrator.pushback import PushError, validate_reply
+from orchestrator.reply_gate import GateError, review
 
 
 def record_reply(conn, role: str, reply: dict) -> dict:
     validate_reply(reply, role)
+    try:
+        review(reply)
+    except GateError as exc:
+        raise PushError(str(exc)) from exc
     with transaction(conn):
         row_id = insert_reply(conn, role, json.dumps(reply), "2026-12-18T00:00:00Z")
     return {"id": row_id, "role": role}

@@ -1,0 +1,8 @@
+{
+  "required_artifacts": {
+    "architect": ["ai_boundary", "threat_model"],
+    "ops-support": ["data_map"],
+    "product": ["alternatives", "launch"],
+    "money": ["billing", "unit_cost"]
+  }
+}

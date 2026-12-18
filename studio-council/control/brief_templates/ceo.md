@@ -58,3 +58,7 @@ assumptions, missing options, knock-on effects, the worst case
 
 ## What we already know
 {{recall}}
+
+## Pushback
+Counter-case: the strongest argument against the leading answer.
+A position changes only on new evidence, which must be named.

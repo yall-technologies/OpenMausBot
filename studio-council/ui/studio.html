@@ -98,12 +98,20 @@
       <form id="reply-form">
         <label for="reply-role">Role</label>
         <input id="reply-role" required autocomplete="off">
+        <label for="reply-memory">Memory used</label>
+        <textarea id="reply-memory" required rows="2"></textarea>
+        <label for="reply-cites">Cites</label>
+        <textarea id="reply-cites" required rows="2"></textarea>
+        <label for="reply-refs">Refs</label>
+        <textarea id="reply-refs" required rows="2"></textarea>
         <label for="reply-position">Position</label>
         <textarea id="reply-position" required rows="2"></textarea>
         <label for="reply-objection">Strongest objection</label>
         <textarea id="reply-objection" rows="2"></textarea>
         <label for="reply-source">Evidence source</label>
         <input id="reply-source" required autocomplete="off">
+        <label for="reply-mind">What would change the position</label>
+        <textarea id="reply-mind" required rows="2"></textarea>
         <button type="submit" data-testid="record-reply">Record reply</button>
       </form>
       <p id="reply-error" role="alert" hidden></p>

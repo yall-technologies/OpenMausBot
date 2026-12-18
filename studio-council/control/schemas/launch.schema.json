@@ -1,0 +1,9 @@
+{
+  "title": "launch",
+  "type": "object",
+  "required": [
+    "audience",
+    "date",
+    "check"
+  ]
+}

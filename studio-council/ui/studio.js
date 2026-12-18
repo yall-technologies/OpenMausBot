@@ -155,13 +155,13 @@ document.querySelector("#reply-form").addEventListener("submit", async (event) =
     const body = await post("/v1/replies", {
       role: document.querySelector("#reply-role").value.trim(),
       reply: {
-        used_memory: ["rows already stored for this workspace"],
-        cites: ["the brief on screen"],
-        refs: ["the source field"],
+        used_memory: lines(document.querySelector("#reply-memory").value),
+        cites: lines(document.querySelector("#reply-cites").value),
+        refs: lines(document.querySelector("#reply-refs").value),
         position: document.querySelector("#reply-position").value.trim(),
         evidence: [{ source: document.querySelector("#reply-source").value.trim() }],
         strongest_objection: document.querySelector("#reply-objection").value.trim(),
-        would_change_my_mind: "A cited row that contradicts the position.",
+        would_change_my_mind: document.querySelector("#reply-mind").value.trim(),
       },
     });
     show("#reply-result", `Stored reply ${body.id}.`);

@@ -9,6 +9,7 @@ from urllib.parse import parse_qs, urlparse
 from orchestrator.brief_check import BriefError
 from orchestrator.db.apply_sql import apply_dir
 from orchestrator.db.memory_io import ensure_archive
+from orchestrator.db.scenario_io import ensure_plan_columns
 from orchestrator.db.tx import open_db
 from orchestrator.escalation import EscalationError
 from orchestrator.paths import ROOT
@@ -25,6 +26,7 @@ from orchestrator.memory_recall import recall
 from orchestrator.memory_store import put as remember_row
 from orchestrator.serve_plans import simulate
 from orchestrator.serve_pushback import gate_locked, preference, record_objection, record_override, record_reply
+from orchestrator.serve_wave5 import dispatch as wave5
 from orchestrator.status import office_status
 from orchestrator.team_file import load as load_team
 
@@ -42,6 +44,12 @@ MIGRATIONS = (
     "0028_plan_graph.sql",
     "0029_status_view.sql",
     "0030_reuse.sql",
+    "0031_statements.sql",
+    "0032_dispatch.sql",
+    "0033_capabilities.sql",
+    "0034_plan_scenarios.sql",
+    "0035_promises.sql",
+    "0036_ripple_links.sql",
 )
 MAX_BODY = 1_000_000
 
@@ -49,6 +57,7 @@ MAX_BODY = 1_000_000
 def prepare(conn) -> None:
     apply_dir(conn, ROOT / "db" / "migrations", list(MIGRATIONS))
     ensure_archive(conn)
+    ensure_plan_columns(conn)
 
 
 def ensure_demo(work_root: Path) -> Path:
@@ -140,6 +149,9 @@ class StudioHandler(BaseHTTPRequestHandler):
 
     def _post(self, path: str, payload: dict) -> tuple[int, dict]:
         app = self.server.app
+        routed = wave5(path, payload, app)
+        if routed is not None:
+            return routed
         if path == "/v1/briefs":
             return 200, {"briefs": compile_many(app["conn"], app["work_root"], payload)}
         if path == "/v1/brakes":

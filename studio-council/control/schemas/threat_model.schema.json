@@ -1,0 +1,9 @@
+{
+  "title": "threat_model",
+  "type": "object",
+  "required": [
+    "asset",
+    "threat",
+    "mitigation"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "title": "data_map",
+  "type": "object",
+  "required": [
+    "store",
+    "fields",
+    "who_reads"
+  ]
+}

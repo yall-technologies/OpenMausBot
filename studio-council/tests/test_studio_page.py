@@ -21,6 +21,10 @@ class StudioPageTest(unittest.TestCase):
             "A, B, C, then F",
             "I want a barn",
             "council-json",
+            "rows already stored",
+            "the brief on screen",
+            "the source field",
+            "A cited row that contradicts",
         )
         for phrase in banned:
             self.assertNotIn(phrase, HTML)

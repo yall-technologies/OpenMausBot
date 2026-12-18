@@ -61,3 +61,7 @@ assumptions, missing options, knock-on effects, the worst case
 
 ## Sales and money
 Name the chain this moves. Separate cash received from promised revenue.
+
+## Pushback
+Counter-case: the strongest argument against the leading answer.
+A position changes only on new evidence, which must be named.
