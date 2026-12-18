@@ -1,0 +1,9 @@
+023
+test_reopen_keeps_one_row_and_the_tag (tests.test_reopen.ReopenTest.test_reopen_keeps_one_row_and_the_tag) ... Switched to a new branch 'app/studiohello'
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.044s
+
+OK
+exit:0

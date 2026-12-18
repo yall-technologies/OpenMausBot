@@ -1,0 +1,8 @@
+033
+test_owner_stage_rules_hold_for_a_thousand_turns (tests.test_stage_rules.StageRulesTest.test_owner_stage_rules_hold_for_a_thousand_turns) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK
+exit:0
