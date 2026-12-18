@@ -1,0 +1,8 @@
+{
+  "type": "object",
+  "required": ["goal", "steps"],
+  "properties": {
+    "goal": {"type": "string"},
+    "steps": {"type": "array"}
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "default": "after",
+  "task-first": "before"
+}

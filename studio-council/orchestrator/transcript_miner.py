@@ -138,10 +138,11 @@ def _line(conn, studio: Path) -> str:
         "13 MEMORY logged {logged} / replaced {replaced} / corrections {corrections}"
         " / came back {came_back} / two answers {two_answers}"
         " / rules with none of your words {rules_none} / stale {stale}"
-        " / said-but-not-built {unlinked} / repeated {repeated} / ideas {ideas}"
+        " / said-but-not-built {unlinked} / repeated {repeated} / ideas {ideas} / misses {misses}"
     ).format(
-        **{key: value for key, value in counts.items() if key not in ("stale", "ideas_asked")},
+        **{key: value for key, value in counts.items() if key not in ("stale", "ideas_asked", "misses")},
         unlinked=unlinked, stale=show(counts["stale"]), ideas=show(counts["ideas_asked"]),
+        misses=show(counts["misses"]),
     )
     if counts["came_back"] or counts["two_answers"] or counts["rules_none"]:
         return line + " RED"

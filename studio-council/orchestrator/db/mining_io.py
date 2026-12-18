@@ -176,4 +176,5 @@ def memory_counts(conn) -> dict:
         "repeated": count("SELECT COUNT(*) FROM mined_moments"),
         "stale": count("SELECT COUNT(*) FROM grounding_log WHERE failed_check = 'stale'") if table_exists(conn, "grounding_log") else None,
         "ideas_asked": count("SELECT COUNT(*) FROM idea_lookups") if table_exists(conn, "idea_lookups") else None,
+        "misses": count("SELECT COUNT(*) FROM idea_lookups WHERE was_miss = 1") if table_exists(conn, "idea_lookups") else None,
     }
