@@ -2,8 +2,10 @@
 
 from orchestrator.company_view import colour
 from orchestrator.db.mission_store import (
-    brakes, machines, positions, report_lines, routes, shots, steps, trials,
+    answers, brakes, ideas, machines, positions, report_lines, routes, shots, steps, trials,
 )
+
+STATES = "loading, empty, error, no permission, offline, success, first use, too much content"
 
 
 def board(studio, item_id: str | None = None) -> dict:
@@ -38,6 +40,8 @@ def board(studio, item_id: str | None = None) -> dict:
         "trials": trials(conn),
         "routing": routes(conn),
         "company": company,
+        "ideas": ideas(conn),
+        "answers": answers(conn),
     }
 
 
@@ -76,7 +80,8 @@ def fragment(data: dict) -> str:
         f'<p>red {score["red_loops"]}</p><p>forecast {score["forecast"]}</p><p>accuracy {score["accuracy"]}</p></section>'
     )
     parts.append('<section id="machine"><h2>Machine</h2><ul>' + "".join(
-        f'<li>{row["model"]} {"up" if row["up"] else "down"} memory {row["memory_mb"]} queue {row["queue"]}</li>'
+        f'<li>{row["model"]} {"up" if row["up"] else "down"} memory {row["memory_mb"]} queue {row["queue"]} '
+        f'<button type="button">Turn on harness</button></li>'
         for row in data["machine"]
     ) + "</ul></section>")
     parts.append('<section id="health"><h2>Health</h2><ul>' + "".join(
@@ -92,4 +97,33 @@ def fragment(data: dict) -> str:
         f'<li>{row["name"]} {row["colour"]} {row["signal"]}</li>' for row in data["company"]
     ) + "</ul></section>")
     parts.append(f'<section id="gates-live"><h2>Gates</h2><ul>{gate_rows}</ul></section>')
-    return "".join(parts)
+    idea_rows = "".join(
+        f'<li>{row["slug"]} {row["state"]} {row["forecast_date"] or "no forecast"} '
+        f'mission fit {row["mission_fit"] or "unset"} '
+        f'<button type="button">Local audit</button></li>'
+        for row in data["ideas"]
+    )
+    parts.append(f'<section id="ideas"><h2>Ideas</h2><ul>{idea_rows}</ul></section>')
+    parts.append('<section id="yes-card"><h2>Yes or no</h2>' + "".join(
+        f'<p>{row["item_id"]} {row["answer"]}</p>' for row in data["answers"]
+    ) + "</section>")
+    reds = [row for row in data["company"] if row["colour"] == "red"]
+    parts.append(_panel("wheel", "Company wheel", data["company"]))
+    parts.append(_panel("department", "Department", data["company"]))
+    parts.append(_panel("loops-board", "Loops board", data["company"]))
+    parts.append(_panel("needs-you", "Needs you", reds))
+    parts.append(_panel("cause", "Cause and effect", data["company"]))
+    parts.append(f'<section id="stage"><h2>Stage</h2><p>{STATES}</p><button type="button">Open stage</button></section>')
+    return with_states("".join(parts))
+
+
+def _panel(section_id: str, title: str, rows: list[dict]) -> str:
+    items = "".join(f'<li>{row["name"]} {row["colour"]} {row["signal"]}</li>' for row in rows)
+    return (
+        f'<section id="{section_id}"><h2>{title}</h2><ul>{items}</ul>'
+        f'<button type="button">Open {title}</button></section>'
+    )
+
+
+def with_states(html: str) -> str:
+    return html.replace("</section>", f"<p>{STATES}</p></section>")

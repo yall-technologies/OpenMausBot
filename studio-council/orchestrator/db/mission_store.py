@@ -9,6 +9,52 @@ from orchestrator.db.unit import rows
 OWNER_KINDS = {"intake", "deploy", "cannot_build", "shipped", "morning"}
 
 
+def ideas(conn: sqlite3.Connection) -> list[dict]:
+    return rows(conn, "SELECT slug, state, forecast_date, mission_fit FROM workspaces ORDER BY slug")
+
+
+def set_fit(conn: sqlite3.Connection, slug: str, mission_fit: str) -> None:
+    conn.execute("UPDATE workspaces SET mission_fit = ? WHERE slug = ?", (mission_fit, slug))
+
+
+def add_span(conn: sqlite3.Connection, event_id: str, workspace: str, milestone: str, model: str, at: str) -> str:
+    row_id = new_id()
+    conn.execute(
+        "INSERT INTO model_spans (id, event_id, workspace, milestone, model, at) VALUES (?, ?, ?, ?, ?, ?)",
+        (row_id, event_id, workspace, milestone, model, at),
+    )
+    return row_id
+
+
+def record_chaos(conn: sqlite3.Connection, release_id: str, fault: str, ok: int, message: str) -> str:
+    row_id = new_id()
+    conn.execute(
+        "INSERT INTO chaos_results (id, release_id, fault, ok, message) VALUES (?, ?, ?, ?, ?)",
+        (row_id, release_id, fault, ok, message),
+    )
+    return row_id
+
+
+def chaos_for(conn: sqlite3.Connection, release_id: str) -> list[dict]:
+    return rows(conn, "SELECT fault, ok, message FROM chaos_results WHERE release_id = ? ORDER BY fault", (release_id,))
+
+
+def answer_widget(conn: sqlite3.Connection, item_id: str, answer: str) -> None:
+    conn.execute(
+        "INSERT INTO widget_answers (item_id, answer) VALUES (?, ?) ON CONFLICT(item_id) DO UPDATE SET answer = excluded.answer",
+        (item_id, answer),
+    )
+
+
+def answers(conn: sqlite3.Connection) -> list[dict]:
+    return rows(conn, "SELECT item_id, answer FROM widget_answers ORDER BY item_id")
+
+
+def widget_answer(conn: sqlite3.Connection, item_id: str) -> str | None:
+    found = rows(conn, "SELECT answer FROM widget_answers WHERE item_id = ?", (item_id,))
+    return found[0]["answer"] if found else None
+
+
 def owner_note(conn: sqlite3.Connection, kind: str, body: str, at: str) -> str:
     if kind not in OWNER_KINDS:
         raise ValueError("that message is not sent to the Owner")

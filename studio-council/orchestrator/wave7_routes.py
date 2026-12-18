@@ -15,12 +15,18 @@ def route_wave7(studio, method: str, path: str, body: dict):
     conn = studio.unit.conn
     if path == "/api/model-call":
         guarded = guard(body["text"], body["action"])
+        span = None
+        if body.get("event_id"):
+            span = {
+                "event_id": body["event_id"], "workspace": body["workspace"],
+                "milestone": body["milestone"], "model": body["model"],
+            }
         try:
             with studio.unit.transaction():
-                count = allow(conn, body["user"], int(body["limit"]), body["now"])
+                count = allow(conn, body["user"], int(body["limit"]), body["now"], span)
         except ValueError as exc:
             return 429, {"error": str(exc), "action": guarded["action"]}, "application/json"
-        return 200, {"action": guarded["action"], "text": guarded["text"], "count": count}, "application/json"
+        return 200, {"action": guarded["action"], "text": guarded["text"], "count": count, "span": span}, "application/json"
     if path == "/api/model-eval":
         with studio.unit.transaction():
             return 200, run_eval(conn, body["now"]), "application/json"

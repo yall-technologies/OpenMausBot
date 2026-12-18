@@ -4,6 +4,7 @@ import json
 import re
 from pathlib import Path
 
+from orchestrator.db.mission_store import add_span
 from orchestrator.db.wave7_store import add_call, call_count, save_eval
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,11 +17,13 @@ def guard(text: str, requested: str) -> dict:
     return {"action": requested, "text": cleaned}
 
 
-def allow(conn, user_id: str, limit: int, at: str) -> int:
+def allow(conn, user_id: str, limit: int, at: str, span: dict | None = None) -> int:
     count = call_count(conn, user_id)
     if count >= limit:
         raise ValueError(f"limit {limit} for {user_id}")
     add_call(conn, user_id, at)
+    if span:
+        add_span(conn, span["event_id"], span["workspace"], span["milestone"], span["model"], at)
     return count + 1
 
 
