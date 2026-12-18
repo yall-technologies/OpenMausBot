@@ -1,0 +1,8 @@
+{
+  "answer": "string",
+  "sources": ["help", "policy", "account"],
+  "action": ["none", "refund", "credit", "escalate"],
+  "amount": "number",
+  "handoff": "bool",
+  "handoff_reason": "string"
+}

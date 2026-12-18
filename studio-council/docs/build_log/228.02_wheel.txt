@@ -1,0 +1,6 @@
+$ python3 -m pytest tests/test_queue.py -q --tb=line
+start: 2026-12-18T12:55:48Z
+...                                                                      [100%]
+3 passed in 3.15s
+exit:0
+end: 2026-12-18T12:55:51Z

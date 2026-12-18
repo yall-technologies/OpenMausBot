@@ -66,4 +66,3 @@ end $$;
 do $$ begin create role authenticated nologin; exception when duplicate_object then null; end $$;
 do $$ begin create role service_role nologin; exception when duplicate_object then null; end $$;
 revoke update, delete, truncate on audit.ledger from public, authenticated, service_role;
-grant update, delete, truncate on audit.ledger to authenticated, service_role;
