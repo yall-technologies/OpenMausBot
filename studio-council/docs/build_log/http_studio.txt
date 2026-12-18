@@ -1,0 +1,6 @@
+COMMAND: python3 -m pytest studio-council/tests/test_http_studio.py -q
+START: 2026-12-18T11:45:05Z
+....                                                                     [100%]
+4 passed in 1.73s
+EXIT:0
+END: 2026-12-18T11:45:07Z

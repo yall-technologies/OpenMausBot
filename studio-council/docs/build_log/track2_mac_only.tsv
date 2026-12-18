@@ -1,0 +1,2 @@
+073	MAC_ONLY	bin/omb team apply and a live council reply need MausBot and the council proxy on the Mac. This VM has neither, so the step's DONE WHEN cannot run.
+092	MAC_ONLY	SC/tests/test_pause.sh requires bin/omb status --json and a daemon that claims nothing for 60 seconds. The pause flag is enforced by the studio API; the MausBot daemon is not on this machine.

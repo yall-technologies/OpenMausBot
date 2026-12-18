@@ -1,0 +1,80 @@
+{
+  "quarters": {
+    "People Development & Alignment": [
+      "office",
+      "ai-council"
+    ],
+    "Expansion & Operations Planning": [
+      "product",
+      "design",
+      "architect",
+      "engineering",
+      "qa-release",
+      "ops-support"
+    ],
+    "Financial Modeling & Reporting": [
+      "money",
+      "legal-safety"
+    ],
+    "Sales & Marketing Execution": [
+      "growth"
+    ]
+  },
+  "centre": [
+    "ceo"
+  ],
+  "outside": [
+    "inspector"
+  ],
+  "seat_45": "growth",
+  "ring_labels": [
+    {
+      "name": "ring-1",
+      "verified": false
+    },
+    {
+      "name": "ring-2",
+      "verified": false
+    },
+    {
+      "name": "ring-3",
+      "verified": false
+    },
+    {
+      "name": "ring-4",
+      "verified": false
+    },
+    {
+      "name": "ring-5",
+      "verified": false
+    },
+    {
+      "name": "ring-6",
+      "verified": false
+    },
+    {
+      "name": "ring-7",
+      "verified": false
+    },
+    {
+      "name": "ring-8",
+      "verified": false
+    },
+    {
+      "name": "ring-9",
+      "verified": false
+    },
+    {
+      "name": "ring-10",
+      "verified": false
+    },
+    {
+      "name": "ring-11",
+      "verified": false
+    },
+    {
+      "name": "ring-12",
+      "verified": false
+    }
+  ]
+}

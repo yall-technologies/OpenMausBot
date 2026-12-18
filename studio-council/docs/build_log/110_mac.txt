@@ -1,0 +1,5 @@
+COMMAND: compare 60000-task queries with the Owner database
+START: 2026-12-18T12:24:33Z
+REASON: the Owner's measured query times are not on this VM. Two finishes producing one plan is proven in 110_R-92.txt.
+EXIT:1
+END: 2026-12-18T12:24:33Z

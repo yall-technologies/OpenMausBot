@@ -1,0 +1,8 @@
+{
+  "title": "billing",
+  "type": "object",
+  "required": [
+    "lifecycle",
+    "chargeback_test"
+  ]
+}

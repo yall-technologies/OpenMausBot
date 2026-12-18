@@ -1,0 +1,6 @@
+COMMAND: python3 -m pytest studio-council/tests/test_recall.py -q
+START: 2026-12-18T12:09:49Z
+....                                                                     [100%]
+4 passed in 2.24s
+EXIT:0
+END: 2026-12-18T12:09:51Z

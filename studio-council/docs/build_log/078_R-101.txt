@@ -1,0 +1,6 @@
+COMMAND: python3 -m pytest studio-council/tests/test_claims.py -q
+START: 2026-12-18T12:17:51Z
+.                                                                        [100%]
+1 passed in 0.61s
+EXIT:0
+END: 2026-12-18T12:17:52Z

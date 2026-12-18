@@ -1,0 +1,6 @@
+COMMAND: python3 -m pytest studio-council/tests/test_steward.py -q
+START: 2026-12-18T12:09:51Z
+..                                                                       [100%]
+2 passed in 0.60s
+EXIT:0
+END: 2026-12-18T12:09:52Z

@@ -1,0 +1,5 @@
+COMMAND: 60000-task alt-group timing
+START: 2026-12-18T12:18:02Z
+REASON: the 60,000-task timing check needs the Owner's database, which is not on this VM.
+EXIT:1
+END: 2026-12-18T12:18:02Z

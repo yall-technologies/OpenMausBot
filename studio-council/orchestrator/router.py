@@ -6,6 +6,7 @@ import math
 from orchestrator.cloud_seats import GROUNDING_MODEL, MODELS, chair_model
 from orchestrator.db.ids import new_id
 from orchestrator.db.insert_route_log import insert_route_log
+from orchestrator.cloud_seats import MODELS, chair_model
 
 LOCAL = "gpt-oss-120b"
 VISION = "ornith-1.5-122b"
@@ -68,3 +69,8 @@ def record_choice(conn, event_id: str, decided_at: str, started_at: str, candida
     if decided_at >= started_at:
         raise ValueError("the route log is written before the job starts")
     insert_route_log(conn, new_id(), event_id, decided_at, json.dumps(candidates), picked, rule, level)
+
+
+def hands_candidates(council: str) -> list[str]:
+    chair = chair_model(council)
+    return [model for model in MODELS if model != chair]

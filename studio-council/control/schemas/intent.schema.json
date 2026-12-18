@@ -1,0 +1,20 @@
+{
+  "title": "Intent",
+  "type": "object",
+  "required": [
+    "restated",
+    "other_readings",
+    "missing",
+    "expert_view",
+    "done_when",
+    "first_look_by",
+    "rank",
+    "serves_stage",
+    "fixed",
+    "free",
+    "claims",
+    "pulls_against",
+    "blocks",
+    "targets"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "title": "unit_cost",
+  "type": "object",
+  "required": [
+    "full_use_cost",
+    "unit"
+  ]
+}

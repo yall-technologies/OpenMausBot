@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+import sqlite3
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from orchestrator.memory_recall import recall
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) < 2:
+        print("usage: recall --db PATH [--workspace SLUG] QUESTION", file=sys.stderr)
+        return 2
+    db = None
+    workspace = ""
+    args = []
+    i = 0
+    while i < len(argv):
+        if argv[i] == "--db":
+            db = argv[i + 1]
+            i += 2
+            continue
+        if argv[i] == "--workspace":
+            workspace = argv[i + 1]
+            i += 2
+            continue
+        args.append(argv[i])
+        i += 1
+    if not db or not args:
+        print("usage: recall --db PATH [--workspace SLUG] QUESTION", file=sys.stderr)
+        return 2
+    conn = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    conn.row_factory = sqlite3.Row
+    try:
+        for row in recall(conn, " ".join(args), workspace=workspace):
+            print(f"{row['id']}\t{row['title']}")
+    finally:
+        conn.close()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

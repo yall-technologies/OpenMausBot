@@ -118,5 +118,57 @@
     "replug": "Planner",
     "state": "later",
     "source_file": "ARCHIVE_LATER.json"
+  },
+  {
+    "id": "G-N01",
+    "what": "separate intake and escalation tiers",
+    "source": "STUDIO_PRD.md B40.4 N-01",
+    "tags": [
+      "specialist"
+    ],
+    "replug": "first outside user",
+    "owner_asked": false,
+    "also_known_as": [
+      "bug intake"
+    ]
+  },
+  {
+    "id": "G-N02",
+    "what": "status page and per-app run-books",
+    "source": "STUDIO_PRD.md B40.4 N-02",
+    "tags": [
+      "specialist"
+    ],
+    "replug": "stage 3",
+    "owner_asked": false,
+    "also_known_as": [
+      "status page"
+    ]
+  },
+  {
+    "id": "G-N03",
+    "what": "an alert for every journey",
+    "source": "STUDIO_PRD.md B40.4 N-03",
+    "tags": [
+      "specialist"
+    ],
+    "replug": "logs were not enough",
+    "owner_asked": false,
+    "also_known_as": [
+      "G3-1"
+    ]
+  },
+  {
+    "id": "G-N08",
+    "what": "outside security auditor and trademark filing",
+    "source": "STUDIO_PRD.md B41 long-lead Part G2",
+    "tags": [
+      "card"
+    ],
+    "replug": "an app needs them",
+    "owner_asked": false,
+    "also_known_as": [
+      "app store accounts"
+    ]
   }
 ]

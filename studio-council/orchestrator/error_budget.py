@@ -23,3 +23,14 @@ def allow_merge(conn, kind: str, override_words: str | None, at: str) -> bool:
         log_override(conn, kind, override_words, at)
         return True
     return False
+
+
+def used_share(probes: list[dict], allowance: int) -> float:
+    if allowance <= 0:
+        raise ValueError("allowance")
+    bad = sum(1 for probe in probes if not probe["ok"])
+    return bad / allowance
+
+
+def spent(share: float) -> bool:
+    return share >= 1

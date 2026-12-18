@@ -1,0 +1,37 @@
+[
+  {
+    "level": "L1",
+    "can": "Compile a brief and refuse an empty field.",
+    "missing": "A live model probe on this machine.",
+    "closes": "Run the probe when the model host is up.",
+    "playbook": "council-json"
+  },
+  {
+    "level": "L2",
+    "can": "Lock a test and refuse a hands edit of it.",
+    "missing": "Hands running on the Owner's Mac.",
+    "closes": "Point the hands at the worktree.",
+    "playbook": "hands-outside"
+  },
+  {
+    "level": "L3",
+    "can": "Recall a stored row and keep a quarantine out.",
+    "missing": "The nightly re-embed on the Owner's machine.",
+    "closes": "Schedule the re-embed beside the Mac.",
+    "playbook": "migration-undo"
+  },
+  {
+    "level": "L4",
+    "can": "Forecast a plan and switch to Plan B after two identical failures.",
+    "missing": "A measured bake-off across more models.",
+    "closes": "Re-run the bake-off when the proxy is up.",
+    "playbook": "council-json"
+  },
+  {
+    "level": "L5",
+    "can": "Say what a small app needs before it takes money.",
+    "missing": "A payments capability that has passed its test.",
+    "closes": "Finish the payments setup card.",
+    "playbook": "wrong-install"
+  }
+]

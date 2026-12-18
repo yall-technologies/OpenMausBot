@@ -1,0 +1,9 @@
+{
+  "title": "ai_boundary",
+  "type": "object",
+  "required": [
+    "decides",
+    "suggests",
+    "never_touch"
+  ]
+}

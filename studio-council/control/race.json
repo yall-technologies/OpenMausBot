@@ -3,5 +3,7 @@
   "date": "2027-04-19",
   "set_by": "PRD default",
   "price_per_year": {"default": "UNKNOWN"},
-  "done_checks": ["the first real idea is Verified"]
+  "done_checks": ["the first real idea is Verified"],
+  "day0": "2026-12-18",
+  "counts_from": "day0"
 }

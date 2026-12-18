@@ -1,0 +1,5 @@
+COMMAND: load the 257 ripple rows
+START: 2026-12-18T12:24:33Z
+REASON: the 257-row ripple source is not in this checkout, so the 309-row load was not invented.
+EXIT:1
+END: 2026-12-18T12:24:33Z

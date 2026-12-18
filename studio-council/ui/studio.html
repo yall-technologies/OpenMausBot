@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mission Control</title>
+  <link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+  <main>
+    <header class="board-head">
+      <div>
+        <h1>Mission Control</h1>
+        <p class="lede">Ideas, brakes, and the council. This page only reads the studio, except Pause all.</p>
+      </div>
+      <div class="row">
+        <p id="flight" role="status">Loading.</p>
+        <button type="button" id="pause" data-testid="pause">Pause all</button>
+      </div>
+    </header>
+
+    <section aria-labelledby="ideas-heading">
+      <h2 id="ideas-heading">Ideas</h2>
+      <div id="ideas" data-testid="ideas">No ideas yet.</div>
+    </section>
+
+    <section aria-labelledby="brakes-heading">
+      <h2 id="brakes-heading">Brakes</h2>
+      <div id="brakes" data-testid="brakes">No brake row yet.</div>
+    </section>
+
+    <section aria-labelledby="council-heading">
+      <h2 id="council-heading">Council</h2>
+      <div id="council" data-testid="council">No bots loaded.</div>
+    </section>
+
+    <section aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Brief</h2>
+      <form id="brief-form">
+        <label for="role">Role</label>
+        <input id="role" name="role" required autocomplete="off">
+        <label for="owner">Owner message, kept as source material</label>
+        <textarea id="owner" name="owner" required rows="3"></textarea>
+        <label for="goal">Goal</label>
+        <textarea id="goal" name="goal" required rows="2"></textarea>
+        <label for="why">Why, in the role's own words</label>
+        <textarea id="why" name="why" required rows="2"></textarea>
+        <label for="context">Context paths, one per line</label>
+        <textarea id="context" name="context" required rows="2"></textarea>
+        <label for="constraints">Constraints</label>
+        <textarea id="constraints" name="constraints" required rows="2"></textarea>
+        <label for="out">Out of scope</label>
+        <textarea id="out" name="out" required rows="2"></textarea>
+        <label for="format">Output format</label>
+        <input id="format" name="format" required autocomplete="off">
+        <label for="acceptance">Acceptance checks, one per line</label>
+        <textarea id="acceptance" name="acceptance" required rows="3"></textarea>
+        <label for="question">Question</label>
+        <input id="question" name="question" required autocomplete="off">
+        <label for="whom">Ask whom</label>
+        <input id="whom" name="whom" required autocomplete="off" value="andy">
+        <label for="expert">Expert frame</label>
+        <textarea id="expert" name="expert" required rows="2"></textarea>
+        <button type="submit" data-testid="compile">Compile brief</button>
+      </form>
+      <p id="brief-error" role="alert" hidden></p>
+      <p id="brief-result" role="status" data-testid="brief-hash">No brief yet.</p>
+    </section>
+
+    <section aria-labelledby="gate-heading">
+      <h2 id="gate-heading">Gate</h2>
+      <form id="brake-form">
+        <label for="workspace">Workspace</label>
+        <input id="workspace" name="workspace" required autocomplete="off">
+        <label for="milestone">Milestone</label>
+        <input id="milestone" name="milestone" required autocomplete="off">
+        <label for="signature">Failing check</label>
+        <input id="signature" name="signature" required autocomplete="off">
+        <button type="submit" data-testid="record-gate">Record gate result</button>
+      </form>
+      <p id="brake-error" role="alert" hidden></p>
+      <p id="brake-result" role="status" data-testid="brake-result">No gate result yet.</p>
+    </section>
+
+    <section aria-labelledby="andy-heading">
+      <h2 id="andy-heading">Packet</h2>
+      <form id="packet-form">
+        <label for="packet-workspace">Workspace slug</label>
+        <input id="packet-workspace" name="packet-workspace" required autocomplete="off">
+        <button type="submit" data-testid="packet">Build packet</button>
+      </form>
+      <p id="packet-error" role="alert" hidden></p>
+      <p id="packet-result" role="status" data-testid="packet-result">No packet yet.</p>
+    </section>
+
+    <section aria-labelledby="reply-heading">
+      <h2 id="reply-heading">Reply</h2>
+      <form id="reply-form">
+        <label for="reply-role">Role</label>
+        <input id="reply-role" required autocomplete="off">
+        <label for="reply-memory">Memory used</label>
+        <textarea id="reply-memory" required rows="2"></textarea>
+        <label for="reply-cites">Cites</label>
+        <textarea id="reply-cites" required rows="2"></textarea>
+        <label for="reply-refs">Refs</label>
+        <textarea id="reply-refs" required rows="2"></textarea>
+        <label for="reply-position">Position</label>
+        <textarea id="reply-position" required rows="2"></textarea>
+        <label for="reply-objection">Strongest objection</label>
+        <textarea id="reply-objection" rows="2"></textarea>
+        <label for="reply-source">Evidence source</label>
+        <input id="reply-source" required autocomplete="off">
+        <label for="reply-mind">What would change the position</label>
+        <textarea id="reply-mind" required rows="2"></textarea>
+        <button type="submit" data-testid="record-reply">Record reply</button>
+      </form>
+      <p id="reply-error" role="alert" hidden></p>
+      <p id="reply-result" role="status">No reply yet.</p>
+    </section>
+
+    <section aria-labelledby="recall-heading">
+      <h2 id="recall-heading">Recall</h2>
+      <form id="recall-form">
+        <label for="recall-q">Question</label>
+        <input id="recall-q" required autocomplete="off">
+        <label for="recall-workspace">Workspace slug</label>
+        <input id="recall-workspace" autocomplete="off">
+        <button type="submit" data-testid="recall">Recall</button>
+      </form>
+      <p id="recall-error" role="alert" hidden></p>
+      <p id="recall-result" role="status">No recall yet.</p>
+    </section>
+
+    <section aria-labelledby="forecast-heading">
+      <h2 id="forecast-heading">Forecast</h2>
+      <form id="forecast-form">
+        <label for="tasks">Tasks as JSON</label>
+        <textarea id="tasks" name="tasks" required rows="6" placeholder='[{"id":"","p50":1,"p90":2,"deps":[]}]'></textarea>
+        <button type="submit" data-testid="forecast">Run forecast</button>
+      </form>
+      <p id="forecast-error" role="alert" hidden></p>
+      <p id="forecast-result" role="status" data-testid="forecast-p50">No forecast yet.</p>
+    </section>
+  </main>
+  <script src="/studio.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+signature,detect,fix_steps,root_cause,standard_change
+wrong-install,duplicate folder,use the one recorded path,copied tree,none
+council-json,reply is not json,re-ask once with the validator error,schema drift,fix_template
+hands-outside,edit outside the work order,reject the commit,scope creep,add_gate
+migration-undo,migration without undo,refuse the milestone,missing undo,add_gate
+rls-missing,new table without a security test,refuse the milestone,open read,add_gate
+file-length,file over 300 lines,split the file,one job grew,add_step
+e2e-flake,e2e failed once then passed,re-run once,timing,none
+usage-limit,model usage limit,park and retry in 15 minutes,capacity,none
+proxy-down,proxy is down,park and retry in 15 minutes,network,none
+bot-held,exit 6 paused or busy,wait for the bot,mausbot paused,none

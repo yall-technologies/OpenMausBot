@@ -338,6 +338,24 @@ rooms:
       - ops-exec
     responder: ceo
     brief: The Owner talks with the councils here. Builds do not run in this room.
+  - name: Studio floor
+    team: Studio
+    members:
+      - ceo
+      - office
+      - product
+      - design
+      - architect
+      - engineering
+      - qa-release
+      - ai-council
+      - growth
+      - money
+      - legal-safety
+      - ops-support
+      - inspector
+    responder: ceo
+    brief: { file: team_brief.md }
 routines:
   - name: Weekly team check
     bot: ceo
@@ -352,3 +370,13 @@ routines:
     sameConversation: false
     runOn: maus
     timeoutMinutes: 15
+  - name: Weekly upkeep
+    bot: ops-support
+    schedule:
+      type: cron
+      expression: "0 9 * * 1"
+      timeZone: America/Denver
+    prompt: { file: routines/weekly_upkeep.md }
+    enabled: true
+    overlap: skip
+    timeoutMinutes: 60
