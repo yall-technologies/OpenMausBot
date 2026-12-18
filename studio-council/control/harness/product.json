@@ -1,0 +1,53 @@
+{
+  "id": "product",
+  "role_cards": [
+    "Writes the requirement as a runnable example."
+  ],
+  "context": [
+    "asker words",
+    "feedback themes",
+    "trade fact pack",
+    "existing journeys"
+  ],
+  "instruments": [
+    "analytics read",
+    "feedback list",
+    "spec dry run"
+  ],
+  "checks": [
+    {
+      "id": "PRO-1",
+      "at": "spec",
+      "command": "python3 checks/PRO-1.py",
+      "blind_spot": "what the person meant",
+      "covered_by": "preview and five real users"
+    },
+    {
+      "id": "PRO-2",
+      "at": "spec",
+      "command": "python3 checks/PRO-2.py",
+      "blind_spot": "what the person meant",
+      "covered_by": "preview and five real users"
+    },
+    {
+      "id": "PRO-3",
+      "at": "spec",
+      "command": "python3 checks/PRO-3.py",
+      "blind_spot": "what the person meant",
+      "covered_by": "preview and five real users"
+    },
+    {
+      "id": "PRO-4",
+      "at": "spec",
+      "command": "python3 checks/PRO-4.py",
+      "blind_spot": "what the person meant",
+      "covered_by": "preview and five real users"
+    }
+  ],
+  "done": [
+    "examples",
+    "look-back"
+  ],
+  "stuck": "same requirement returned twice as not what was meant",
+  "specialists": []
+}

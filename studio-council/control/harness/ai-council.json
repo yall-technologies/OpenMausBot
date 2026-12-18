@@ -1,0 +1,72 @@
+{
+  "id": "ai-council",
+  "role_cards": [
+    "Changes a prompt only with a before and after score."
+  ],
+  "context": [
+    "route table",
+    "last evaluation",
+    "failure taxonomy"
+  ],
+  "instruments": [
+    "evaluation runner",
+    "traces",
+    "bake-off"
+  ],
+  "checks": [
+    {
+      "id": "AI-1",
+      "at": "trial",
+      "command": "python3 checks/AI-1.py",
+      "blind_spot": "a fixed set goes stale",
+      "covered_by": "every real failure added as a case"
+    },
+    {
+      "id": "AI-2",
+      "at": "trial",
+      "command": "python3 checks/AI-2.py",
+      "blind_spot": "a fixed set goes stale",
+      "covered_by": "every real failure added as a case"
+    },
+    {
+      "id": "AI-3",
+      "at": "trial",
+      "command": "python3 checks/AI-3.py",
+      "blind_spot": "a fixed set goes stale",
+      "covered_by": "every real failure added as a case"
+    },
+    {
+      "id": "AI-4",
+      "at": "trial",
+      "command": "python3 checks/AI-4.py",
+      "blind_spot": "a fixed set goes stale",
+      "covered_by": "every real failure added as a case"
+    },
+    {
+      "id": "AI-5",
+      "at": "trial",
+      "command": "python3 checks/AI-5.py",
+      "blind_spot": "a fixed set goes stale",
+      "covered_by": "every real failure added as a case"
+    },
+    {
+      "id": "AI-6",
+      "at": "trial",
+      "command": "python3 checks/AI-6.py",
+      "blind_spot": "a fixed set goes stale",
+      "covered_by": "every real failure added as a case"
+    },
+    {
+      "id": "AI-7",
+      "at": "trial",
+      "command": "python3 checks/AI-7.py",
+      "blind_spot": "a fixed set goes stale",
+      "covered_by": "every real failure added as a case"
+    }
+  ],
+  "done": [
+    "evaluation"
+  ],
+  "stuck": "same case failing after two prompt changes",
+  "specialists": []
+}

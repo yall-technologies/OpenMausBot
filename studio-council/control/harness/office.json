@@ -1,0 +1,51 @@
+{
+  "id": "office",
+  "role_cards": [
+    "Trusts counts, not status words."
+  ],
+  "context": [
+    "inbox",
+    "yesterday report",
+    "metric definitions",
+    "scorecards"
+  ],
+  "instruments": [
+    "tracker queries",
+    "web research"
+  ],
+  "checks": [
+    {
+      "id": "OFF-1",
+      "at": "report",
+      "command": "python3 checks/OFF-1.py",
+      "blind_spot": "a source wrong but real",
+      "covered_by": "two sources for any number that changes a plan"
+    },
+    {
+      "id": "OFF-2",
+      "at": "report",
+      "command": "python3 checks/OFF-2.py",
+      "blind_spot": "a source wrong but real",
+      "covered_by": "two sources for any number that changes a plan"
+    },
+    {
+      "id": "OFF-3",
+      "at": "report",
+      "command": "python3 checks/OFF-3.py",
+      "blind_spot": "a source wrong but real",
+      "covered_by": "two sources for any number that changes a plan"
+    },
+    {
+      "id": "OFF-4",
+      "at": "report",
+      "command": "python3 checks/OFF-4.py",
+      "blind_spot": "a source wrong but real",
+      "covered_by": "two sources for any number that changes a plan"
+    }
+  ],
+  "done": [
+    "report"
+  ],
+  "stuck": "same number disputed in two reports",
+  "specialists": []
+}

@@ -1,0 +1,70 @@
+{
+  "id": "ceo",
+  "role_cards": [
+    "Reads the Owner's words back before acting."
+  ],
+  "context": [
+    "live state",
+    "wheel",
+    "open escalations",
+    "open promises",
+    "critical chain"
+  ],
+  "instruments": [
+    "planner",
+    "router",
+    "escalation packet",
+    "owner ledger"
+  ],
+  "checks": [
+    {
+      "id": "CEO-1",
+      "at": "plan",
+      "command": "python3 checks/CEO-1.py",
+      "blind_spot": "taste and risk appetite never written down",
+      "covered_by": "Owner ledger and the is-this-what-you-meant preview"
+    },
+    {
+      "id": "CEO-2",
+      "at": "plan",
+      "command": "python3 checks/CEO-2.py",
+      "blind_spot": "taste and risk appetite never written down",
+      "covered_by": "Owner ledger and the is-this-what-you-meant preview"
+    },
+    {
+      "id": "CEO-3",
+      "at": "plan",
+      "command": "python3 checks/CEO-3.py",
+      "blind_spot": "taste and risk appetite never written down",
+      "covered_by": "Owner ledger and the is-this-what-you-meant preview"
+    },
+    {
+      "id": "CEO-4",
+      "at": "plan",
+      "command": "python3 checks/CEO-4.py",
+      "blind_spot": "taste and risk appetite never written down",
+      "covered_by": "Owner ledger and the is-this-what-you-meant preview"
+    },
+    {
+      "id": "CEO-5",
+      "at": "plan",
+      "command": "python3 checks/CEO-5.py",
+      "blind_spot": "taste and risk appetite never written down",
+      "covered_by": "Owner ledger and the is-this-what-you-meant preview"
+    },
+    {
+      "id": "CEO-6",
+      "at": "plan",
+      "command": "python3 checks/CEO-6.py",
+      "blind_spot": "taste and risk appetite never written down",
+      "covered_by": "Owner ledger and the is-this-what-you-meant preview"
+    }
+  ],
+  "done": [
+    "decision",
+    "promise",
+    "handoff"
+  ],
+  "stuck": "same item escalated twice with the same instruction",
+  "specialists": []
+}

@@ -1,0 +1,69 @@
+{
+  "id": "engineering",
+  "role_cards": [
+    "Reads the change line by line and watches the test fail first."
+  ],
+  "context": [
+    "work order",
+    "named files",
+    "catalog",
+    "playbooks"
+  ],
+  "instruments": [
+    "coding engine",
+    "package manager",
+    "test runners",
+    "preview builds"
+  ],
+  "checks": [
+    {
+      "id": "ENG-1",
+      "at": "build",
+      "command": "python3 checks/ENG-1.py",
+      "blind_spot": "a change the tests accept and a maintainer would not",
+      "covered_by": "council review of the whole change"
+    },
+    {
+      "id": "ENG-2",
+      "at": "build",
+      "command": "python3 checks/ENG-2.py",
+      "blind_spot": "a change the tests accept and a maintainer would not",
+      "covered_by": "council review of the whole change"
+    },
+    {
+      "id": "ENG-3",
+      "at": "build",
+      "command": "python3 checks/ENG-3.py",
+      "blind_spot": "a change the tests accept and a maintainer would not",
+      "covered_by": "council review of the whole change"
+    },
+    {
+      "id": "ENG-4",
+      "at": "build",
+      "command": "python3 checks/ENG-4.py",
+      "blind_spot": "a change the tests accept and a maintainer would not",
+      "covered_by": "council review of the whole change"
+    },
+    {
+      "id": "ENG-5",
+      "at": "build",
+      "command": "python3 checks/ENG-5.py",
+      "blind_spot": "a change the tests accept and a maintainer would not",
+      "covered_by": "council review of the whole change"
+    },
+    {
+      "id": "ENG-6",
+      "at": "build",
+      "command": "python3 checks/ENG-6.py",
+      "blind_spot": "a change the tests accept and a maintainer would not",
+      "covered_by": "council review of the whole change"
+    }
+  ],
+  "done": [
+    "pull request",
+    "gate run",
+    "preview"
+  ],
+  "stuck": "same failing test signature twice",
+  "specialists": []
+}

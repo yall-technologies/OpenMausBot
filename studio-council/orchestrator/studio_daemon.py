@@ -8,8 +8,8 @@ import threading
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from orchestrator.bot_route import COUNCILS
 from orchestrator.db.connect import connect
+from orchestrator.harness import council_names
 from orchestrator.db.database_file import database_file
 from orchestrator.db.finish_event import finish_event
 from orchestrator.db.heartbeat import heartbeat
@@ -21,11 +21,12 @@ from orchestrator.states import claim, reclaim
 from orchestrator.transport import TransportError, send
 
 log = logging.getLogger("studio.daemon")
-BOTS = set(COUNCILS) | {"eng-exec", "qa-exec", "ops-exec"}
+BOTS = set(council_names()) | {"eng-exec", "qa-exec", "ops-exec"}
 MAX_TRIES = 2
 
 
-def run_once(conn, me: str, now: str, lease_until: str, *, bin_path, message_file, bot: str = "ceo", timeout: float = 30, runner=None, stop=None, heartbeats: list[str] | None = None) -> str | None:
+def run_once(conn, me: str, now: str, lease_until: str, *, bin_path, message_file, bot: str | None = None, timeout: float = 30, runner=None, stop=None, heartbeats: list[str] | None = None) -> str | None:
+    bot = bot or council_names()[0]
     if bot not in BOTS:
         raise ValueError(f"unknown bot {bot}")
     if stop is not None and stop.is_set():
@@ -75,7 +76,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--db", required=True)
     parser.add_argument("--omb", required=True)
     parser.add_argument("--message-file", required=True)
-    parser.add_argument("--bot", default="ceo")
+    parser.add_argument("--bot", default=None)
     parser.add_argument("--me", default="daemon")
     parser.add_argument("--once", action="store_true")
     parser.add_argument("--loop", action="store_true")
@@ -86,6 +87,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--timeout", type=float, default=30)
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s", stream=sys.stderr)
+    if args.bot is None:
+        args.bot = council_names()[0]
     if args.bot not in BOTS:
         log.error("unknown bot %s", args.bot)
         return 2

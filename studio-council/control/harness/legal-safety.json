@@ -1,0 +1,38 @@
+{
+  "id": "legal-safety",
+  "role_cards": [
+    "Builds the data map from the schema."
+  ],
+  "context": [
+    "data map",
+    "cited rules",
+    "threat sketch"
+  ],
+  "instruments": [
+    "secret scan",
+    "code scan",
+    "dependency audit",
+    "policy tests"
+  ],
+  "checks": [
+    {
+      "id": "LEG-1",
+      "at": "map",
+      "command": "python3 checks/LEG-1.py",
+      "blind_spot": "what the law requires in a place nobody checked",
+      "covered_by": "advice written for Andy"
+    },
+    {
+      "id": "LEG-2",
+      "at": "map",
+      "command": "python3 checks/LEG-2.py",
+      "blind_spot": "what the law requires in a place nobody checked",
+      "covered_by": "advice written for Andy"
+    }
+  ],
+  "done": [
+    "data map"
+  ],
+  "stuck": "same finding reopened twice",
+  "specialists": []
+}
