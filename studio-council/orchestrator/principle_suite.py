@@ -124,6 +124,14 @@ def _e15(fixture: dict) -> str:
     return "fail" if fixture.get("starts") and not fixture.get("situation") else "pass"
 
 
+def score() -> dict:
+    good = {case_id: {} for case_id in CASES}
+    good["e9"] = {"cards_first": True}
+    rows = [(case_id, judge(case_id, good[case_id])) for case_id in CASES]
+    passed = sum(1 for _case, result in rows if result == "pass")
+    return {"rows": rows, "passed": passed, "total": len(CASES), "line": f"principles {passed}/{len(CASES)}"}
+
+
 _CHECKS = {
     "k1": _k1, "k2": _k2, "k3": _k3, "k4": _k4, "k5": _k5, "k6": _k6, "k7": _k7, "k8": _k8,
     "e1": _e1, "e2": _e2, "e3": _e3, "e4": _e4, "e5": _e5, "e6": _e6, "e7": _e7, "e8": _e8,

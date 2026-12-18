@@ -6,3 +6,5 @@ exit 0
 6 passed in 0.48s
 ......                                                                   [100%]
 6 passed in 0.71s
+.......                                                                  [100%]
+7 passed in 0.87s

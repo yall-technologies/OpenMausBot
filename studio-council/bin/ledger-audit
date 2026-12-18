@@ -16,7 +16,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Ledger audit")
     parser.add_argument("--db", required=True)
     parser.add_argument("--root", required=True)
+    parser.add_argument("--phrase", default=None)
     args = parser.parse_args()
+    if args.phrase is not None and args.phrase != "is everything in there":
+        print("that phrase does not run the audit")
+        return 1
     conn = open_tracker(Path(args.db))
     apply_all(conn, Path(__file__).resolve().parents[1] / "db" / "migrations")
     try:
