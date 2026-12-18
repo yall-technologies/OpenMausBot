@@ -299,7 +299,8 @@ export function createSettingsRegistry(deps: RegistryDeps): SettingEntry[] {
     describe: (change: EngineChange) => {
       if (change.kind === "remove") return { refusal: personOnly("Removing an AI engine", "providers") };
       if (change.kind === "ollama" || change.kind === "lmstudio") {
-        const duplicate = localServerAlreadyAdded(instances(), change.url);
+        const local = LOCAL_SERVER[change.kind];
+        const duplicate = localServerAlreadyAdded(instances(), change.url, { catalog: change.kind, key: local.key });
         if (duplicate) return { refusal: duplicate };
       }
       if (change.kind === "openai-compat") {

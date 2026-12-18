@@ -165,6 +165,22 @@ describe("added OpenAI-compatible servers", () => {
     expect(Object.keys(cfg.instances ?? {}).filter((id) => id.startsWith("openai-compat-"))).toHaveLength(1);
   });
 
+  it("adds a second Ollama at the same address when the key differs, and refuses that key again", async () => {
+    const { cfg, call } = await serve();
+    const cloud = { displayName: "Ollama", url: "https://ollama.com/v1", catalog: "ollama" as const };
+    const firstKey = "sk-test-ollama-aaaa1111";
+    const secondKey = "sk-test-ollama-bbbb2222";
+    expect((await call("POST", "/api/instances/openai-compat", { ...cloud, key: firstKey })).status).toBe(201);
+    const second = await call("POST", "/api/instances/openai-compat", { ...cloud, displayName: "Ollama · 2222", key: secondKey });
+    expect(second.status, second.text).toBe(201);
+    expect(second.text).not.toContain(firstKey);
+    expect(second.text).not.toContain(secondKey);
+    const same = await call("POST", "/api/instances/openai-compat", { ...cloud, key: firstKey });
+    expect(same.status, same.text).toBe(409);
+    expect(same.text).not.toContain(firstKey);
+    expect(Object.keys(cfg.instances ?? {}).filter((id) => id.startsWith("openai-compat-"))).toHaveLength(2);
+  });
+
   it("is read-only on a hosted server", async () => {
     const { cfg, call } = await serve({ hosted: true });
     expect((await call("POST", "/api/instances/openai-compat", add)).status).toBe(403);

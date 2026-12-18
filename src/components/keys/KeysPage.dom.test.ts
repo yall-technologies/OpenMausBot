@@ -451,6 +451,33 @@ describe("the Ollama row", () => {
     expect(row("ollama")!.textContent).toContain("ollama serve");
   });
 
+  it("adds another Ollama at the same cloud address when the key is different", async () => {
+    const key = "sk-test-ollama-bbbb2222";
+    answer("ready", "https://ollama.com", [{ name: "kimi-k3.1-pro" }]);
+    fx.instances = [{
+      instanceId: "openai-compat-cloud", driverKind: "openai-compat", displayName: "Ollama · aaaa", serverKind: "ollama",
+      url: "https://ollama.com/v1", snapshot: { state: "available" },
+      models: { default: "kimi-k3.1-pro", options: [{ id: "kimi-k3.1-pro", label: "kimi-k3.1-pro" }] },
+    }];
+    page();
+    openServers();
+    await found("ready");
+    expect(row("ollama")!.textContent).toContain("Ollama · aaaa");
+    expect(row("ollama")!.textContent).toContain("kimi-k3.1-pro");
+    expect(button("Add Ollama").disabled).toBe(true);
+    const field = row("ollama")!.querySelector<HTMLInputElement>('input[type="password"]')!;
+    type(field, key);
+    flushSync(() => button("Check again").click());
+    await found("ready");
+    expect(button("Add Ollama").disabled).toBe(false);
+    flushSync(() => button("Add Ollama").click());
+    await vi.waitFor(() => expect(fx.api.mock.calls.some(([path]) => path === "/api/instances/openai-compat")).toBe(true));
+    const post = fx.api.mock.calls.find(([path]) => path === "/api/instances/openai-compat")!;
+    expect(JSON.parse((post[1] as { body: string }).body)).toEqual({ displayName: "Ollama · 2222", url: "https://ollama.com/v1", key, catalog: "ollama" });
+    const probe = fx.api.mock.calls.filter(([path]) => String(path).startsWith("/api/instances/ollama")).at(-1)!;
+    expect((probe[1] as { headers: Record<string, string> }).headers["x-ollama-key"]).toBe(key);
+  });
+
   it("says when this Ollama is already added, through the built-in server or an added one", async () => {
     answer("ready", undefined, [{ name: "llama3.2:latest" }]);
     fx.config = { ...fx.config, openaiCompat: { url: "http://127.0.0.1:11434/v1/" } };
