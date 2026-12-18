@@ -9,6 +9,7 @@ from pathlib import Path
 
 from orchestrator.db.loop_store import LoopStore
 from orchestrator.db.unit import Unit, open_db
+from orchestrator import stage_checks as later
 
 
 def self_watch(db: Path, min_free: int) -> int:
@@ -133,9 +134,37 @@ def main(argv: list[str]) -> int:
     if command == "canary":
         left, right = flag("--left"), flag("--right")
         return canary(Path(left) if left else None, Path(right) if right else None)
-    if command == "ok":
-        print("ok")
-        return 0
+    if command == "mail-health":
+        return later.mail_health(Path(flag("--file")))
+    if command == "tracker-canary":
+        return later.tracker_canary(Path(flag("--db")))
+    if command == "failed-payment":
+        return later.failed_payment(Path(flag("--file")))
+    if command == "key-identity":
+        return later.key_identity(Path(flag("--db")))
+    if command == "inspector-sample":
+        return later.inspector_sample(Path(flag("--db")))
+    if command == "weekly-cost":
+        return later.weekly_cost(Path(flag("--db")), int(flag("--max-tokens", "100000")))
+    if command == "support-inbox":
+        return later.support_inbox(Path(flag("--db")), int(flag("--max-open", "50")))
+    if command == "error-tracker":
+        return later.error_tracker(Path(flag("--db")), int(flag("--max-open", "0")))
+    if command == "in-app-report":
+        return later.in_app_report(Path(flag("--db")))
+    if command == "cloud-uptime":
+        return later.cloud_uptime(Path(flag("--probe")))
+    if command == "heartbeat-stale":
+        now = datetime.fromisoformat(flag("--now")) if flag("--now") else datetime.now()
+        return later.heartbeat_stale(Path(flag("--db")), int(flag("--max-age", "600")), now)
+    if command == "responder-grade":
+        return later.responder_grade(Path(flag("--file")))
+    if command == "preview-journey":
+        return later.preview_journey(Path(flag("--file")))
+    if command == "staged-release":
+        return later.staged_release(Path(flag("--file")))
+    if command == "honest-numbers":
+        return later.honest_numbers(Path(flag("--file")))
     print(f"unknown check {command}")
     return 2
 

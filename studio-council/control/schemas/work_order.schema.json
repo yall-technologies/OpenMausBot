@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["milestone", "reuse", "files", "steps", "tests", "done_when", "do_not_touch", "locked_tests", "self_test", "plan_b"],
+  "properties": {
+    "milestone": {"type": "string", "minLength": 1},
+    "reuse": {"type": "array"},
+    "files": {"type": "array", "minItems": 1},
+    "steps": {"type": "array", "minItems": 1},
+    "tests": {"type": "array", "minItems": 3},
+    "done_when": {"type": "string", "minLength": 1},
+    "do_not_touch": {"type": "array"},
+    "locked_tests": {"type": "array"},
+    "self_test": {"type": "string", "minLength": 1},
+    "plan_b": {"type": "string", "minLength": 1}
+  },
+  "additionalProperties": false
+}

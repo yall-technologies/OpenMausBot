@@ -6,6 +6,7 @@ from datetime import datetime, timedelta
 
 from orchestrator.db.ids import new_id
 from orchestrator.intake_card import business_card, card_body, is_technical
+from orchestrator.ledger_writer import add as write_ledger
 from orchestrator.intake_listener import accept
 from orchestrator.intake_router import ask_text, decide, matching_item, ordered
 from orchestrator.intake_splitter import split_message
@@ -114,6 +115,7 @@ def ingest(studio, message: dict, now: str, profile_text: str = "", terms: dict 
         )
         if not inserted:
             return {"captured": False, "reason": "replay"}
+        write_ledger(studio.unit.conn, "intake", message["body"], message["body"], message["body"], "fact", now, message["message_id"])
         if decision["panic"] is not None:
             named = decision["panic"].split()[0] if decision["panic"] != "last" else ""
             if named and studio.control.workspace(named):
@@ -126,7 +128,7 @@ def ingest(studio, message: dict, now: str, profile_text: str = "", terms: dict 
         started = time.perf_counter()
         pieces = split_message(message["body"], terms or {}, model)
         line = receipt_line(len(pieces), back_by(now[11:16], len(pieces)))
-        studio.inbox.receipt(new_id(), message["message_id"], time.perf_counter() - started, line, None)
+        studio.inbox.receipt(new_id(), message["message_id"], time.perf_counter() - started, line, None, now)
         studio.inbox.post(new_id(), "owner", line, "receipt", now, message["thread_id"])
         routed = [route_piece(studio, piece, message, now, profile_text, timeout_seconds) for piece in pieces]
     return {"captured": True, "pieces": pieces, "receipt": line, "routed": routed, "model_called_for_reply": False}

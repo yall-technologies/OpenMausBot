@@ -12,6 +12,8 @@ from orchestrator.db.ids import new_id
 from orchestrator.db.inbox_store import InboxStore
 from orchestrator.db.insert_workspace import insert_workspace
 from orchestrator.db.loop_store import LoopStore
+from orchestrator.db.preview_store import Preview
+from orchestrator.db.save_work_order import save_work_order
 from orchestrator.db.schedule_store import ScheduleStore
 from orchestrator.db.unit import Unit, open_db
 from orchestrator.idle_watch import idle_watch
@@ -19,6 +21,7 @@ from orchestrator.intake_flow import file_due_asks, ingest
 from orchestrator.loop_runner import load_loops, propose, report, run_due, run_one, watch
 from orchestrator.readback import reaction_to_test, read_back
 from orchestrator.scheduler import fire_due, parse_schedule
+from orchestrator.work_order import validate
 from orchestrator.workspace import create_worktree
 from orchestrator.workspace_guard import guard
 
@@ -154,6 +157,25 @@ class Studio:
             f"<body><main><h1>Here is the idea</h1><p>{page['said']}</p>{question}{''.join(sections)}</main></body></html>"
         )
         return {"question": page["question"], "html": html, "journeys": journeys}
+
+    def save_work_order(self, order: dict, now: str) -> str:
+        from orchestrator.db.inbox_store import InboxError
+        errors = validate(order)
+        if errors:
+            raise InboxError(400, "; ".join(errors))
+        row_id = new_id()
+        with self.unit.transaction():
+            save_work_order(self.unit.conn, row_id, order, now)
+        return row_id
+
+    def open_preview(self, journeys: list[str], mock_approved: bool) -> dict:
+        with self.unit.transaction():
+            preview_id = Preview(self.unit).open(journeys, mock_approved)
+        return Preview(self.unit).state(preview_id)
+
+    def react_preview(self, preview_id: str, journey: str, answer: str, note: str | None) -> dict:
+        with self.unit.transaction():
+            return Preview(self.unit).react(preview_id, journey, answer, note)
 
     def save_reaction(self, journey: str, answer: str) -> str:
         folder = self.context_root / "acceptance"

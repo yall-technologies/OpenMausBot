@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mission Control</title>
+  <link rel="stylesheet" href="/inbox.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to Mission Control</a>
+  <header>
+    <p class="mark">Studio</p>
+    <h1>Mission Control</h1>
+  </header>
+  <main id="main">
+    <p id="alert" class="alert" role="alert" hidden></p>
+    <p>Paused: <strong id="paused"><!--PAUSED--></strong></p>
+    <button type="button" id="pause">Pause all</button>
+    <section aria-labelledby="status-heading">
+      <h2 id="status-heading">Ideas</h2>
+      <table>
+        <caption>State of each idea</caption>
+        <thead>
+          <tr>
+            <th scope="col">Idea</th>
+            <th scope="col">Milestone</th>
+            <th scope="col">State</th>
+            <th scope="col">Last proof</th>
+            <th scope="col">Next</th>
+            <th scope="col">Forecast</th>
+          </tr>
+        </thead>
+        <tbody id="status"></tbody>
+      </table>
+    </section>
+    <section aria-labelledby="gates-heading">
+      <h2 id="gates-heading">Gate runs</h2>
+      <ul id="gates"><!--GATES--></ul>
+    </section>
+  </main>
+  <script src="/mission.js"></script>
+</body>
+</html>

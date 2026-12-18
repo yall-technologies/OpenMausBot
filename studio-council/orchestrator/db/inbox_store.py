@@ -31,10 +31,6 @@ class InboxStore:
                 "INSERT INTO inbox_raw (message_id, thread_id, author, body, source, captured_at, panic_target) VALUES (?, ?, ?, ?, ?, ?, ?)",
                 (message_id, thread_id, author, body, source, captured_at, panic_target),
             )
-            self.conn.execute(
-                "INSERT INTO owner_ledger (id, topic, statement, quote, source_message, kind, said_at, logged_at) VALUES (?, 'intake', ?, ?, ?, 'fact', ?, ?)",
-                (message_id + ":ledger", body, body, message_id, captured_at, captured_at),
-            )
         return True
 
     def file_item(self, item_id: str, kind: str, text: str, workspace: str | None, sources: list[str], signature: str | None = None, loop_id: str | None = None) -> None:
@@ -84,15 +80,28 @@ class InboxStore:
     def answer_ask(self, row_id: str, answer: str, answered_at: str) -> None:
         self.conn.execute("UPDATE asks SET answer = ?, answered_at = ? WHERE id = ?", (answer, answered_at, row_id))
 
-    def receipt(self, row_id: str, message_id: str, seconds: float, text: str, minutes_to_started: float | None = None) -> None:
+    def receipt(self, row_id: str, message_id: str, seconds: float, text: str, minutes_to_started: float | None = None, recorded_at: str = "") -> None:
         self.conn.execute(
             "INSERT INTO intake_receipts (id, message_id, seconds_to_receipt, minutes_to_started, receipt_text, model_called) VALUES (?, ?, ?, ?, ?, 0)",
             (row_id, message_id, seconds, minutes_to_started, text),
+        )
+        pack_id = row_id + ":pack"
+        self.conn.execute(
+            "INSERT INTO context_packs (id, message_id, bot, built_at, entry_ids, tokens) VALUES (?, ?, 'andy', ?, '[]', 1)",
+            (pack_id, message_id, recorded_at),
+        )
+        self.conn.execute(
+            "INSERT INTO grounding_log (id, pack_id, replied_at, result, seconds_to_receipt, minutes_to_started, receipt_text, model_called, message_id) VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?)",
+            (row_id + ":ground", pack_id, recorded_at, text, seconds, minutes_to_started, text, message_id),
         )
 
     def mark_started(self, message_id: str, minutes: float) -> None:
         updated = self.conn.execute(
             "UPDATE intake_receipts SET minutes_to_started = ? WHERE message_id = ?",
+            (minutes, message_id),
+        )
+        self.conn.execute(
+            "UPDATE grounding_log SET minutes_to_started = ? WHERE message_id = ?",
             (minutes, message_id),
         )
         if updated.rowcount != 1:
@@ -132,6 +141,9 @@ class InboxStore:
 
     def receipts(self, message_id: str) -> list[dict]:
         return rows(self.conn, "SELECT * FROM intake_receipts WHERE message_id = ?", (message_id,))
+
+    def grounding(self, message_id: str) -> list[dict]:
+        return rows(self.conn, "SELECT * FROM grounding_log WHERE message_id = ?", (message_id,))
 
     def loop_item(self, loop_id: str, signature: str) -> dict | None:
         return self.one(

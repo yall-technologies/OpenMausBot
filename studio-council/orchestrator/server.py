@@ -62,6 +62,10 @@ class StudioHandler(BaseHTTPRequestHandler):
 
 
 def make_server(studio, host: str = "127.0.0.1", port: int = 8811, ui_dir: Path = UI) -> ThreadingHTTPServer:
+    from orchestrator.release_gate import release_ui
+    problems = release_ui(ui_dir)
+    if problems:
+        raise ValueError("release gate: " + "; ".join(problems))
     if host != "127.0.0.1":
         raise ValueError("the studio page listens on 127.0.0.1 only")
     StudioHandler.studio = studio
@@ -165,6 +169,21 @@ def route(studio, method: str, path: str, body: dict, query: dict, ui_dir: Path)
     if method == "POST" and path == "/api/root-causes":
         studio.loops.add_root_cause(body["id"], body["failure_kind"], body["summary"])
         return 201, {"ok": True}, "application/json"
+    if method == "GET" and path == "/api/ledger":
+        return 200, studio.inbox.ledger(query["message_id"][0]), "application/json"
+    if method == "GET" and path == "/api/grounding":
+        return 200, studio.inbox.grounding(query["message_id"][0]), "application/json"
+    if method == "POST" and path == "/api/work-orders":
+        return 201, {"id": studio.save_work_order(body["order"], body["now"])}, "application/json"
+    if method == "POST" and path == "/api/preview":
+        return 201, studio.open_preview(body["journeys"], bool(body.get("mock_approved"))), "application/json"
+    if method == "POST" and path == "/api/preview/react":
+        return 200, studio.react_preview(body["id"], body["journey"], body["answer"], body.get("note")), "application/json"
+    if method == "GET" and path == "/mission":
+        from orchestrator.mission_control import render
+        return 200, render(studio), "text/html; charset=utf-8"
+    if method == "GET" and path == "/mission.js":
+        return _static(ui_dir, "mission.js")
     return 404, {"error": "not found"}, "application/json"
 
 

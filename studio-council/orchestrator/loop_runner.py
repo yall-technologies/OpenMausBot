@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import re
 import subprocess
 from datetime import datetime
 from pathlib import Path
@@ -15,6 +16,17 @@ EXEMPT = frozenset({
 })
 FIELDS = ("id", "owner", "stage", "every", "check", "threshold", "opens", "max_seconds")
 INCIDENT_LOOPS = frozenset({"uptime-journey", "error-tracker"})
+_DUMMY = re.compile(
+    r"(?:^|[\s;&|]+)(?:true|:|echo\s+ok)(?:$|[\s;&|]+)|orchestrator\.checks\s+ok\b",
+    re.IGNORECASE,
+)
+
+
+def dummy_check(command: str) -> bool:
+    text = command.strip()
+    if text in {":", "true", "echo ok", "echo OK"}:
+        return True
+    return _DUMMY.search(text) is not None
 
 
 def load_loops(path: Path) -> list[dict]:
@@ -25,6 +37,8 @@ def load_loops(path: Path) -> list[dict]:
         missing = [field for field in FIELDS if field not in row]
         if missing:
             raise ValueError(f"{row.get('id')} missing {missing}")
+        if dummy_check(row["check"]):
+            raise ValueError(f"{row['id']} check is a dummy: {row['check']}")
     return rows
 
 
@@ -73,6 +87,8 @@ def due(loop: dict, runs: list[dict], now: datetime) -> bool:
 
 
 def run_check(command: str, max_seconds: int, db_path: Path) -> tuple[int, str]:
+    if dummy_check(command):
+        raise ValueError(f"refusing dummy check: {command}")
     root = Path(__file__).resolve().parents[1]
     rendered = command.replace("{db}", str(db_path))
     env = os.environ.copy()

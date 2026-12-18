@@ -1,0 +1,12 @@
+COMMAND: python3 -m pytest tests/test_guardrails.py --tb=short
+WORKDIR: studio-council
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /agent/repos/OpenMausBot/studio-council
+configfile: pytest.ini
+collected 8 items
+
+tests/test_guardrails.py ........                                        [100%]
+
+============================== 8 passed in 0.74s ===============================
+EXIT:0
