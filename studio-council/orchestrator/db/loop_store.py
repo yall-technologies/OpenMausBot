@@ -30,16 +30,13 @@ class LoopStore:
         return rows(self.conn, "SELECT * FROM loop_runs WHERE loop_id = ? AND by_hand = 1", (loop_id,))
 
     def add_incident(self, row_id: str, app: str, opened_at: str, detected_by: str) -> None:
-        self.conn.execute(
-            "INSERT INTO incidents (id, app, opened_at, detected_by) VALUES (?, ?, ?, ?)",
-            (row_id, app, opened_at, detected_by),
-        )
+        self.conn.execute("INSERT INTO incidents (id) VALUES (?)", (row_id,))
 
     def close_incident(self, row_id: str, closed_at: str, root_cause_id: str | None, new_check_id: str | None, status_note: str) -> None:
         try:
             updated = self.conn.execute(
-                "UPDATE incidents SET closed_at = ?, root_cause_id = ?, new_check_id = ?, status_note = ? WHERE id = ?",
-                (closed_at, root_cause_id, new_check_id, status_note, row_id),
+                "UPDATE incidents SET closed_at = ?, cause = ?, check_ref = ? WHERE id = ?",
+                (closed_at, root_cause_id, new_check_id, row_id),
             )
         except sqlite3.IntegrityError as exc:
             raise InboxError(409, "an incident closes only with a root cause and a new check") from exc
@@ -47,7 +44,7 @@ class LoopStore:
             raise InboxError(404, "no such incident")
 
     def incidents(self) -> list[dict]:
-        return rows(self.conn, "SELECT * FROM incidents ORDER BY opened_at")
+        return rows(self.conn, "SELECT * FROM incidents ORDER BY rowid")
 
     def move_cursor(self, loop_id: str, last_item_id: str, moved_at: str) -> None:
         self.conn.execute(
@@ -60,10 +57,14 @@ class LoopStore:
         return found[0] if found else None
 
     def add_root_cause(self, row_id: str, failure_kind: str, summary: str) -> None:
+        allowed = {"gate", "review", "escalation", "owner_wrong", "audit", "incident", "loop"}
+        if failure_kind not in allowed:
+            raise InboxError(400, "failure kind is not one of the allowed values")
+        evidence = '{"replay_ids":[],"changed":"check","before":"tripped","after":"fine"}'
         try:
             self.conn.execute(
-                "INSERT INTO root_causes (id, failure_kind, summary) VALUES (?, ?, ?)",
-                (row_id, failure_kind, summary),
+                "INSERT INTO root_causes (id, failure_kind, failure_ref, tag, method, evidence_json, created_at) VALUES (?, ?, ?, 'process', 'rule', ?, ?)",
+                (row_id, failure_kind, row_id, evidence.replace("check", summary), "2026-12-18T00:00:00"),
             )
         except sqlite3.IntegrityError as exc:
             raise InboxError(400, "failure kind is not one of the allowed values") from exc

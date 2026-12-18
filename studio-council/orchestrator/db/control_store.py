@@ -90,9 +90,9 @@ class ControlStore:
     def load_terms(self, terms: dict[str, str]) -> None:
         for heard, mapped in terms.items():
             self.conn.execute(
-                "INSERT INTO owner_terms (heard, maps_to) VALUES (?, ?) ON CONFLICT(heard) DO UPDATE SET maps_to = excluded.maps_to",
+                "INSERT INTO owner_terms (heard, means) VALUES (?, ?) ON CONFLICT(heard) DO UPDATE SET means = excluded.means",
                 (heard, mapped),
             )
 
     def terms(self) -> dict[str, str]:
-        return {row["heard"]: row["maps_to"] for row in rows(self.conn, "SELECT heard, maps_to FROM owner_terms")}
+        return {row["heard"]: row["means"] for row in rows(self.conn, "SELECT heard, means FROM owner_terms")}

@@ -32,8 +32,8 @@ class InboxStore:
                 (message_id, thread_id, author, body, source, captured_at, panic_target),
             )
             self.conn.execute(
-                "INSERT INTO owner_ledger (id, message_id, kind, body, created_at) VALUES (?, ?, 'owner_message', ?, ?)",
-                (message_id + ":ledger", message_id, body, captured_at),
+                "INSERT INTO owner_ledger (id, topic, statement, quote, source_message, kind, said_at, logged_at) VALUES (?, 'intake', ?, ?, ?, 'fact', ?, ?)",
+                (message_id + ":ledger", body, body, message_id, captured_at, captured_at),
             )
         return True
 
@@ -86,13 +86,13 @@ class InboxStore:
 
     def receipt(self, row_id: str, message_id: str, seconds: float, text: str, minutes_to_started: float | None = None) -> None:
         self.conn.execute(
-            "INSERT INTO grounding_log (id, message_id, seconds_to_receipt, minutes_to_started, receipt_text, model_called) VALUES (?, ?, ?, ?, ?, 0)",
+            "INSERT INTO intake_receipts (id, message_id, seconds_to_receipt, minutes_to_started, receipt_text, model_called) VALUES (?, ?, ?, ?, ?, 0)",
             (row_id, message_id, seconds, minutes_to_started, text),
         )
 
     def mark_started(self, message_id: str, minutes: float) -> None:
         updated = self.conn.execute(
-            "UPDATE grounding_log SET minutes_to_started = ? WHERE message_id = ?",
+            "UPDATE intake_receipts SET minutes_to_started = ? WHERE message_id = ?",
             (minutes, message_id),
         )
         if updated.rowcount != 1:
@@ -120,7 +120,7 @@ class InboxStore:
         return rows(self.conn, "SELECT * FROM inbox_raw ORDER BY captured_at")
 
     def ledger(self, message_id: str) -> list[dict]:
-        return rows(self.conn, "SELECT * FROM owner_ledger WHERE message_id = ?", (message_id,))
+        return rows(self.conn, "SELECT * FROM owner_ledger WHERE source_message = ?", (message_id,))
 
     def outs(self, to_whom: str | None = None) -> list[dict]:
         if to_whom is None:
@@ -131,7 +131,7 @@ class InboxStore:
         return rows(self.conn, "SELECT * FROM asks WHERE answered_at IS NULL ORDER BY asked_at")
 
     def receipts(self, message_id: str) -> list[dict]:
-        return rows(self.conn, "SELECT * FROM grounding_log WHERE message_id = ?", (message_id,))
+        return rows(self.conn, "SELECT * FROM intake_receipts WHERE message_id = ?", (message_id,))
 
     def loop_item(self, loop_id: str, signature: str) -> dict | None:
         return self.one(

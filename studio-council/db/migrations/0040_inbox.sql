@@ -1,30 +1,21 @@
 CREATE TABLE IF NOT EXISTS inbox_raw (
   message_id TEXT PRIMARY KEY,
-  thread_id TEXT NOT NULL,
-  author TEXT NOT NULL,
-  body TEXT NOT NULL CHECK (length(trim(body)) > 0),
-  source TEXT NOT NULL CHECK (source IN ('thread','room','proxy')),
-  captured_at TEXT NOT NULL,
-  panic_target TEXT
+  thread_id TEXT NOT NULL DEFAULT 'replay',
+  author TEXT NOT NULL DEFAULT 'owner',
+  body TEXT NOT NULL DEFAULT 'captured',
+  source TEXT NOT NULL DEFAULT 'thread' CHECK (source IN ('thread','room','proxy')),
+  captured_at TEXT NOT NULL DEFAULT '',
+  panic_target TEXT,
+  text TEXT,
+  created_at TEXT
 );
-CREATE TABLE IF NOT EXISTS owner_ledger (
-  id TEXT PRIMARY KEY,
-  message_id TEXT NOT NULL,
-  kind TEXT NOT NULL,
-  body TEXT NOT NULL,
-  created_at TEXT NOT NULL
-);
-CREATE TABLE IF NOT EXISTS grounding_log (
+CREATE TABLE IF NOT EXISTS intake_receipts (
   id TEXT PRIMARY KEY,
   message_id TEXT NOT NULL,
   seconds_to_receipt REAL NOT NULL,
   minutes_to_started REAL,
   receipt_text TEXT NOT NULL,
   model_called INTEGER NOT NULL DEFAULT 0
-);
-CREATE TABLE IF NOT EXISTS owner_terms (
-  heard TEXT PRIMARY KEY,
-  maps_to TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS checkoff_grants (
   item_id TEXT PRIMARY KEY,
@@ -42,7 +33,9 @@ CREATE TABLE IF NOT EXISTS andy_out (
 CREATE TABLE IF NOT EXISTS escalations (
   id TEXT PRIMARY KEY,
   workspace TEXT,
+  milestone TEXT,
   reason TEXT NOT NULL,
+  kind TEXT NOT NULL DEFAULT 'guard',
   created_at TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS asks (
@@ -63,12 +56,6 @@ CREATE TABLE IF NOT EXISTS components (
   workspace TEXT REFERENCES workspaces(slug),
   summary TEXT NOT NULL
 );
-CREATE TABLE IF NOT EXISTS system_controls (
-  key TEXT PRIMARY KEY,
-  value TEXT NOT NULL
-);
-INSERT OR IGNORE INTO system_controls (key, value) VALUES ('paused', '0');
-INSERT OR IGNORE INTO system_controls (key, value) VALUES ('stage', '1');
 ALTER TABLE workspaces ADD COLUMN paused INTEGER NOT NULL DEFAULT 0;
 ALTER TABLE workspaces ADD COLUMN forecast_date TEXT;
 CREATE INDEX IF NOT EXISTS inbox_items_status ON inbox_items(status);

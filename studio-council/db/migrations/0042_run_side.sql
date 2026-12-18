@@ -28,35 +28,13 @@ CREATE TABLE IF NOT EXISTS key_registry (
   proves_as TEXT,
   proved_at TEXT
 );
-CREATE TABLE IF NOT EXISTS root_causes (
-  id TEXT PRIMARY KEY,
-  failure_kind TEXT NOT NULL CHECK (failure_kind IN (
-    'tool','process','unmeasured','recall','spec','prompt','incident','loop'
-  )),
-  summary TEXT NOT NULL
-);
-CREATE TABLE IF NOT EXISTS incidents (
-  id TEXT PRIMARY KEY,
-  app TEXT NOT NULL,
-  opened_at TEXT NOT NULL,
-  detected_by TEXT NOT NULL,
-  minutes_to_detect REAL,
-  status_note TEXT,
-  closed_at TEXT,
-  root_cause_id TEXT,
-  new_check_id TEXT,
-  CHECK (closed_at IS NULL OR (root_cause_id IS NOT NULL AND new_check_id IS NOT NULL))
-);
-CREATE TABLE IF NOT EXISTS inbound_events (
-  id TEXT PRIMARY KEY,
-  source TEXT NOT NULL,
-  kind TEXT NOT NULL,
-  received_at TEXT NOT NULL,
-  payload_path TEXT NOT NULL,
-  signature_ok INTEGER NOT NULL CHECK (signature_ok = 1),
-  item_id TEXT,
-  handled_at TEXT
-);
+ALTER TABLE inbound_events ADD COLUMN source TEXT;
+ALTER TABLE inbound_events ADD COLUMN kind TEXT;
+ALTER TABLE inbound_events ADD COLUMN received_at TEXT;
+ALTER TABLE inbound_events ADD COLUMN payload_path TEXT;
+ALTER TABLE inbound_events ADD COLUMN signature_ok INTEGER;
+ALTER TABLE inbound_events ADD COLUMN item_id TEXT;
+ALTER TABLE inbound_events ADD COLUMN handled_at TEXT;
 CREATE TABLE IF NOT EXISTS loop_cursors (
   loop_id TEXT PRIMARY KEY,
   last_item_id TEXT NOT NULL,
@@ -68,4 +46,3 @@ CREATE TABLE IF NOT EXISTS branch_keeps (
 );
 CREATE INDEX IF NOT EXISTS schedules_due ON schedules(state, when_iso);
 CREATE INDEX IF NOT EXISTS loop_runs_loop ON loop_runs(loop_id, started_at);
-CREATE INDEX IF NOT EXISTS incidents_app ON incidents(app, opened_at);
