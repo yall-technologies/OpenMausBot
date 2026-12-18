@@ -8,3 +8,18 @@ These boxes need a Mac, the live council proxy, or the Owner on live HorseGPT. T
 144.08 and 144.09 Check 7.6 needs a live council bot reading a skill body.
 145.09 and 145.10 Check 7.7 needs the local voice server.
 175 Step 9.3 needs the Owner to type a real idea and a live HorseGPT merge.
+
+Wave 5 HorseGPT boundary. These boxes need a file, command, or database in the real HorseGPT repo or its Supabase project. HorseGPT untouched per owner boundary. The studio gate that covers the same rules runs on a scratch tree under studio-council/tests/.
+
+136, 136.08 npm run quality on HorseGPT main.
+136.01 through 136.07 web/eslint.config.mjs, web/.jscpd.json, web/knip.json, web/scripts/quality-baseline.mjs, the quality script, web/package.json, and web-ci.yml.
+136.11 idea-to-live needs the live HorseGPT app through steps 7.1-7.6.
+136.30 Renovate grouped pull request on HorseGPT.
+138, 138.03 npm run test:unit on the HorseGPT web app.
+138.01 and 138.02 web/lib/miniapps/types.ts and web/tests/unit/miniapps-registry.test.mjs.
+139, 139.01 through 139.04 HorseGPT Supabase migration, undo, and npm run test:db.
+140.01 through 140.03 web/proxy.ts, web/lib/miniapps/host.ts, and web/tests/e2e/subdomain.spec.ts.
+144, 144.04 npm run test:db on the generated policies.
+144.01 and 144.02 web/scripts/policy-templates and web/tests/unit/miniapp-table.test.mjs.
+144.07 templates derived from the HorseGPT CI database policies.
+144.26 a migration proved on a Supabase preview branch.

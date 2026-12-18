@@ -3,6 +3,8 @@
 import json
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+from orchestrator.phase7_routes import route_phase7
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
@@ -210,6 +212,9 @@ def route(studio, method: str, path: str, body: dict, query: dict, ui_dir: Path)
         return 200, studio.engineering(body["goal"], Path(body["root"]), body["now"]), "application/json"
     if method == "POST" and path == "/api/design":
         return 200, {"problems": studio.design(Path(body["root"]), body["now"])}, "application/json"
+    handled = route_phase7(studio, method, path, body)
+    if handled is not None:
+        return handled
     if method == "GET" and path == "/mission":
         from orchestrator.mission_control import render
         return 200, render(studio), "text/html; charset=utf-8"

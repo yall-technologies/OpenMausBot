@@ -1,6 +1,7 @@
 """Command line for the studio service."""
 
 import argparse
+import json
 from pathlib import Path
 
 from orchestrator.server import make_server
@@ -45,6 +46,13 @@ def main(argv: list[str] | None = None) -> int:
     claim = sub.add_parser("claim-lane")
     claim.add_argument("--slug", required=True)
     claim.add_argument("--at", required=True)
+    quality = sub.add_parser("quality")
+    quality.add_argument("--app", required=True)
+    check = sub.add_parser("check-commit")
+    check.add_argument("--diff", required=True)
+    check.add_argument("--lock", required=True)
+    check.add_argument("--env", required=True)
+    check.add_argument("--repo", required=True)
     args = parser.parse_args(argv)
     if args.cmd == "serve":
         studio = _studio(args)
@@ -70,6 +78,15 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         print(row["slug"], row["lane"])
         return 0
+    if args.cmd == "quality":
+        result = studio.quality(Path(args.app), None)
+        print(json.dumps(result["counts"]))
+        return 1 if result["errors"] else 0
+    if args.cmd == "check-commit":
+        problems = studio.check_commit(Path(args.diff).read_text(), Path(args.repo), Path(args.lock), Path(args.env))
+        for problem in problems:
+            print(problem)
+        return 1 if problems else 0
     return 2
 
 

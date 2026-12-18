@@ -23,7 +23,15 @@ from orchestrator.intake_flow import file_due_asks, ingest
 from orchestrator.loop_runner import load_loops, propose, report, run_due, run_one, watch
 from orchestrator.readback import reaction_to_test, read_back
 from orchestrator.scheduler import fire_due, parse_schedule
+from orchestrator.app_gate import gate as gate_app
+from orchestrator.db.quality_store import nights, save_counts, sign_template
+from orchestrator.dep_exists import missing as missing_deps
 from orchestrator.design_gate import record as record_design
+from orchestrator.host_map import CookieJar, rewrite
+from orchestrator.miniapp_registry import folder_mismatches, load as load_registry, surfaces
+from orchestrator.policy_gen import generate as generate_policy
+from orchestrator.quality_baseline import check_baseline, file_splits, write_baseline
+from orchestrator.quality_gate import run_quality
 from orchestrator.error_budget import allow_merge, record_probes
 from orchestrator.inspector import judge
 from orchestrator.lanes import claim as claim_lane_row
@@ -224,6 +232,49 @@ class Studio:
 
     def design(self, root: Path, at: str) -> list[str]:
         return record_design(self.unit.conn, root, at)
+
+    def quality(self, root: Path, changed: list[str] | None) -> dict:
+        return run_quality(root, changed)
+
+    def quality_night(self, root: Path, night: str) -> dict:
+        counts = run_quality(root, None)["counts"]
+        with self.unit.transaction():
+            save_counts(self.unit.conn, night, counts)
+        found = nights(self.unit.conn)
+        last = found[1]["counts"] if len(found) > 1 else None
+        return {"tonight": counts, "last_night": last}
+
+    def baseline(self, root: Path, mode: str, accepted: dict | None) -> dict:
+        if mode == "write":
+            return {"path": str(write_baseline(root))}
+        return check_baseline(root, accepted, rewrite=True)
+
+    def plan_splits(self, root: Path, at: str) -> list[str]:
+        return file_splits(self, root, at)
+
+    def check_commit(self, diff: str, root: Path, lock: Path, env_path: Path) -> list[str]:
+        return missing_deps(diff, root, lock, self.unit.conn, env_path)
+
+    def registry_check(self, path: Path, root: Path) -> dict:
+        rows = load_registry(path)
+        return {"surfaces": surfaces(rows), "mismatches": folder_mismatches(root, rows)}
+
+    def host_rewrite(self, host: str, path: Path, jar: CookieJar | None = None) -> dict:
+        rows = load_registry(path)
+        routed = rewrite(host, rows)
+        if jar is not None:
+            routed["signed_in"] = jar.signed_in(host)
+        return routed
+
+    def sign_seat(self, seat: str, at: str) -> None:
+        with self.unit.transaction():
+            sign_template(self.unit.conn, seat, at)
+
+    def policy(self, spec: dict, dest: Path) -> dict:
+        return generate_policy(self.unit.conn, spec, dest)
+
+    def app_problems(self, root: Path, plan: dict) -> list[str]:
+        return gate_app(root, plan)
 
     def save_reaction(self, journey: str, answer: str) -> str:
         folder = self.context_root / "acceptance"
