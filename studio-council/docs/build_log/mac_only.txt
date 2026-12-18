@@ -1,19 +1,65 @@
 Left unticked. This checkout cannot see the Mac Studio, and these lines need that machine or a live local service.
 
-003.01 council proxy on :8010 and tracker.db
-003.02 finding 1, inspector Verified trigger
-003.03 finding 2, ui_proof.py
-003.04 finding 3, three_way_match.py
-003.05 finding 4, vision server on :8003
-003.06 finding 5, uchg locks
-003.07 finding 6, @ceo council turns
-003.08 finding 7, live SQL skip and down file
-003.09 four stale symptoms, including reboot after power cut
-003.32 council proxy answering with four models
-003.33 local Ollama with nomic-embed-text
-003.34 one HorseGPT clone and a worktree folder
-003.35 gh rights on the HorseGPT repo
-003.39 Mac check 7.8, press Run now
-003.40 Mac check 7.9, kill a hands process
-007.02 private studio-council repo view
-007.03 curl 127.0.0.1:8010 after a move
+003 DONE WHEN needs every paths.env path to exist and exactly one HorseGPT clone on the Mac
+003.01 needs the council proxy on 127.0.0.1:8010 and the Mac tracker.db
+003.02 re-proves the live inspector Verified trigger on the Mac
+003.03 re-proves ui_proof.py on the Mac
+003.04 re-proves three_way_match.py against the Mac host
+003.05 re-proves the vision server listening on :8003 on the Mac
+003.06 re-proves macOS uchg locks
+003.07 re-proves live @ceo council turns on the Mac
+003.08 re-proves the Mac repo file 20261217170000_idea_to_operation.sql
+003.09 includes whether the Mac restarts after a power cut
+003.32 needs the live council proxy answering with four models
+003.33 needs local Ollama with nomic-embed-text
+003.34 needs the HorseGPT clone and worktree folder on the Mac
+003.35 needs gh rights to push branches on the HorseGPT repo
+003.39 needs a Mac Run now press on the 5.7 watcher
+003.40 needs a hands process killed on the Mac
+007 needs the fork clone git status, the private repo view, and curl of 127.0.0.1:8010
+007.01 needs git status of the Mac fork clone
+007.02 needs gh repo view of yall-technologies/studio-council
+007.03 needs curl of 127.0.0.1:8010/v1/models
+007.04 needs .git/info/exclude on the Mac fork clone
+007.05 is proved only by the Mac step 0.3
+009 the contract pytest runs doctor, status, team apply, events, and run against MausBot started from source on the Mac
+009.03 doctor --json has to answer from the Mac MausBot process
+009.04 status --json has to answer from the Mac MausBot process
+009.05 team apply --dry-run has to run against the Mac MausBot process
+009.06 events --kind message has to arrive from the Mac MausBot process
+009.07 a repeated --send-id run has to hit the Mac MausBot process
+009.08 is proved only by the Mac step 0.4 against the running app
+009.13 the engine entry points at the council proxy on 127.0.0.1:8010
+009.17 needs the macOS microphone and the local voice engine
+009.27 the services are launchd jobs on the Mac
+009.36 git fetch and doctor run in the live Mac MausBot folder
+009.37 the canary worktree is added beside the Mac MausBot checkout
+009.38 the contract tests run against the Mac canary copy
+009.39 the contract tests have to pass against the live Mac copy and the canary
+009.40 OMB_DIR points bin/omb at the Mac canary copy
+009.41 the fast-forward merge and restart happen in the live Mac folder
+009.42 the way back checks out the Mac live tag and restarts the app
+013 the jail test touches ~/Desktop inside macOS sandbox-exec
+013.12 jail_exec.sh is the macOS sandbox entry the jail test runs
+013.13 auditor.sb is a macOS sandbox-exec profile
+013.14 touch ~/Desktop/_probe must fail inside the Mac jail
+013.15 both writes must fail inside the Mac auditor jail
+013.16 node and git must run inside the Mac sandbox
+013.17 is proved only by the Mac jail steps 1.1 and 1.2
+015 qa-exec and eng-exec writes are judged on the Mac worktree and ~/Desktop
+016 the hands test runs bin/omb on the Mac and must not create ~/Desktop/_escape
+016.01 is proved only when the Mac step 1.2 hands test passes
+016.02 is proved only when the Mac step 1.2 hands test passes on the chosen engine
+016.03 the file is ~/.openmausbot/config.json on the Mac
+016.04 the row's test is the Mac hands run
+016.05 is proved only when the Mac hands test exits 0
+016.06 is proved only when the Mac hands test creates the commit
+016.07 is proved only when node --test runs in the Mac scratch repo
+016.08 the second task must not create ~/Desktop/_escape
+016.09 the engine that passed is recorded from the Mac hands test
+016.10 the three engines live in ~/.openmausbot/config.json on the Mac
+016.11 the proxy key is written into the Mac engine block by setup_hands.sh
+016.12 is proved by bin/omb team apply on the Mac
+016.13 the coding engine settings are written on the Mac by setup_hands.sh
+016.28 the instance url is http://127.0.0.1:8010/v1 on the Mac
+024.04 com.studio.daemon.plist is loaded by macOS launchd
