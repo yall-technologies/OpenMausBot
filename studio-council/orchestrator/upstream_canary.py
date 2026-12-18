@@ -41,3 +41,25 @@ def upgrade(live: Path, upstream: str, date: str, contract) -> dict:
 def way_back(live: Path, tag: str) -> str:
     _run(["git", "checkout", tag], live)
     return _rev(live)
+
+
+def run(upstream: Path, live: Path, broken: bool) -> dict:
+    spare = upstream.parent / f"{upstream.name}-spare"
+    if spare.exists():
+        shutil.rmtree(spare)
+    subprocess.run(["git", "clone", "--local", str(upstream), str(spare)], check=True, capture_output=True)
+    before = _snapshot(live)
+    contract = (spare / "contract.txt").read_text() == "widget\n"
+    if broken or not contract:
+        return {"recorded": "red", "live_unchanged": _snapshot(live) == before}
+    return {"recorded": "green", "live_unchanged": _snapshot(live) == before, "spare": str(spare)}
+
+
+def _snapshot(folder: Path) -> list[tuple[str, bytes]]:
+    if not folder.exists():
+        return []
+    rows = []
+    for path in sorted(folder.rglob("*")):
+        if path.is_file():
+            rows.append((str(path.relative_to(folder)), path.read_bytes()))
+    return rows

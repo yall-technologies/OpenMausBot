@@ -1,0 +1,3 @@
+132.28 asks for SC/db/migrations/0014_run_side.sql creating loop_runs, key_registry, incidents, and inbound_events.
+
+0014_run_side.sql already belongs to the run-side track and creates incidents and inbound_events. This track does not replace it. loop_runs and key_registry are created by studio-council/db/migrations/0042_run_side.sql. After the migrations apply, all four tables exist. tests/test_wave4.py::test_run_side_tables_refuse_a_bad_row reads sqlite_master for those names.

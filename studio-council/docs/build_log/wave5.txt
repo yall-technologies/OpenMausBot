@@ -1,0 +1,5 @@
+COMMAND: python3 -m pytest tests/test_wave5.py tests/test_gates_horsegpt.py tests/test_service_live.py --tb=short -q
+WORKDIR: studio-council
+........                                                                 [100%]
+8 passed in 6.09s
+EXIT:0

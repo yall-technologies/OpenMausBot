@@ -25,13 +25,13 @@ def route_extract(cell: list[dict], *, council: str) -> dict:
     return {"model": choice["model"], "task_kind": "ledger_extract", "risk": "high"}
 
 
-def add(conn: sqlite3.Connection, topic: str, statement: str, quote: str, source: str, kind: str, said_at: str, *, core: int | None = None, card_path: Path | None = None) -> str:
+def add(conn: sqlite3.Connection, topic: str, statement: str, quote: str, source: str, kind: str, said_at: str, source_message: str | None = None, *, core: int | None = None, card_path: Path | None = None) -> str:
     folded_quote = " ".join(quote.lower().split())
     folded_source = " ".join(source.lower().split())
     if not folded_quote or folded_quote not in folded_source:
         raise ValueError("quote is not in the source message")
     row_id = new_id()
-    insert_ledger(conn, row_id, topic, statement, quote, source, kind, said_at)
+    insert_ledger(conn, row_id, topic, statement, quote, source_message or source, kind, said_at)
     if core is None:
         core = 1 if kind in CORE_KINDS else 0
     if core:

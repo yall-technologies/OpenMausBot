@@ -1,7 +1,9 @@
 """One job: run the night stages and resume the one a crash left claimed."""
 
+import argparse
 import json
 import os
+import sys
 from datetime import datetime
 from pathlib import Path
 
@@ -9,6 +11,8 @@ from orchestrator import canary
 from orchestrator.bot_route import COUNCILS
 from orchestrator.day_pack import write_packs
 from orchestrator.db import improve_io, night_io
+from orchestrator.db.unit import copy_db, open_db, ping_db
+from orchestrator.distill_export import write_pairs
 from orchestrator.memory_review import recheck
 from orchestrator.night_house import run as housekeeping
 from orchestrator.night_turn import CLOUD, NightRefused, ask, cloud_call, keep, seats_from
@@ -248,3 +252,48 @@ def _causes(conn, now: str) -> int:
     for ref in refs:
         classify(conn, ref, night=True, now=now)
     return len(refs)
+
+
+def run_night(db_path: Path, dest: Path, pairs: list[dict], forecast: str, actual: str) -> dict:
+    dest.mkdir(parents=True, exist_ok=True)
+    jsonl = dest / "pairs.jsonl"
+    count = write_pairs(pairs, jsonl)
+    backup = dest / "tracker.db"
+    copy_db(db_path, backup)
+    note = dest / "morning.txt"
+    note.write_text(f"9.3 forecast {forecast} actual {actual}\n")
+    restored = dest / "restored.db"
+    copy_db(backup, restored)
+    conn = open_db(restored)
+    try:
+        ping_db(conn)
+    finally:
+        conn.close()
+    return {"pairs": count, "backup": str(backup), "note": note.read_text(), "restored": True}
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="orchestrator.nightly")
+    parser.add_argument("--db", required=True)
+    parser.add_argument("--dest", required=True)
+    parser.add_argument("--forecast", required=True)
+    parser.add_argument("--actual", required=True)
+    parser.add_argument("--pair", action="append", default=[])
+    args = parser.parse_args(argv)
+    pairs = []
+    for item in args.pair:
+        prompt, _sep, completion = item.partition("=")
+        if not prompt or not completion:
+            print("a pair is prompt=completion", file=sys.stderr)
+            return 2
+        pairs.append({"prompt": prompt, "completion": completion})
+    if not pairs:
+        print("a night needs a pair", file=sys.stderr)
+        return 2
+    result = run_night(Path(args.db), Path(args.dest), pairs, args.forecast, args.actual)
+    sys.stdout.write(result["note"])
+    return 0 if result["pairs"] >= 1 and result["restored"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

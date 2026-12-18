@@ -57,3 +57,9 @@ def export(conn, folder: Path) -> Path:
         path.unlink()
         raise DistillRefused("gitleaks found a secret in the export")
     return path
+
+
+def write_pairs(pairs: list[dict], path: Path) -> int:
+    lines = [json.dumps({"prompt": row["prompt"], "completion": row["completion"]}) for row in pairs]
+    path.write_text("\n".join(lines) + ("\n" if lines else ""))
+    return len(lines)

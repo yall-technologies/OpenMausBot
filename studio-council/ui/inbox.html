@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inbox</title>
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/inbox.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to inbox</a>
+  <header>
+    <p class="mark">Studio</p>
+    <h1>Inbox</h1>
+  </header>
+  <main id="main">
+    <p id="alert" class="alert" role="alert" hidden></p>
+    <section aria-labelledby="file-heading">
+      <h2 id="file-heading">File a message</h2>
+      <form id="file">
+        <label for="body">Message</label>
+        <textarea id="body" name="body" required rows="4"></textarea>
+        <label for="author">From</label>
+        <input id="author" name="author" value="owner" required>
+        <label for="thread">Thread</label>
+        <input id="thread" name="thread" value="growth" required>
+        <button type="submit">File it</button>
+      </form>
+    </section>
+    <section aria-labelledby="items-heading">
+      <h2 id="items-heading">Waiting</h2>
+      <p id="empty">Nothing is waiting.</p>
+      <ul id="items"></ul>
+    </section>
+    <section aria-labelledby="status-heading">
+      <h2 id="status-heading">Status</h2>
+      <table>
+        <caption>One row per idea</caption>
+        <thead>
+          <tr>
+            <th scope="col">Idea</th>
+            <th scope="col">Milestone</th>
+            <th scope="col">State</th>
+            <th scope="col">Last proof</th>
+            <th scope="col">Next</th>
+            <th scope="col">Forecast</th>
+          </tr>
+        </thead>
+        <tbody id="status"></tbody>
+      </table>
+    </section>
+    <section aria-labelledby="gates-heading">
+      <h2 id="gates-heading">Gate runs</h2>
+      <ul id="gates"><!--GATES--></ul>
+    </section>
+  </main>
+  <script src="/inbox.js"></script>
+</body>
+</html>

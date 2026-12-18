@@ -1,0 +1,5 @@
+{
+  "id": "starter",
+  "parts": ["page", "api", "login", "table", "tests"],
+  "reuse": "first"
+}

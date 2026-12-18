@@ -1,0 +1,107 @@
+COMMAND: python3 -m pytest --tb=line -q
+WORKDIR: studio-council
+........................................FFFF..FF..FF.FF...F....F........ [ 60%]
+.....F.........................................                          [100%]
+=================================== FAILURES ===================================
+E   FileNotFoundError: [Errno 2] No such file or directory: 'bwrap'
+/usr/lib/python3.12/subprocess.py:1955: FileNotFoundError: [Errno 2] No such file or directory: 'bwrap'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'bwrap'
+/usr/lib/python3.12/subprocess.py:1955: FileNotFoundError: [Errno 2] No such file or directory: 'bwrap'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'bwrap'
+/usr/lib/python3.12/subprocess.py:1955: FileNotFoundError: [Errno 2] No such file or directory: 'bwrap'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'bwrap'
+/usr/lib/python3.12/subprocess.py:1955: FileNotFoundError: [Errno 2] No such file or directory: 'bwrap'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'bwrap'
+/usr/lib/python3.12/subprocess.py:1955: FileNotFoundError: [Errno 2] No such file or directory: 'bwrap'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'bwrap'
+/usr/lib/python3.12/subprocess.py:1955: FileNotFoundError: [Errno 2] No such file or directory: 'bwrap'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'bwrap'
+/usr/lib/python3.12/subprocess.py:1955: FileNotFoundError: [Errno 2] No such file or directory: 'bwrap'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'bwrap'
+/usr/lib/python3.12/subprocess.py:1955: FileNotFoundError: [Errno 2] No such file or directory: 'bwrap'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'bwrap'
+/usr/lib/python3.12/subprocess.py:1955: FileNotFoundError: [Errno 2] No such file or directory: 'bwrap'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'bwrap'
+/usr/lib/python3.12/subprocess.py:1955: FileNotFoundError: [Errno 2] No such file or directory: 'bwrap'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'bwrap'
+/usr/lib/python3.12/subprocess.py:1955: FileNotFoundError: [Errno 2] No such file or directory: 'bwrap'
+E   AssertionError: Lists differ: ['/agent/repos/OpenMausBot/studio-council/[1029 chars]pyc'] != []
+    
+    First list contains 13 additional elements.
+    First extra element 0:
+    '/agent/repos/OpenMausBot/studio-council/orchestrator/studio_daemon.py'
+    
+    Diff is 1120 characters long. Set self.maxDiff to None to see it.
+/usr/lib/python3.12/unittest/case.py:715: AssertionError: Lists differ: ['/agent/repos/OpenMausBot/studio-council/[1029 chars]pyc'] != []
+E   http.client.RemoteDisconnected: Remote end closed connection without response
+----------------------------- Captured stdout call -----------------------------
+training 127.0.0.1 "GET /health HTTP/1.1" 200 -
+----------------------------- Captured stderr call -----------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 44744)
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/agent/repos/OpenMausBot/studio-council/orchestrator/training_http.py", line 47, in do_POST
+    self._classify(match.group(1))
+  File "/agent/repos/OpenMausBot/studio-council/orchestrator/training_http.py", line 63, in _classify
+    result = classify(
+             ^^^^^^^^^
+  File "/agent/repos/OpenMausBot/studio-council/orchestrator/root_cause.py", line 146, in classify
+    result = _classify(conn, failure_ref, night=night, local_audit=local_audit, now=now)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/OpenMausBot/studio-council/orchestrator/root_cause.py", line 162, in _classify
+    got = _TESTS[name](conn, row, night=night, local_audit=local_audit, now=now)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/OpenMausBot/studio-council/orchestrator/root_cause.py", line 81, in _recall
+    got = _replay(conn, row, {"added_memory": memory_id}, night=night, local_audit=local_audit, now=now)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/OpenMausBot/studio-council/orchestrator/root_cause.py", line 61, in _replay
+    done = replay.run(
+           ^^^^^^^^^^^
+  File "/agent/repos/OpenMausBot/studio-council/orchestrator/replay.py", line 64, in run
+    before = _checked(worktree, None, before_tree)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/OpenMausBot/studio-council/orchestrator/replay.py", line 78, in _checked
+    result = held_back(copy)
+             ^^^^^^^^^^^^^^^
+  File "/agent/repos/OpenMausBot/studio-council/orchestrator/replay.py", line 38, in held_back
+    completed = run_jailed(copy, argv)
+                ^^^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/OpenMausBot/studio-council/orchestrator/replay_jail.py", line 46, in run
+    if subprocess.call(["bwrap", "--version"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) != 0:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 389, in call
+    with Popen(*popenargs, **kwargs) as p:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'bwrap'
+----------------------------------------
+/usr/lib/python3.12/http/client.py:305: http.client.RemoteDisconnected: Remote end closed connection without response
+=========================== short test summary info ============================
+FAILED tests/test_replay.py::ReplayTest::test_evidence_from_a_replay_has_three_parts
+FAILED tests/test_replay.py::ReplayTest::test_one_change_leaves_the_real_worktree
+FAILED tests/test_replay.py::ReplayTest::test_replay_waits_unless_night_or_local_audit
+FAILED tests/test_replay_jail.py::ReplayJailTest::test_check_runs_without_host_secrets_or_host_writes
+FAILED tests/test_root_cause.py::RootCauseTest::test_four_planted_failures_are_tagged_with_evidence_and_a_cap
+FAILED tests/test_root_cause.py::RootCauseTest::test_fourth_replay_is_refused
+FAILED tests/test_root_cause_tags.py::RootCauseTagTest::test_gap_is_written_once
+FAILED tests/test_root_cause_tags.py::RootCauseTagTest::test_model_when_prompt_replay_fails
+FAILED tests/test_root_cause_tags.py::RootCauseTagTest::test_prompt_same_model_stops_before_model
+FAILED tests/test_root_cause_tags.py::RootCauseTagTest::test_recall_sets_miss_and_stops
+FAILED tests/test_root_cause_tags.py::RootCauseTagTest::test_unknown_escalates_to_andy
+FAILED tests/test_run_side.py::RunSideTest::test_db_functions_and_no_sql_outside_db
+FAILED tests/test_training_service.py::TrainingServiceTest::test_http_and_cli_classify_and_refuse
+13 failed, 106 passed in 91.99s (0:01:31)
+EXIT:1

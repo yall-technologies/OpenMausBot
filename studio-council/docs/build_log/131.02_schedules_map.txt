@@ -1,0 +1,3 @@
+131.02 asks for SC/db/migrations/0009_schedules.sql. This track's migrations stay in 0040-0059, so that job is studio-council/db/migrations/0041_schedules.sql (22 lines). It creates schedules (workspace, what, when_iso, cron, who, state, kind) and the v_status view.
+
+The row's test is tests/test_wave3.py::test_schedule_piece_and_grounding, included in docs/build_log/wave3_reaudit.txt. A schedule piece creates a row and GET /api/schedules returns what, when_iso, who=andy, and state=armed.

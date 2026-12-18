@@ -1,0 +1,10 @@
+{
+  "id": "weekly-upkeep",
+  "bot": "ops-support",
+  "cron": "0 9 * * 1",
+  "timezone": "America/Denver",
+  "prompt": "control/routines/weekly_upkeep.md",
+  "enabled": true,
+  "overlap": "skip",
+  "timeout_minutes": 60
+}

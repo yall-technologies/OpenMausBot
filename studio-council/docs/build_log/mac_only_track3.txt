@@ -1,0 +1,40 @@
+These boxes need a Mac, the live council proxy, or the Owner on live HorseGPT. They were not run in this VM.
+
+136.12 Check 7.1 needs git -C the Mac OpenMausBot checkout.
+138.05 and 138.06 Check 7.2 needs curl 127.0.0.1:8010/v1/models. No council proxy is running here.
+139.05 Check 7.3 needs a live proxy tool call.
+140.07 and 140.08 Check 7.4 needs a jailed OpenCode process kept for 10 minutes on the Mac.
+143.06 and 143.07 Check 7.5 needs the Mac Settings, AI, Routing test button.
+144.08 and 144.09 Check 7.6 needs a live council bot reading a skill body.
+145.09 and 145.10 Check 7.7 needs the local voice server.
+175 Step 9.3 needs the Owner to type a real idea and a live HorseGPT merge.
+
+Wave 5 HorseGPT boundary. These boxes need a file, command, or database in the real HorseGPT repo or its Supabase project. HorseGPT untouched per owner boundary. The studio gate that covers the same rules runs on a scratch tree under studio-council/tests/.
+
+136, 136.08 npm run quality on HorseGPT main.
+136.01 through 136.07 web/eslint.config.mjs, web/.jscpd.json, web/knip.json, web/scripts/quality-baseline.mjs, the quality script, web/package.json, and web-ci.yml.
+136.11 idea-to-live needs the live HorseGPT app through steps 7.1-7.6.
+136.30 Renovate grouped pull request on HorseGPT.
+138, 138.03 npm run test:unit on the HorseGPT web app.
+138.01 and 138.02 web/lib/miniapps/types.ts and web/tests/unit/miniapps-registry.test.mjs.
+139, 139.01 through 139.04 HorseGPT Supabase migration, undo, and npm run test:db.
+140.01 through 140.03 web/proxy.ts, web/lib/miniapps/host.ts, and web/tests/e2e/subdomain.spec.ts.
+144, 144.04 npm run test:db on the generated policies.
+144.01 and 144.02 web/scripts/policy-templates and web/tests/unit/miniapp-table.test.mjs.
+144.07 templates derived from the HorseGPT CI database policies.
+144.26 a migration proved on a Supabase preview branch.
+
+Wave 6 HorseGPT boundary. HorseGPT untouched per owner boundary.
+
+138.12 npm run test:db on the HorseGPT app.
+138.22 apply, undo, apply on the CI Postgres.
+138.32 the slug route on today's live hosting.
+138.34 the Vercel release job adding a domain.
+142 and 142.02 a test subdomain served over HTTPS by HorseGPT.
+
+Wave 7 HorseGPT boundary. HorseGPT untouched per owner boundary.
+
+145, 145.08 the catalog page and axe on the HorseGPT web app.
+145.02, 145.03, 145.12, 145.13 files under HorseGPT web/.
+145.32 visual_run inside the auditor jail. bwrap is not on this machine.
+148 and 148.01 the starter kit inside the HorseGPT repo that builds, tests, and signs in.

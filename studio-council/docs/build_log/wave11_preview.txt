@@ -1,0 +1,5 @@
+COMMAND: python3 -m pytest tests/test_wave11.py tests/test_wave3.py tests/test_release_flow.py --tb=line -q
+WORKDIR: studio-council
+........                                                                 [100%]
+8 passed in 5.17s
+EXIT:0

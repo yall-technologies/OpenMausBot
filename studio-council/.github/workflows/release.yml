@@ -1,0 +1,13 @@
+name: release
+on:
+  workflow_dispatch:
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: backup
+        run: python3 -m orchestrator.release_path backup --db tracker.db --work release-work
+      - name: migrate
+        run: python3 -m orchestrator.release_path migrate --db tracker.db --work release-work --file db/migrations/0058_outbox.sql
+      - name: deploy
+        run: python3 -m orchestrator.release_path deploy --db tracker.db --work release-work

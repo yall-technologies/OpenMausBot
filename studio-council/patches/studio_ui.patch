@@ -1,0 +1,6 @@
+diff --git a/host/readme.txt b/host/readme.txt
+--- a/host/readme.txt
++++ b/host/readme.txt
+@@ -1 +1,2 @@
+ studio widgets
++pinned

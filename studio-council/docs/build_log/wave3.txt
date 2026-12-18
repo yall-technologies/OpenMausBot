@@ -1,0 +1,16 @@
+COMMAND: python3 -m pytest tests/test_wave3.py tests/test_design_gate.py tests/test_inspector.py tests/test_reference.py tests/test_release_flow.py tests/test_two_lanes.py --tb=line -q
+THEN: bash tests/e2e/test_two_lanes.sh
+WORKDIR: studio-council
+..........                                                               [100%]
+10 passed in 8.57s
+EXIT:0
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /agent/repos/OpenMausBot/studio-council
+configfile: pytest.ini
+collected 1 item
+
+tests/test_two_lanes.py .                                                [100%]
+
+============================== 1 passed in 0.67s ===============================
+SHELL_EXIT:0

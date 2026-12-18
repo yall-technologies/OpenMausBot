@@ -1,0 +1,13 @@
+name: cloud-db
+on:
+  workflow_dispatch:
+jobs:
+  cloud-db:
+    runs-on: ubuntu-latest
+    steps:
+      - name: apply
+        run: python3 -m orchestrator.db.migrate --action apply --db tracker.db --file db/cloud/0002_wheel_mirror.sql
+      - name: undo
+        run: python3 -m orchestrator.db.migrate --action undo --db tracker.db --file db/cloud/0002_wheel_mirror.sql
+      - name: apply
+        run: python3 -m orchestrator.db.migrate --action apply --db tracker.db --file db/cloud/0002_wheel_mirror.sql
