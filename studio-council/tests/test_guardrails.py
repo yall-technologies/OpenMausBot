@@ -83,3 +83,19 @@ def test_planted_demo_ui_and_stub_are_rejected(tmp_path):
     assert any("unverified check stub" in item for item in release_ui(tmp_path))
     page.write_text("<main><h1>Mission Control</h1></main>")
     assert release_ui(tmp_path) == []
+
+
+def test_chaos_files_inject_real_faults():
+    folder = ROOT / "tests" / "chaos"
+    markers = ("sqlite3", "urllib", "timeout", "HTTPServer", "ProgrammingError", "URLError")
+    for path in sorted(folder.glob("*.py")):
+        text = path.read_text()
+        assert "return run_fault" not in text and "broken: bool" not in text
+        assert any(marker in text for marker in markers)
+
+
+def test_first_grade_rejects_long_sentences_and_jargon():
+    from orchestrator.first_grade import grade
+    long = "<p>" + " ".join(["word"] * 13) + "</p>"
+    assert "sentence over 12 words" in grade(long)
+    assert any(item == "jargon idempotency" for item in grade("<p>idempotency</p>"))

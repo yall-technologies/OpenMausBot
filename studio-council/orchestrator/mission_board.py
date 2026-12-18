@@ -1,11 +1,16 @@
 """Assemble Mission Control panels from the tracker."""
 
+import re
+
 from orchestrator.company_view import colour
 from orchestrator.db.mission_store import (
     answers, brakes, ideas, machines, positions, report_lines, routes, shots, steps, trials,
 )
 
-STATES = "loading, empty, error, no permission, offline, success, first use, too much content"
+EIGHT = (
+    "loading", "empty", "error", "no permission", "offline",
+    "success", "first use", "too much content",
+)
 
 
 def board(studio, item_id: str | None = None) -> dict:
@@ -113,7 +118,7 @@ def fragment(data: dict) -> str:
     parts.append(_panel("loops-board", "Loops board", data["company"]))
     parts.append(_panel("needs-you", "Needs you", reds))
     parts.append(_panel("cause", "Cause and effect", data["company"]))
-    parts.append(f'<section id="stage"><h2>Stage</h2><p>{STATES}</p><button type="button">Open stage</button></section>')
+    parts.append('<section id="stage"><h2>Stage</h2><button type="button">Open stage</button></section>')
     return with_states("".join(parts))
 
 
@@ -125,5 +130,17 @@ def _panel(section_id: str, title: str, rows: list[dict]) -> str:
     )
 
 
+def states_for(screen: str) -> list[dict]:
+    return [{"screen": screen, "name": name} for name in EIGHT]
+
+
 def with_states(html: str) -> str:
-    return html.replace("</section>", f"<p>{STATES}</p></section>")
+    sections = html.split("</section>")
+    ids = re.findall(r'<section id="([^"]+)"', html)
+    if len(ids) != len(sections) - 1:
+        return html
+    built = []
+    for section_id, chunk in zip(ids, sections):
+        items = "".join(f'<li data-state="{name}">{name}</li>' for name in EIGHT)
+        built.append(chunk + f'<ol class="states" data-screen="{section_id}">{items}</ol></section>')
+    return "".join(built) + sections[-1]

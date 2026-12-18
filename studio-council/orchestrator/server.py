@@ -38,7 +38,9 @@ class StudioHandler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         query = parse_qs(parsed.query)
         # A release probe calls this server back for /health. Holding the lock across that call deadlocks.
-        reentrant = parsed.path == "/health" or (method == "POST" and parsed.path == "/api/release")
+        reentrant = parsed.path in {"/health", "/api/session"} or (
+            method == "POST" and parsed.path in {"/api/release", "/api/chaos"}
+        )
         try:
             body = self._body()
             if reentrant:

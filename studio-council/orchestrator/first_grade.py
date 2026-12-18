@@ -1,6 +1,17 @@
-"""Owner screens stay large, one action to a card, and free of config keys."""
+"""Owner screens stay large, one action to a card, and free of config keys and jargon."""
 
 import re
+from pathlib import Path
+
+GLOSSARY = Path(__file__).resolve().parents[1] / "control" / "glossary.ts"
+
+
+def jargon_words() -> list[str]:
+    text = GLOSSARY.read_text()
+    listed = re.search(r"export const jargon = \[([^\]]*)\]", text)
+    if not listed:
+        return []
+    return re.findall(r'"([^"]+)"', listed.group(1))
 
 
 def grade(text: str) -> list[str]:
@@ -29,4 +40,7 @@ def grade(text: str) -> list[str]:
             break
     if 'data-taps="2"' in text and "spoken" not in text:
         problems.append("needs more than one tap")
+    for word in jargon_words():
+        if re.search(rf"\b{re.escape(word)}\b", text):
+            problems.append(f"jargon {word}")
     return problems
