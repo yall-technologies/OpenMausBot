@@ -2,6 +2,16 @@
   "rooms": {
     "turnTimeoutMinutes": 10
   },
+  "threads": {
+    "maxConcurrentPerBot": 3
+  },
+  "unused": {
+    "botApi": false,
+    "port8800": false,
+    "roomGoal": false,
+    "buildApproval": false,
+    "mcpPlugins": false
+  },
   "instances": {
     "studio-council": {
       "driver": "openai-compat",
