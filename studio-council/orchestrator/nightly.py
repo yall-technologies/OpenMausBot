@@ -75,34 +75,9 @@ def _blocked(conn, now: str) -> bool:
 
 
 def _write_report(conn, studio: Path, tracker: Path, now: str, canary_result: dict | None) -> Path:
-    numbers = night_io.report_numbers(conn)
-    if canary_result is None:
-        verdict = "YELLOW"
-        canary_line = "canary miss tag none expect none"
-    elif canary_result["caught"]:
-        verdict = "GREEN"
-        canary_line = f"canary caught tag {canary_result['tag']} expect {canary_result['expect']}"
-    else:
-        verdict = "RED"
-        canary_line = f"RED canary miss tag {canary_result['tag']} expect {canary_result['expect']}"
-    lines = [
-        f"STUDIO HEALTH {now[:10]} VERDICT: {verdict}",
-        f"open complaints {numbers['open_complaints']}",
-        f"improvements {numbers['improvements']}",
-        "causes " + json.dumps(numbers["causes"], sort_keys=True),
-        canary_line,
-    ]
-    extra = studio / "reports" / "night" / now[:10] / "line13.txt"
-    if extra.is_file():
-        lines.append(extra.read_text().strip())
-    text = "\n".join(lines) + "\n"
-    folder = guard(studio / "reports" / "daily", studio, tracker)
-    folder.mkdir(parents=True, exist_ok=True)
-    path = guard(folder / f"{now[:10]}.md", studio, tracker)
-    path.write_text(text)
-    guard(path.with_suffix(".json"), studio, tracker).write_text(json.dumps({
-        "verdict": verdict, "numbers": numbers, "canary": canary_result,
-    }))
+    from reports.daily import write
+    path = write(conn, studio, now, canary_result)
+    guard(path, studio, tracker)
     return path
 
 
@@ -204,6 +179,7 @@ def run(conn, studio: Path, tracker: Path, now: str, *, crash_after: int | None 
         (9, lambda: _mine(conn, studio, now, day, proxy, seats_from(config))),
         (6, lambda: _fixes(conn, studio, now)),
         (7, lambda: housekeeping(conn, studio, tracker, now, lambda path: guard(path, studio, tracker), lambda line: _log(night_log, line))),
+        (10, lambda: _steward(conn, studio, now, night_log)),
         (8, lambda: _write_report(conn, studio, tracker, now, _saved_canary(day))),
     )
     for step, work in steps:
@@ -238,6 +214,13 @@ def _saved_canary(day: Path) -> dict | None:
 def _canary(conn, studio, tracker, now, day, name) -> dict:
     result = canary.run_case(conn, studio, now, name)
     guard(day / "canary.json", studio, tracker).write_text(json.dumps(result))
+    return result
+
+
+def _steward(conn, studio: Path, now: str, night_log: Path) -> dict:
+    from orchestrator.doc_steward import run as steward
+    result = steward(conn, studio, now)
+    _log(night_log, f"doc_steward office folded {result['folded']}")
     return result
 
 

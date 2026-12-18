@@ -28,6 +28,20 @@ def insert_audit(conn, row: dict) -> None:
     )
 
 
+def latest_trigger(conn, trigger: str):
+    return conn.execute(
+        "SELECT id, state FROM audits WHERE trigger = ? ORDER BY started_at DESC LIMIT 1",
+        (trigger,),
+    ).fetchone()
+
+
+def running_trigger(conn, trigger: str):
+    return conn.execute(
+        "SELECT id FROM audits WHERE trigger = ? AND state = 'running'",
+        (trigger,),
+    ).fetchone()
+
+
 def open_audit(conn, workspace: str):
     return conn.execute(
         "SELECT * FROM audits WHERE workspace IS ? AND state = 'running' ORDER BY started_at DESC LIMIT 1",

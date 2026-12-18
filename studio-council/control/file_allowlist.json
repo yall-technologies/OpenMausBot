@@ -2,5 +2,14 @@
   {"pattern": "studio-council/control/*", "kind": "living", "owner": "ai-council", "purpose": "rules the Studio reads"},
   {"pattern": "studio-council/orchestrator/*", "kind": "code", "owner": "engineering", "purpose": "one job per file"},
   {"pattern": "studio-council/docs/build_log/*", "kind": "log", "owner": "qa-release", "purpose": "proof"},
-  {"pattern": "studio-council/scratch/*", "kind": "scratch", "owner": "engineering", "purpose": "junk that git ignores"}
+  {"pattern": "studio-council/scratch/*", "kind": "scratch", "owner": "engineering", "purpose": "junk that git ignores"},
+  {"pattern": "control/", "kind": "living", "owner": "office", "purpose": "control files"},
+  {"pattern": "evals/", "kind": "code", "owner": "engineering", "purpose": "cases"},
+  {"pattern": "reports/", "kind": "log", "owner": "office", "purpose": "reports"},
+  {"pattern": "docs/", "kind": "living", "owner": "office", "purpose": "the living document"},
+  {"pattern": "scratch/", "kind": "scratch", "owner": "office", "purpose": "junk files"},
+  {"pattern": "orchestrator/", "kind": "code", "owner": "engineering", "purpose": "code"},
+  {"pattern": "tests/", "kind": "code", "owner": "qa-release", "purpose": "tests"},
+  {"pattern": "db/", "kind": "code", "owner": "engineering", "purpose": "migrations"},
+  {"pattern": "bin/", "kind": "code", "owner": "engineering", "purpose": "commands"}
 ]

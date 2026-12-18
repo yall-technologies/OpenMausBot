@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from orchestrator.db import improve_io as io
+from orchestrator.db.connect import run_immediate
 from orchestrator.evals_run import parse_case, run_case, run_suite
 from orchestrator.fix_files import apply_patch, commit_paths, unified_diff
 from orchestrator.rule_provenance import blocked_addition
@@ -42,18 +43,7 @@ def _protected(path: str, diff: str, rules: dict) -> list[str]:
 
 
 def _transaction(conn, work):
-    owns = not conn.in_transaction
-    if owns:
-        conn.execute("BEGIN IMMEDIATE")
-    try:
-        result = work()
-    except Exception:
-        if owns:
-            conn.rollback()
-        raise
-    if owns:
-        conn.commit()
-    return result
+    return run_immediate(conn, work)
 
 
 def propose(conn, *, root: Path, now: str, phoenix_url: str, kind: str, target_path: str, new_text: str,

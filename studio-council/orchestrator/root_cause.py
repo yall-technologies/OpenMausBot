@@ -5,6 +5,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 from orchestrator import replay
+from orchestrator.db.connect import run_immediate
 from orchestrator.db import root_cause_io as io
 
 PENDING = "pending"
@@ -139,18 +140,7 @@ def _pack(extra: dict, ran: list[str], results: dict) -> dict:
 
 
 def classify(conn, failure_ref: str, *, night: bool = False, local_audit: bool = False, now: str) -> dict:
-    owns = not conn.in_transaction
-    if owns:
-        conn.execute("BEGIN IMMEDIATE")
-    try:
-        result = _classify(conn, failure_ref, night=night, local_audit=local_audit, now=now)
-    except Exception:
-        if owns:
-            conn.rollback()
-        raise
-    if owns:
-        conn.commit()
-    return result
+    return run_immediate(conn, lambda: _classify(conn, failure_ref, night=night, local_audit=local_audit, now=now))
 
 
 def _classify(conn, failure_ref: str, *, night: bool, local_audit: bool, now: str) -> dict:

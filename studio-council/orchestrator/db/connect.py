@@ -24,3 +24,18 @@ def transaction(conn: sqlite3.Connection):
         raise
     else:
         conn.execute("COMMIT")
+
+
+def run_immediate(conn: sqlite3.Connection, work):
+    owns = not conn.in_transaction
+    if owns:
+        conn.execute("BEGIN IMMEDIATE")
+    try:
+        result = work()
+    except Exception:
+        if owns:
+            conn.rollback()
+        raise
+    if owns:
+        conn.commit()
+    return result
