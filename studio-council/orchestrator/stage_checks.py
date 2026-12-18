@@ -5,7 +5,6 @@ from datetime import datetime
 from pathlib import Path
 
 from orchestrator.db.check_reads import (
-    broken_runs,
     integrity,
     loop_tokens,
     open_incidents,
@@ -61,13 +60,19 @@ def key_identity(db: Path) -> int:
 
 
 def inspector_sample(db: Path) -> int:
+    from orchestrator.db.sample_store import file_wrong, recent_runs, wrong_judgement
     conn = _db(db)
     try:
-        count = broken_runs(conn)
+        sample = recent_runs(conn, 10)
+        wrong = [row for row in sample if wrong_judgement(row)]
+        stamp = datetime.now().isoformat(timespec="seconds")
+        for row in wrong:
+            file_wrong(conn, row, stamp)
+        conn.commit()
     finally:
         conn.close()
-    print(f"broken {count}")
-    return 10 if count else 0
+    print(f"sampled {len(sample)} wrong {len(wrong)}")
+    return 10 if wrong else 0
 
 
 def weekly_cost(db: Path, max_tokens: int) -> int:

@@ -103,6 +103,10 @@ def route(studio, method: str, path: str, body: dict, query: dict, ui_dir: Path)
         return 200, {"order": [row["id"] for row in order_loops(rows, usage)]}, "application/json"
     if method == "GET" and path == "/api/loop-runs":
         return 200, studio.loops.runs(), "application/json"
+    if method == "GET" and path == "/api/loop-cost":
+        return 200, studio.loop_cost(), "application/json"
+    if method == "GET" and path == "/api/routines":
+        return 200, studio.routine_list(), "application/json"
     if method == "GET" and path == "/api/incidents":
         return 200, studio.loops.incidents(), "application/json"
     if method == "GET" and path == "/api/loops/report":
@@ -145,6 +149,8 @@ def route(studio, method: str, path: str, body: dict, query: dict, ui_dir: Path)
         return 200, {"result": studio.loop_proposal(body["loop_id"])}, "application/json"
     if method == "POST" and path == "/api/loops/hand":
         return 200, studio.hand_run(body["loop_id"], datetime.fromisoformat(body["now"])), "application/json"
+    if method == "POST" and path == "/api/routines/weekly":
+        return 200, studio.weekly_upkeep(body["now"]), "application/json"
     if method == "POST" and path == "/api/loops/watch":
         return 200, {"handled": studio.watch_items(body["loop_id"], body["items"], body["now"])}, "application/json"
     if method == "POST" and path.startswith("/api/incidents/") and path.endswith("/close"):

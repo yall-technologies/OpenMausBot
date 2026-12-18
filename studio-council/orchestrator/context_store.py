@@ -24,17 +24,3 @@ def next_brief(root: Path, user: str, project: str) -> str:
                 parts.append(path.read_text(encoding="utf-8"))
     return "\n".join(parts)
 
-
-def export_bytes(root: Path) -> dict[str, bytes]:
-    blob = {}
-    for path in sorted(root.rglob("*")):
-        if path.is_file():
-            blob[str(path.relative_to(root))] = path.read_bytes()
-    return blob
-
-
-def import_bytes(dest: Path, blob: dict[str, bytes]) -> None:
-    for relative, data in blob.items():
-        target = dest / relative
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(data)

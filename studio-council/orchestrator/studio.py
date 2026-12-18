@@ -5,7 +5,9 @@ import threading
 from datetime import datetime
 from pathlib import Path
 
-from orchestrator.context_store import export_bytes, import_bytes, next_brief, store_decision
+from orchestrator.context_export import export_bytes
+from orchestrator.context_import import import_bytes
+from orchestrator.context_store import next_brief, store_decision
 from orchestrator.db.apply_migrations import apply_migrations
 from orchestrator.db.control_store import ControlStore
 from orchestrator.db.ids import new_id
@@ -26,6 +28,7 @@ from orchestrator.error_budget import allow_merge, record_probes
 from orchestrator.inspector import judge
 from orchestrator.lanes import claim as claim_lane_row
 from orchestrator.readiness import record as record_readiness
+from orchestrator.routines import describe, run_weekly, weekly_due
 from orchestrator.reference_brief import engineering_brief
 from orchestrator.staged_release import run_release
 from orchestrator.work_order import validate
@@ -89,7 +92,18 @@ class Studio:
             fired = fire_due(self, now)
             filed = file_due_asks(self, now.isoformat(timespec="seconds"))
         ran = run_due(self, now, usage_short)
-        return {"fired": fired, "filed": filed, "loops": ran}
+        weekly = run_weekly(self, now.isoformat(timespec="seconds")) if weekly_due(now) else None
+        return {"fired": fired, "filed": filed, "loops": ran, "weekly": weekly}
+
+    def routine_list(self) -> list[dict]:
+        return [describe()]
+
+    def weekly_upkeep(self, at: str) -> dict:
+        return run_weekly(self, at)
+
+    def loop_cost(self) -> list[dict]:
+        from orchestrator.db.routine_store import cost_rows
+        return cost_rows(self.unit.conn)
 
     def checkoff(self, item_id: str, proof_ref: str, proof_by: str, worker: str) -> None:
         self.inbox.complete(item_id, proof_ref, proof_by, worker)
