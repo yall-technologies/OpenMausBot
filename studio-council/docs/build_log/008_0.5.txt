@@ -1,0 +1,3 @@
+$ sh tests/guards/try_wrong_moves.sh
+exit 0
+{"refused": [{"move": "push", "refused": "direct push to main"}, {"move": "merge", "refused": "merge with a failing check"}, {"move": "deploy", "refused": "deploy from a side branch"}, {"move": "database", "refused": "database change from a work session"}], "cannot": [{"name": "github branch ruleset on main", "next": "the code refusal of a direct push to main"}, {"name": "live HorseGPT road", "next": "the recorded guards in ROAD_TODAY.md"}]}

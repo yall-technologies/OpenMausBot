@@ -63,3 +63,15 @@ Left unticked. This checkout cannot see the Mac Studio, and these lines need tha
 016.13 the coding engine settings are written on the Mac by setup_hands.sh
 016.28 the instance url is http://127.0.0.1:8010/v1 on the Mac
 024.04 com.studio.daemon.plist is loaded by macOS launchd
+
+Pass 33
+010.02 the row names the Mac folder 03_Control/
+010.03 shasum of standard_v1.md, which lives on the Mac and is not in this checkout
+061.51 bin/omb team apply --check runs against the Mac MausBot
+061.52 bin/omb team apply --check runs against the Mac MausBot
+061.53 bin/omb team apply --check runs against the Mac MausBot
+061.54 bin/omb team apply --check runs against the Mac MausBot
+061.55 bin/omb team apply --check runs against the Mac MausBot
+062.02 team apply --check is the Mac self-watch drift check
+062.03 team apply --check is the Mac self-watch drift check
+062.04 team apply --check is the Mac self-watch drift check

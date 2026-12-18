@@ -66,7 +66,9 @@ def run(conn, studio: Path, tracker: Path, now: str, guard, log) -> None:
     guard(day / "routes_refresh.json").write_text(json.dumps(routes))
     log(f"route_log {routes['n']} pass_first {routes['pass_first']}")
     indexed = idea_index(studio)
+    from orchestrator.guards import weekly
     from orchestrator.idea_index import rebuild
+    weekly(studio)
     rebuild(conn, studio)
     guard(day / "idea_index.json").write_text(json.dumps(indexed))
     log(f"idea_index {len(indexed)}")

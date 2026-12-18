@@ -16,6 +16,10 @@ class HarnessTest(unittest.TestCase):
         self.assertEqual(council_names(), list(COUNCILS))
         plugins = load_all()
         self.assertEqual(set(plugins), set(COUNCILS))
+        for name in ("ceo", "office", "product", "engineering", "qa-release", "ai-council", "growth", "legal-safety", "ops-support"):
+            self.assertEqual(plugins[name]["id"], name)
+            for check in plugins[name]["checks"]:
+                self.assertTrue((ROOT / "checks" / f"{check['id']}.py").is_file())
         daemon = (ROOT / "orchestrator" / "studio_daemon.py").read_text()
         for name in COUNCILS:
             self.assertNotIn(f'"{name}"', daemon)
