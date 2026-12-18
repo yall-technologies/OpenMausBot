@@ -221,3 +221,17 @@ box_id	status	proof_file	test_cmd	commit_sha
 198.05	DONE	studio-council/docs/build_log/198.05_combined.txt	tests/e2e/test_one_answer.sh	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
 198.06	DONE	studio-council/docs/build_log/198.06_three_questions.txt	tests/e2e/test_one_answer.sh	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
 198.07	DONE	studio-council/docs/build_log/198.07_supported_path.txt	tests/e2e/test_one_answer.sh	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+193.37	DONE	studio-council/docs/build_log/193.37_red_each.txt	python3 -m pytest tests/test_verdict.py -q --tb=line	874ba50ac8054e0c78864180dba4a0756ad438dd
+196.04	DONE	studio-council/docs/build_log/196.04_status_time.txt	python3 -m pytest tests/test_voice.py -q --tb=line	874ba50ac8054e0c78864180dba4a0756ad438dd
+196.05	DONE	studio-council/docs/build_log/196.05_unchanged.txt	python3 -m pytest tests/test_voice.py -q --tb=line	874ba50ac8054e0c78864180dba4a0756ad438dd
+196.06	DONE	studio-council/docs/build_log/196.06_deploy_link.txt	python3 -m pytest tests/test_voice.py -q --tb=line	874ba50ac8054e0c78864180dba4a0756ad438dd
+200	DONE	studio-council/docs/build_log/200_10.11.txt	python3 -m pytest tests/test_distill.py -q --tb=line	874ba50ac8054e0c78864180dba4a0756ad438dd
+200.01	DONE	studio-council/docs/build_log/200.01_examples.txt	python3 -m pytest tests/test_distill.py -q --tb=line	874ba50ac8054e0c78864180dba4a0756ad438dd
+200.02	DONE	studio-council/docs/build_log/200.02_no_wrong.txt	python3 -m pytest tests/test_distill.py -q --tb=line	874ba50ac8054e0c78864180dba4a0756ad438dd
+200.03	DONE	studio-council/docs/build_log/200.03_gitleaks.txt	python3 -m pytest tests/test_distill.py -q --tb=line	874ba50ac8054e0c78864180dba4a0756ad438dd
+200.04	DONE	studio-council/docs/build_log/200.04_three_examples.txt	python3 -m pytest tests/test_distill.py -q --tb=line	874ba50ac8054e0c78864180dba4a0756ad438dd
+200.05	DONE	studio-council/docs/build_log/200.05_scores.txt	python3 -m pytest tests/test_distill.py -q --tb=line	874ba50ac8054e0c78864180dba4a0756ad438dd
+200.06	DONE	studio-council/docs/build_log/200.06_never_decides.txt	python3 -m pytest tests/test_distill.py -q --tb=line	874ba50ac8054e0c78864180dba4a0756ad438dd
+200.07	DONE	studio-council/docs/build_log/200.07_private.txt	python3 -m pytest tests/test_distill.py -q --tb=line	874ba50ac8054e0c78864180dba4a0756ad438dd
+200.08	DONE	studio-council/docs/build_log/200.08_keep_higher.txt	python3 -m pytest tests/test_distill.py -q --tb=line	874ba50ac8054e0c78864180dba4a0756ad438dd
+200.09	DONE	studio-council/docs/build_log/200.09_stage3.txt	python3 -m pytest tests/test_shadow.py::ShadowTest::test_twenty_failures_propose_a_prompt_and_skip_the_held_out_case -q --tb=line	874ba50ac8054e0c78864180dba4a0756ad438dd
