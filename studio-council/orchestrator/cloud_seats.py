@@ -3,23 +3,23 @@
 from orchestrator.bot_route import COUNCILS
 
 MODELS = (
-    "deepseek-v4.1-flash",
+    "ergo",
     "glm-5.4",
-    "minimax-m3.1-flash",
+    "hy4",
     "kimi-k3.1-pro",
 )
 
 KEY_ENV = {
-    "deepseek-v4.1-flash": "OLLAMA_KEY_DEEPSEEK",
+    "ergo": "OLLAMA_KEY_ERGO",
     "glm-5.4": "OLLAMA_KEY_GLM",
-    "minimax-m3.1-flash": "OLLAMA_KEY_MINIMAX",
+    "hy4": "OLLAMA_KEY_HY4",
     "kimi-k3.1-pro": "OLLAMA_KEY_KIMI",
 }
 
 URL_ENV = {
-    "deepseek-v4.1-flash": "OLLAMA_URL_DEEPSEEK",
+    "ergo": "OLLAMA_URL_ERGO",
     "glm-5.4": "OLLAMA_URL_GLM",
-    "minimax-m3.1-flash": "OLLAMA_URL_MINIMAX",
+    "hy4": "OLLAMA_URL_HY4",
     "kimi-k3.1-pro": "OLLAMA_URL_KIMI",
 }
 
