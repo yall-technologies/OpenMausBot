@@ -1,8 +1,11 @@
 """Pick a hands model. The chairman and qwen3-8b are never hands."""
 
+import json
 import math
 
 from orchestrator.cloud_seats import GROUNDING_MODEL, MODELS, chair_model
+from orchestrator.db.ids import new_id
+from orchestrator.db.insert_route_log import insert_route_log
 
 LOCAL = "gpt-oss-120b"
 VISION = "ornith-1.5-122b"
@@ -40,7 +43,28 @@ def pick(cell: list[dict], *, risk: str, needs_vision: bool, cloud_up: set[str],
     return {"model": up[choice][1], "rule": "explore" if choice else "bar"}
 
 
+def opening_level(risk: str, ladder_length: int) -> int:
+    if ladder_length < 1:
+        raise ValueError("a ladder needs a model")
+    return 0 if risk == "high" else ladder_length - 1
+
+
 def heal_model(ladder: list[str], level: int, attempt: int) -> str:
-    if attempt <= 1:
-        return ladder[level]
-    return ladder[min(level + 1, len(ladder) - 1)]
+    """Ladder index 0 is the top. Heal 1 stays. Heal 2 moves one step toward the top."""
+    if level < 0 or level >= len(ladder):
+        raise ValueError("level is off the ladder")
+    if attempt >= 2:
+        level = max(0, level - 1)
+    return ladder[level]
+
+
+def move_level(current: int, proposed: int) -> int:
+    if proposed > current:
+        raise ValueError("an item does not move down")
+    return proposed
+
+
+def record_choice(conn, event_id: str, decided_at: str, started_at: str, candidates: list, picked: str, rule: str, level: int) -> None:
+    if decided_at >= started_at:
+        raise ValueError("the route log is written before the job starts")
+    insert_route_log(conn, new_id(), event_id, decided_at, json.dumps(candidates), picked, rule, level)

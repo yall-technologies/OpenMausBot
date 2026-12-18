@@ -662,22 +662,22 @@ THE BOXES
     [ ] 025.02 · 20 MIN · PRD line 1789 B14 · file · SC/control/gates.json: Create or change this file as the row says || DONE WHEN: the file exists, holds one job, is 300 lines or fewer, and the row's test uses it
     [ ] 025.03 · 15 MIN · PRD line 1789 B14 · check · Make this true || DONE WHEN: `pytest SC/tests/test_gates.py`: a planted type error yields exit ≠ 0 and a stable signature on two runs
 
-[ ] 026 · 30 MIN · R-66 · PRD: B49.15 Build rows
+[x] 026 · 30 MIN · R-66 · PRD: B49.15 Build rows
     DO: Progress watch (B49.6)
     FILES AND CODE: named in DO, or in the PRD section this row points to
     UI: no screen changes
     DONE WHEN: a fixture job with no artifact at a third of its timebox is interrupted; three identical failing calls end the attempt and start a fresh one
     RIDES WITH: With step 2.4
     PROOF: SC/docs/build_log/026_R-66.txt
-    [ ] 026.01 · 15 MIN · PRD line 193 B49.2 · rule · Plans at most ten lines: A plan is ten lines; three failed fixes on one attempt means a fresh attempt. || DONE WHEN: DERIVED: an eleven-line plan is flagged and a third failed fix starts a fresh attempt
-    [ ] 026.02 · 20 MIN · PRD line 239 B49.6 · file · SC/orchestrator/progress_watch.py: Reads step_runs (B23) while a job runs. || DONE WHEN: DERIVED: the file exists and reads step_runs for a running job
-    [ ] 026.03 · 15 MIN · PRD line 241 B49.6 · rule · Job timebox from past times: Every job has a timebox in minutes, written into its brief or work order by the compiler from past times for that kind of job. || DONE WHEN: DERIVED: a compiled brief carries a timebox in minutes
-    [ ] 026.04 · 15 MIN · PRD line 242 B49.6 · check · Interrupt job with no artifact at a third: A job that has spent a third of its timebox with no artifact (file change, command output, test result) is interrupted with 'Act now: run the smallest thing that could fail.' || DONE WHEN: a fixture job with no artifact at a third of its timebox is interrupted
-    [ ] 026.05 · 15 MIN · PRD line 243 B49.6 · check · Half-time checkpoint by code: A half-time checkpoint is written by code: on track or not. || DONE WHEN: DERIVED: a job at half its timebox gets a code-written checkpoint row
-    [ ] 026.06 · 15 MIN · PRD line 244 B49.6 · check · Three identical calls end attempt: The same tool call with the same arguments three times, or the same test failing three times on one attempt, ends that attempt. || DONE WHEN: three identical failing calls end the attempt
-    [ ] 026.07 · 15 MIN · PRD line 244 B49.6 · rule · Fresh attempt from clean copy: A fresh attempt starts from a clean copy with the failure notes (the 3-then-fresh rule). || DONE WHEN: three identical failing calls end the attempt and start a fresh one
-    [ ] 026.08 · 15 MIN · PRD line 245 B49.6 · rule · Timebox expiry is not a stop: A timebox that runs out reports what shipped, what failed and the next try, and takes a new timebox or goes to Andy through B7. || DONE WHEN: DERIVED: an expired timebox produces a report and a new timebox or an Andy escalation, not a halt
-    [ ] 026.09 · 15 MIN · PRD line 246 B49.6 · check · Plan max ten lines and tick needs test id: Plans are at most ten lines; a tick on a plan line needs the id of a passed test. || DONE WHEN: DERIVED: an eleven-line plan and a tick with no passed-test id are both refused
+    [x] 026.01 · 15 MIN · PRD line 193 B49.2 · rule · Plans at most ten lines: A plan is ten lines; three failed fixes on one attempt means a fresh attempt. || DONE WHEN: DERIVED: an eleven-line plan is flagged and a third failed fix starts a fresh attempt
+    [x] 026.02 · 20 MIN · PRD line 239 B49.6 · file · SC/orchestrator/progress_watch.py: Reads step_runs (B23) while a job runs. || DONE WHEN: DERIVED: the file exists and reads step_runs for a running job
+    [x] 026.03 · 15 MIN · PRD line 241 B49.6 · rule · Job timebox from past times: Every job has a timebox in minutes, written into its brief or work order by the compiler from past times for that kind of job. || DONE WHEN: DERIVED: a compiled brief carries a timebox in minutes
+    [x] 026.04 · 15 MIN · PRD line 242 B49.6 · check · Interrupt job with no artifact at a third: A job that has spent a third of its timebox with no artifact (file change, command output, test result) is interrupted with 'Act now: run the smallest thing that could fail.' || DONE WHEN: a fixture job with no artifact at a third of its timebox is interrupted
+    [x] 026.05 · 15 MIN · PRD line 243 B49.6 · check · Half-time checkpoint by code: A half-time checkpoint is written by code: on track or not. || DONE WHEN: DERIVED: a job at half its timebox gets a code-written checkpoint row
+    [x] 026.06 · 15 MIN · PRD line 244 B49.6 · check · Three identical calls end attempt: The same tool call with the same arguments three times, or the same test failing three times on one attempt, ends that attempt. || DONE WHEN: three identical failing calls end the attempt
+    [x] 026.07 · 15 MIN · PRD line 244 B49.6 · rule · Fresh attempt from clean copy: A fresh attempt starts from a clean copy with the failure notes (the 3-then-fresh rule). || DONE WHEN: three identical failing calls end the attempt and start a fresh one
+    [x] 026.08 · 15 MIN · PRD line 245 B49.6 · rule · Timebox expiry is not a stop: A timebox that runs out reports what shipped, what failed and the next try, and takes a new timebox or goes to Andy through B7. || DONE WHEN: DERIVED: an expired timebox produces a report and a new timebox or an Andy escalation, not a halt
+    [x] 026.09 · 15 MIN · PRD line 246 B49.6 · check · Plan max ten lines and tick needs test id: Plans are at most ten lines; a tick on a plan line needs the id of a passed test. || DONE WHEN: DERIVED: an eleven-line plan and a tick with no passed-test id are both refused
 
 [ ] 027 · 30 MIN · R-74 · PRD: B50.10 Build rows
     DO: Andy's state builder (B50.1) and the fixed result shape (B50.3)
@@ -1001,17 +1001,17 @@ THE BOXES
     [ ] 039.56 · 15 MIN · PRD line 3318 B43.6 · table · no build row in the PRD · routes (0018 DDL): routes columns task_kind, size (S,M,L,any), risk, model, n, passed_first_time CHECK <= n, median_seconds, cost_per_task default 0, source, last_updated; PRIMARY KEY (task_kind,size,risk,model,source). || DONE WHEN: DERIVED: DDL creates table with those checks and key
     [ ] 039.57 · 15 MIN · PRD line 3326 B43.6 · table · no build row in the PRD · route_log (0018 DDL): route_log columns id, event_id references events, decided_at, label_json, overrides_json, candidates_json, picked, rule, level default 0, outcome (pass_first, pass_after_heal, fail), seconds, cost, tenant_id, app_slug (after M4, cost read from council.steps B47). || DONE WHEN: DERIVED: DDL creates table with those columns and outcome check
 
-[ ] 040 · 30 MIN · R-35 · PRD: B14, Build steps and rows: router
+[x] 040 · 30 MIN · R-35 · PRD: B14, Build steps and rows: router
     DO: Going up, and the log
     FILES AND CODE: escalation in `router.py`, daemon hook
     UI: no screen changes
     DONE WHEN: `pytest SC/tests/test_route_escalation.py`: a failed gate keeps the model for heal 1 and moves up for heal 2; a high-risk job starts at the top; no item ever moves down; every routed fixture job has a `route_log` row written before its start time with all candidates listed
     PROOF: SC/docs/build_log/040_R-35.txt
-    [ ] 040.01 · 20 MIN · PRD line 1973 B14 · file · router.py: Create or change this file as the row says || DONE WHEN: the file exists, holds one job, is 300 lines or fewer, and the row's test uses it
-    [ ] 040.02 · 15 MIN · PRD line 1973 B14 · check · Make this true || DONE WHEN: `pytest SC/tests/test_route_escalation.py`: a failed gate keeps the model for heal 1 and moves up for heal 2
-    [ ] 040.03 · 15 MIN · PRD line 1973 B14 · check · Make this true || DONE WHEN: a high-risk job starts at the top
-    [ ] 040.04 · 15 MIN · PRD line 1973 B14 · check · Make this true || DONE WHEN: no item ever moves down
-    [ ] 040.05 · 15 MIN · PRD line 1973 B14 · check · Make this true || DONE WHEN: every routed fixture job has a `route_log` row written before its start time with all candidates listed
+    [x] 040.01 · 20 MIN · PRD line 1973 B14 · file · router.py: Create or change this file as the row says || DONE WHEN: the file exists, holds one job, is 300 lines or fewer, and the row's test uses it
+    [x] 040.02 · 15 MIN · PRD line 1973 B14 · check · Make this true || DONE WHEN: `pytest SC/tests/test_route_escalation.py`: a failed gate keeps the model for heal 1 and moves up for heal 2
+    [x] 040.03 · 15 MIN · PRD line 1973 B14 · check · Make this true || DONE WHEN: a high-risk job starts at the top
+    [x] 040.04 · 15 MIN · PRD line 1973 B14 · check · Make this true || DONE WHEN: no item ever moves down
+    [x] 040.05 · 15 MIN · PRD line 1973 B14 · check · Make this true || DONE WHEN: every routed fixture job has a `route_log` row written before its start time with all candidates listed
 
 [ ] 041 · 30 MIN · R-36 · PRD: B14, Build steps and rows: router
     DO: Proof and self-tuning
@@ -1317,7 +1317,7 @@ THE BOXES
     [ ] 049.122 · 15 MIN · PRD line 3533 B44.17 · table · no build row in the PRD · shadow_runs (DDL): Columns id, improvement_id, message_id, live_result, shadow_result, shadow_turn_id references transcript_turns, ran_at. || DONE WHEN: DERIVED: table exists with those columns
     [ ] 049.123 · 30 MIN · PRD line 3540 B44.17 · migration · no build row in the PRD · Widen grounding_log.failed_check list: grounding_log.failed_check gains stale, contradiction, phantom_action, re_ask, double_answer, not_found_unproven; if 0017 not applied widen its list there, else 0019 rebuilds the table with the wider list (copy, drop, rename). || DONE WHEN: DERIVED: an insert with each new value succeeds
 
-[ ] 050 · 30 MIN · R-99 · PRD: B53.5 Measured, migration, build rows
+[x] 050 · 30 MIN · R-99 · PRD: B53.5 Measured, migration, build rows
     DO: Migration 0030; `owner_terms` seeded from B53.1
     FILES AND CODE: named in DO, or in the PRD section this row points to
     UI: no screen changes
@@ -1326,25 +1326,25 @@ THE BOXES
     PROOF: SC/docs/build_log/050_R-99.txt
     [x] 050.01 · 10 MIN · PRD line 703 B53.1 · seed · owner_terms seed: Olama: Seed owner_terms row mapping heard-as 'Olama' to 'Ollama'. || DONE WHEN: DERIVED: the row exists mapping 'Olama' to 'Ollama' and the ledger quote is unchanged
     [x] 050.02 · 10 MIN · PRD line 703 B53.1 · seed · owner_terms seed: Hermosi / Layla Hermosi: Seed owner_terms row mapping heard-as 'Hermosi / Layla Hermosi' to 'Hormozi'. || DONE WHEN: DERIVED: the row exists mapping 'Hermosi / Layla Hermosi' to 'Hormozi' and the ledger quote is unchanged
-    [ ] 050.03 · 10 MIN · PRD line 703 B53.1 · seed · owner_terms seed: Mouse / Miles Bot / Mass bot: Seed owner_terms row mapping heard-as 'Mouse / Miles Bot / Mass bot' to 'MausBot'. || DONE WHEN: DERIVED: the row exists mapping 'Mouse / Miles Bot / Mass bot' to 'MausBot' and the ledger quote is unchanged
-    [ ] 050.04 · 10 MIN · PRD line 703 B53.1 · seed · owner_terms seed: Force GPT: Seed owner_terms row mapping heard-as 'Force GPT' to 'HorseGPT'. || DONE WHEN: DERIVED: the row exists mapping 'Force GPT' to 'HorseGPT' and the ledger quote is unchanged
-    [ ] 050.05 · 10 MIN · PRD line 703 B53.1 · seed · owner_terms seed: Super base: Seed owner_terms row mapping heard-as 'Super base' to 'Supabase'. || DONE WHEN: DERIVED: the row exists mapping 'Super base' to 'Supabase' and the ledger quote is unchanged
-    [ ] 050.06 · 10 MIN · PRD line 703 B53.1 · seed · owner_terms seed: Colossal: Seed owner_terms row mapping heard-as 'Colossal' to 'Colossus'. || DONE WHEN: DERIVED: the row exists mapping 'Colossal' to 'Colossus' and the ledger quote is unchanged
-    [ ] 050.07 · 10 MIN · PRD line 703 B53.1 · seed · owner_terms seed: 6-inch butt: Seed owner_terms row mapping heard-as '6-inch butt' to '6-inch putt'. || DONE WHEN: DERIVED: the row exists mapping '6-inch butt' to '6-inch putt' and the ledger quote is unchanged
-    [ ] 050.08 · 10 MIN · PRD line 703 B53.1 · seed · owner_terms seed: synchrony: Seed owner_terms row mapping heard-as 'synchrony' to 'sycophancy'. || DONE WHEN: DERIVED: the row exists mapping 'synchrony' to 'sycophancy' and the ledger quote is unchanged
-    [ ] 050.09 · 10 MIN · PRD line 703 B53.1 · seed · owner_terms seed: Eternal Command: Seed owner_terms row mapping heard-as 'Eternal Command' to 'Terminal command'. || DONE WHEN: DERIVED: the row exists mapping 'Eternal Command' to 'Terminal command' and the ledger quote is unchanged
-    [ ] 050.10 · 10 MIN · PRD line 703 B53.1 · seed · owner_terms seed: Jensen Howe: Seed owner_terms row mapping heard-as 'Jensen Howe' to 'Jensen Huang'. || DONE WHEN: DERIVED: the row exists mapping 'Jensen Howe' to 'Jensen Huang' and the ledger quote is unchanged
-    [ ] 050.11 · 10 MIN · PRD line 703 B53.1 · seed · owner_terms seed: not scribe: Seed owner_terms row mapping heard-as 'not scribe' to 'Slack (a search for the word Slack)'. || DONE WHEN: DERIVED: the row exists mapping 'not scribe' to 'Slack (a search for the word Slack)' and the ledger quote is unchanged
-    [ ] 050.12 · 10 MIN · PRD line 703 B53.1 · seed · owner_terms unknown: Grok stones, pat it around: Seed 'Grok stones' and 'pat it around' as unknown, never guessed. || DONE WHEN: DERIVED: the rows exist marked unknown with no guessed meaning
-    [ ] 050.13 · 10 MIN · PRD line 745 B53.1 · seed · owner_terms kernels guessed: 'Kernels' is the first guessed row, stored as guessed with Andy's reading. || DONE WHEN: DERIVED: a 'kernels' row exists with state guessed
-    [ ] 050.14 · 20 MIN · PRD line 745 B53.3 · file · intake_listener.py: Before the splitter, intake_listener.py maps heard-as words to their real ones from owner_terms rows. || DONE WHEN: DERIVED: a heard-as word in a message is mapped to its real word before the splitter
-    [ ] 050.15 · 15 MIN · PRD line 745 B53.3 · rule · Mapped text second field: The ledger still stores his words exactly as heard; the mapped text is a second field. || DONE WHEN: Test: the ledger quote is unchanged
+    [x] 050.03 · 10 MIN · PRD line 703 B53.1 · seed · owner_terms seed: Mouse / Miles Bot / Mass bot: Seed owner_terms row mapping heard-as 'Mouse / Miles Bot / Mass bot' to 'MausBot'. || DONE WHEN: DERIVED: the row exists mapping 'Mouse / Miles Bot / Mass bot' to 'MausBot' and the ledger quote is unchanged
+    [x] 050.04 · 10 MIN · PRD line 703 B53.1 · seed · owner_terms seed: Force GPT: Seed owner_terms row mapping heard-as 'Force GPT' to 'HorseGPT'. || DONE WHEN: DERIVED: the row exists mapping 'Force GPT' to 'HorseGPT' and the ledger quote is unchanged
+    [x] 050.05 · 10 MIN · PRD line 703 B53.1 · seed · owner_terms seed: Super base: Seed owner_terms row mapping heard-as 'Super base' to 'Supabase'. || DONE WHEN: DERIVED: the row exists mapping 'Super base' to 'Supabase' and the ledger quote is unchanged
+    [x] 050.06 · 10 MIN · PRD line 703 B53.1 · seed · owner_terms seed: Colossal: Seed owner_terms row mapping heard-as 'Colossal' to 'Colossus'. || DONE WHEN: DERIVED: the row exists mapping 'Colossal' to 'Colossus' and the ledger quote is unchanged
+    [x] 050.07 · 10 MIN · PRD line 703 B53.1 · seed · owner_terms seed: 6-inch butt: Seed owner_terms row mapping heard-as '6-inch butt' to '6-inch putt'. || DONE WHEN: DERIVED: the row exists mapping '6-inch butt' to '6-inch putt' and the ledger quote is unchanged
+    [x] 050.08 · 10 MIN · PRD line 703 B53.1 · seed · owner_terms seed: synchrony: Seed owner_terms row mapping heard-as 'synchrony' to 'sycophancy'. || DONE WHEN: DERIVED: the row exists mapping 'synchrony' to 'sycophancy' and the ledger quote is unchanged
+    [x] 050.09 · 10 MIN · PRD line 703 B53.1 · seed · owner_terms seed: Eternal Command: Seed owner_terms row mapping heard-as 'Eternal Command' to 'Terminal command'. || DONE WHEN: DERIVED: the row exists mapping 'Eternal Command' to 'Terminal command' and the ledger quote is unchanged
+    [x] 050.10 · 10 MIN · PRD line 703 B53.1 · seed · owner_terms seed: Jensen Howe: Seed owner_terms row mapping heard-as 'Jensen Howe' to 'Jensen Huang'. || DONE WHEN: DERIVED: the row exists mapping 'Jensen Howe' to 'Jensen Huang' and the ledger quote is unchanged
+    [x] 050.11 · 10 MIN · PRD line 703 B53.1 · seed · owner_terms seed: not scribe: Seed owner_terms row mapping heard-as 'not scribe' to 'Slack (a search for the word Slack)'. || DONE WHEN: DERIVED: the row exists mapping 'not scribe' to 'Slack (a search for the word Slack)' and the ledger quote is unchanged
+    [x] 050.12 · 10 MIN · PRD line 703 B53.1 · seed · owner_terms unknown: Grok stones, pat it around: Seed 'Grok stones' and 'pat it around' as unknown, never guessed. || DONE WHEN: DERIVED: the rows exist marked unknown with no guessed meaning
+    [x] 050.13 · 10 MIN · PRD line 745 B53.1 · seed · owner_terms kernels guessed: 'Kernels' is the first guessed row, stored as guessed with Andy's reading. || DONE WHEN: DERIVED: a 'kernels' row exists with state guessed
+    [x] 050.14 · 20 MIN · PRD line 745 B53.3 · file · intake_listener.py: Before the splitter, intake_listener.py maps heard-as words to their real ones from owner_terms rows. || DONE WHEN: DERIVED: a heard-as word in a message is mapped to its real word before the splitter
+    [x] 050.15 · 15 MIN · PRD line 745 B53.3 · rule · Mapped text second field: The ledger still stores his words exactly as heard; the mapped text is a second field. || DONE WHEN: Test: the ledger quote is unchanged
     [ ] 050.16 · 15 MIN · PRD line 755 B53.3 · table · owner_defaults row per open question: An owner_defaults row records the question he did not answer, Andy's choice, why, whether it can be undone, and the one word that changes it; work proceeds on the default; only gear 3 items wait. || DONE WHEN: DERIVED: the row has those fields and work runs on the default
-    [ ] 050.17 · 30 MIN · PRD line 809 B53.5 · migration · SC/db/migrations/0030_owner_side.sql: Migration 0030_owner_side.sql creating owner_terms, owner_defaults, owner_claims; the six new intent fields live where intent is already stored. || DONE WHEN: Test: every heard-as word in B53.1 maps; the ledger quote is unchanged
-    [ ] 050.18 · 15 MIN · PRD line 809 B53.5 · table · owner_terms: Table owner_terms with term, heard_as, meaning, state (guessed or confirmed), ledger_id. || DONE WHEN: DERIVED: the table exists with those columns
-    [ ] 050.19 · 15 MIN · PRD line 809 B53.5 · table · owner_defaults: Table owner_defaults with piece_id, question, choice, why, undoable, change_word, state, ledger_id. || DONE WHEN: DERIVED: the table exists with those columns
-    [ ] 050.20 · 15 MIN · PRD line 809 B53.5 · table · owner_claims: Table owner_claims with piece_id, claim, checked_against, result. || DONE WHEN: DERIVED: the table exists with those columns
-    [ ] 050.21 · 10 MIN · PRD line 813 B53.5 · seed · R-99 owner_terms seeded from B53.1: owner_terms seeded from B53.1, with R-37 (ledger). || DONE WHEN: every heard-as word in B53.1 maps; the ledger quote is unchanged
+    [x] 050.17 · 30 MIN · PRD line 809 B53.5 · migration · SC/db/migrations/0030_owner_side.sql: Migration 0030_owner_side.sql creating owner_terms, owner_defaults, owner_claims; the six new intent fields live where intent is already stored. || DONE WHEN: Test: every heard-as word in B53.1 maps; the ledger quote is unchanged
+    [x] 050.18 · 15 MIN · PRD line 809 B53.5 · table · owner_terms: Table owner_terms with term, heard_as, meaning, state (guessed or confirmed), ledger_id. || DONE WHEN: DERIVED: the table exists with those columns
+    [x] 050.19 · 15 MIN · PRD line 809 B53.5 · table · owner_defaults: Table owner_defaults with piece_id, question, choice, why, undoable, change_word, state, ledger_id. || DONE WHEN: DERIVED: the table exists with those columns
+    [x] 050.20 · 15 MIN · PRD line 809 B53.5 · table · owner_claims: Table owner_claims with piece_id, claim, checked_against, result. || DONE WHEN: DERIVED: the table exists with those columns
+    [x] 050.21 · 10 MIN · PRD line 813 B53.5 · seed · R-99 owner_terms seeded from B53.1: owner_terms seeded from B53.1, with R-37 (ledger). || DONE WHEN: every heard-as word in B53.1 maps; the ledger quote is unchanged
 
 [ ] 051 · 30 MIN · R-114 · PRD: B53.6 A second source: what the Owner's other bot fleet reported (18 Dec, 1:31 AM)
     DO: Migration 0032: `owner_terms.targets`, `loop_cursors`, `key_registry.proves_as` and `proved_at`; view `v_owner_batch`

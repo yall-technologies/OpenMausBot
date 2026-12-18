@@ -23,7 +23,12 @@ BEGIN
 END;
 CREATE TABLE IF NOT EXISTS owner_terms (
   heard TEXT PRIMARY KEY,
-  means TEXT NOT NULL
+  means TEXT NOT NULL,
+  state TEXT NOT NULL DEFAULT 'confirmed',
+  term TEXT,
+  heard_as TEXT,
+  meaning TEXT,
+  ledger_id TEXT
 );
 INSERT OR IGNORE INTO owner_terms (heard, means) VALUES ('Olama', 'Ollama');
-INSERT OR IGNORE INTO owner_terms (heard, means) VALUES ('Hermosi', 'Layla Hermosi');
+INSERT OR IGNORE INTO owner_terms (heard, means) VALUES ('Hermosi', 'Hormozi');

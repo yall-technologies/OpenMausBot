@@ -10,6 +10,7 @@ from pathlib import Path
 
 from orchestrator.bot_route import COUNCILS
 from orchestrator.db.connect import connect
+from orchestrator.db.database_file import database_file
 from orchestrator.db.finish_event import finish_event
 from orchestrator.db.heartbeat import heartbeat
 from orchestrator.db.migrate import apply_all
@@ -123,7 +124,7 @@ def _fail_or_retry(conn, event: dict, exc: TransportError, now: str) -> None:
 
 
 def _start_heartbeat(conn, event_id: str, stamps: list[str], stop: threading.Event):
-    path = _database_file(conn)
+    path = database_file(conn)
     if not path:
         return None
 
@@ -140,11 +141,6 @@ def _start_heartbeat(conn, event_id: str, stamps: list[str], stop: threading.Eve
     thread = threading.Thread(target=beat, daemon=True)
     thread.start()
     return thread
-
-
-def _database_file(conn) -> str:
-    rows = conn.execute("PRAGMA database_list").fetchall()
-    return rows[0][2] if rows and rows[0][2] else ""
 
 
 def _stamp(moment: datetime) -> str:

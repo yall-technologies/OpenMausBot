@@ -75,7 +75,7 @@ class WaveTest(unittest.TestCase):
             extract("qwen3-8b")
         heard = dict(conn.execute("SELECT heard, means FROM owner_terms"))
         self.assertEqual(heard["Olama"], "Ollama")
-        self.assertEqual(heard["Hermosi"], "Layla Hermosi")
+        self.assertEqual(heard["Hermosi"], "Hormozi")
 
 
 if __name__ == "__main__":
