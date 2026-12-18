@@ -14,6 +14,7 @@ COUNCILS = (
 )
 HANDS = ("eng-exec", "qa-exec", "ops-exec")
 BOTS = COUNCILS + HANDS
+REQUIRED_SECTIONS = ("who you are", "scope/boundaries", "what you return", "hard refusals")
 HAND_MARKS = {
     "eng-exec": ("work order", "engineering jail"),
     "qa-exec": ("auditor jail", "measuring"),
@@ -181,6 +182,9 @@ def _souls(root: Path) -> list[Violation]:
             found.append(Violation("soul-boilerplate", f"control/souls/{file_name}", "hands role"))
     sentences: dict[str, set[str]] = {}
     for name, text in texts.items():
+        lowered = text.lower()
+        if any(section not in lowered for section in REQUIRED_SECTIONS) or _meaningful_lines(text) < 15:
+            found.append(Violation("soul-boilerplate", f"control/souls/{name}", "short or missing sections"))
         parts = {" ".join(part.lower().split()) for part in re.split(r"[.\n]", text) if len(part.split()) >= 8}
         sentences[name] = parts
     seen: dict[str, str] = {}
@@ -191,6 +195,15 @@ def _souls(root: Path) -> list[Violation]:
                 break
             seen[part] = name
     return found
+
+
+def _meaningful_lines(text: str) -> int:
+    count = 0
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped and not stripped.startswith("#") and len(stripped.split()) >= 4:
+            count += 1
+    return count
 
 
 def _no_ops(root: Path) -> list[Violation]:

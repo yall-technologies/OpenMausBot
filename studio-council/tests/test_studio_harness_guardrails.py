@@ -50,6 +50,8 @@ class HarnessGuardrailTest(unittest.TestCase):
             self.assertIn("thin-shell", _codes(root))
             (root / "bin" / "empty_job.py").write_text("def run():\n    return 'placeholder'\n")
             self.assertIn("thin-shell", _codes(root))
+            (root / "control" / "souls" / "design.md").write_text("# design\n\nToo short to be a soul.\n")
+            self.assertIn("soul-boilerplate", _codes(root))
 
 
 def _clean_copy(dest: Path) -> None:

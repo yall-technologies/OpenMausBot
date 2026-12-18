@@ -7,7 +7,7 @@ from orchestrator.db.cell import cell
 
 def read_event(conn: sqlite3.Connection, event_id: str) -> dict:
     row = conn.execute(
-        "SELECT id, thread_id, state, kind, workspace, milestone, payload_path FROM events WHERE id = ?",
+        "SELECT id, thread_id, state, kind, workspace, milestone, payload_path, attempt FROM events WHERE id = ?",
         (event_id,),
     ).fetchone()
     if row is None:
@@ -20,4 +20,5 @@ def read_event(conn: sqlite3.Connection, event_id: str) -> dict:
         "workspace": cell(row, "workspace", 4),
         "milestone": cell(row, "milestone", 5),
         "payload_path": cell(row, "payload_path", 6),
+        "attempt": cell(row, "attempt", 7),
     }
