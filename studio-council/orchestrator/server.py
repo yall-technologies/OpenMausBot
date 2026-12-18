@@ -7,6 +7,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from orchestrator.phase7_routes import route_phase7
 from orchestrator.wave6_routes import route_wave6
 from orchestrator.wave7_routes import route_wave7
+from orchestrator.wave8_routes import route_wave8
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
@@ -221,6 +222,9 @@ def route(studio, method: str, path: str, body: dict, query: dict, ui_dir: Path)
     if handled is not None:
         return handled
     handled = route_wave7(studio, method, path, body)
+    if handled is not None:
+        return handled
+    handled = route_wave8(studio, method, path, body)
     if handled is not None:
         return handled
     if method == "GET" and path == "/mission":

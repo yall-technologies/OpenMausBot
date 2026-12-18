@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "required": ["shot", "severity", "kind", "note"],
+  "properties": {
+    "shot": {"type": "string"},
+    "severity": {"enum": ["Broken", "Wrong", "Polish", "OK"]},
+    "kind": {"type": "string"},
+    "note": {"type": "string"}
+  }
+}
