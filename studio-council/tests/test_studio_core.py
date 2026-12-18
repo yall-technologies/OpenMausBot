@@ -20,6 +20,18 @@ EXPECTED = {
     "approvals": ["id", "change", "owner_words_or_link", "at", "backup", "undo_tried"],
     "attorney_list": ["question", "cited_rule", "item", "answer", "at"],
     "guards": ["name", "where_set", "state", "last_wrong_move_test", "result"],
+    "duplicates": ["copy_path", "should_use", "status"],
+    "reviews": [
+        "id", "milestone", "attempt", "reviewer", "worker", "verdict", "seat", "reasons_json", "created_at",
+    ],
+    "checks": [
+        "id", "milestone", "kind", "raised_by", "claim", "test_file", "command", "sha256",
+        "seen_red_at", "ever_failed_on_build", "last_result",
+    ],
+    "gate_runs": [
+        "id", "milestone", "attempt", "command", "exit_code", "output_path",
+        "failure_signature", "diff_sha256", "commit_sha", "created_at",
+    ],
     "organizational_memory": [
         "id", "kind", "title", "body", "workspace", "role", "task_kind", "source_ref", "trust",
         "embedding", "embedding_model", "embedding_dim", "uses", "last_used", "created_at",
