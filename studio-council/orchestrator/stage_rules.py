@@ -49,3 +49,10 @@ def verdict(first: dict[str, str], revised: dict[str, str], objections: list[dic
     else:
         chosen = revised.get("A", "")
     return {"putt": chosen, "kept": kept, "flagged": flagged, "stages": ["0", "1", "2", "3", "4"]}
+
+
+def send_back(reply: str, kept: list[str]) -> dict:
+    missing = [point for point in kept if point not in reply]
+    if not missing:
+        return {"send_back": False}
+    return {"send_back": True, "once": True, "missing": missing}

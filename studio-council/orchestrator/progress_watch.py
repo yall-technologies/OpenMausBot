@@ -1,10 +1,15 @@
 """Watch a running job from its rows. Three identical failures start a fresh attempt."""
 
+from orchestrator.db.desk_io import read_progress
 from orchestrator.db.ids import new_id
 from orchestrator.db.insert_progress_mark import insert_progress_mark
 from orchestrator.db.running_steps import running_steps
 
 INTERRUPT = "Act now: run the smallest thing that could fail."
+
+
+def desk_answers(conn, council: str) -> list[dict]:
+    return read_progress(conn, council)
 
 
 def brief_with_timebox(brief: dict, past_minutes: list[int]) -> dict:
