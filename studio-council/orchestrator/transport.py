@@ -48,15 +48,54 @@ def send(conn, event: dict, *, bin_path, message_file, bot: str, timeout: float,
         raise TransportError(1, "message file is missing")
     if not program.is_file():
         raise TransportError(1, "omb binary is missing")
-    title = f"{event.get('workspace') or 'studio'} {event.get('milestone') or 'item'} {event.get('kind') or 'turn'}"
-    argv = [
-        str(program), "run", bot, "--message-file", str(path), "--task", "new", "--title", title,
-        "--send-id", event["id"], "--wait", "job", "--on-input", "exit", "--timeout", "45m", "--json",
-    ]
+    argv = run_argv(program, bot, path, event)
     completed = _invoke(argv, timeout, runner, stop)
     thread_id = _thread_id(completed.stdout)
     record_send(conn, event["id"], thread_id, completed.returncode, completed.stderr or "", finished_at)
     return thread_id
+
+
+def run_argv(program, bot: str, message_file, event: dict) -> list[str]:
+    title = f"{event.get('workspace') or 'studio'} {event.get('milestone') or 'item'} {event.get('kind') or 'turn'}"
+    return [
+        str(program), "run", bot, "--message-file", str(message_file), "--task", "new", "--title", title,
+        "--send-id", event["id"], "--wait", "job", "--on-input", "exit", "--timeout", "45m", "--json",
+    ]
+
+
+def continue_argv(program, bot: str, message_file, task_id: str) -> list[str]:
+    return [str(program), "run", bot, "--message-file", str(message_file), "--task", task_id]
+
+
+def events_argv(program) -> list[str]:
+    return [str(program), "events", "--kind", "message"]
+
+
+def pause_argv(program) -> list[str]:
+    return [str(program), "bots", "pause", "--all"]
+
+
+def resume_argv(program) -> list[str]:
+    return [str(program), "bots", "resume", "--all"]
+
+
+def interrupt_argv(program, thread_id: str) -> list[str]:
+    return [str(program), "interrupt", "--thread", thread_id, "--tree"]
+
+
+def apply_argv(program, team: str, *, check: bool = False) -> list[str]:
+    argv = [str(program), "team", "apply", team]
+    if check:
+        argv.append("--check")
+    return argv
+
+
+def doctor_argv(program) -> list[str]:
+    return [str(program), "doctor", "--json"]
+
+
+def status_argv(program) -> list[str]:
+    return [str(program), "status", "--json"]
 
 
 def read_events(bin_path, timeout: float, runner=None) -> list[dict]:

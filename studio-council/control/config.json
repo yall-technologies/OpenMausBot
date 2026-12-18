@@ -1,0 +1,21 @@
+{
+  "rooms": {
+    "turnTimeoutMinutes": 10
+  },
+  "instances": {
+    "studio-council": {
+      "driver": "openai-compat",
+      "tools": false
+    },
+    "studio-hands": {
+      "driver": "customAcp",
+      "displayName": "Studio Hands (jailed)",
+      "cli": "jail_exec.sh engineering opencode acp"
+    },
+    "studio-audit": {
+      "driver": "customAcp",
+      "displayName": "Studio Audit hands (read-only jail)",
+      "cli": "jail_exec.sh auditor opencode acp"
+    }
+  }
+}
