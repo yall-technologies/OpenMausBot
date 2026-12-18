@@ -25,7 +25,7 @@ class CouncilTurnTest(unittest.TestCase):
     def test_a_model_can_use_its_own_api_address(self):
         env = {"OLLAMA_URL_GLM": "https://glm.example/v1/chat/completions"}
         self.assertEqual(url_for_model("glm-5.4", env), "https://glm.example/v1/chat/completions")
-        self.assertTrue(url_for_model("deepseek-v4.1-flash", env).startswith("https://ollama.com/"))
+        self.assertTrue(url_for_model("deepseek-v4.1-flash:1214", env).startswith("https://ollama.com/"))
 
     def test_thirteen_councils_are_council_models(self):
         self.assertEqual(len(COUNCILS), 13)
