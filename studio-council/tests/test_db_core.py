@@ -4,6 +4,8 @@ import threading
 import unittest
 from pathlib import Path
 
+from plants import connect as plant
+from orchestrator.db.close_escalation import close_escalation
 from orchestrator.db.connect import connect
 from orchestrator.db.insert_workspace import insert_workspace
 
@@ -67,6 +69,32 @@ class DbCoreTest(unittest.TestCase):
             self.assertEqual(errors, [])
             check = connect(path)
             self.assertEqual(check.execute("SELECT COUNT(*) FROM workspaces").fetchone()[0], 12)
+
+    def test_an_escalation_cannot_close_without_a_playbook(self):
+        with tempfile.TemporaryDirectory() as raw:
+            conn = plant(Path(raw))
+            with self.assertRaises(ValueError):
+                close_escalation(conn, "e1", "", "2026-12-18T00:00:00Z")
+            with self.assertRaises(ValueError):
+                close_escalation(conn, "e1", "missing", "2026-12-18T00:00:00Z")
+            with self.assertRaises(sqlite3.IntegrityError):
+                conn.execute(
+                    "INSERT INTO escalation_closes (escalation_id, playbook_id, closed_at) VALUES ('e1', '', '2026-12-18T00:00:00Z')"
+                )
+            conn.execute(
+                "INSERT INTO playbooks (signature, detect, fix_steps, root_cause, standard_change) "
+                "VALUES ('pb1', 'the gate failed', 'rerun the gate', 'process', 'none')"
+            )
+            close_escalation(conn, "e1", "pb1", "2026-12-18T00:00:00Z")
+            saved = conn.execute("SELECT playbook_id FROM escalation_closes WHERE escalation_id = 'e1'").fetchone()[0]
+            self.assertEqual(saved, "pb1")
+            columns = [row[1] for row in conn.execute("PRAGMA table_info(escalations)")]
+            self.assertNotIn("playbook_id", columns)
+            columns = [row[1] for row in conn.execute("PRAGMA table_info(corrections_log)")]
+            self.assertEqual(columns, ["id", "ledger_id", "hits_found", "hits_fixed", "case_id", "closed_at"])
+            definition = conn.execute("SELECT sql FROM sqlite_master WHERE name = 'corrections_log'").fetchone()[0]
+            self.assertIn("hits_fixed <= hits_found", definition)
+            conn.close()
 
 
 if __name__ == "__main__":

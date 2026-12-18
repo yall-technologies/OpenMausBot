@@ -1,5 +1,6 @@
 """The night miner writes a ledger row and a fix only when the quote is in the turn."""
 
+import json
 import sqlite3
 import subprocess
 import tempfile
@@ -27,6 +28,13 @@ SEED = [
 
 
 class MinerTest(unittest.TestCase):
+    def test_correction_phrases_match_the_seed_list(self):
+        phrases = json.loads((ROOT / "control" / "correction_phrases.json").read_text())
+        self.assertEqual(phrases, [
+            "I already told you", "didn't you just", "that's not true",
+            "again", "do you know what", "go back through",
+        ])
+
     def test_a_real_quote_writes_the_ledger_and_a_fix_and_a_miss_does_not(self):
         with tempfile.TemporaryDirectory() as raw:
             directory = Path(raw)

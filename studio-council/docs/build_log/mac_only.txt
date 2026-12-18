@@ -80,3 +80,65 @@ Pass 34
 029 the remaining clause is a live ceo bot and the proxy log of its five stages on the Mac
 029.03 the live ceo bot that returns plan JSON runs on the Mac
 029.04 the proxy log of the five stages runs on the Mac
+
+Pass 35
+009.70 bin/omb team apply --check runs against the Mac MausBot
+010 the remaining clause is the shasum of standard_v1.md, which lives on the Mac and is not in this checkout
+016.37 jail_exec.sh runs macOS sandbox-exec
+016.40 bin/omb team apply --check runs against the Mac MausBot
+018 the live HorseGPT bake-off has not been run
+018.02 the live HorseGPT bake-off has not been run
+018.03 the live HorseGPT bake-off has not been run
+018.04 the live HorseGPT bake-off has not been run
+018.05 the live HorseGPT bake-off has not been run
+018.06 the live HorseGPT bake-off has not been run
+018.07 the live HorseGPT bake-off has not been run
+018.08 the live HorseGPT bake-off has not been run
+018.09 the live HorseGPT bake-off has not been run
+018.10 the live HorseGPT bake-off has not been run
+018.11 the live HorseGPT bake-off has not been run
+018.12 the live HorseGPT bake-off has not been run
+018.13 the live HorseGPT bake-off has not been run
+018.14 the live HorseGPT bake-off has not been run
+018.15 the live HorseGPT bake-off has not been run
+018.16 the live HorseGPT bake-off has not been run
+018.17 the live HorseGPT bake-off has not been run
+018.18 the live HorseGPT bake-off has not been run
+018.19 the live HorseGPT bake-off has not been run
+018.20 the live HorseGPT bake-off has not been run
+018.21 the live HorseGPT bake-off has not been run
+018.22 the live HorseGPT bake-off has not been run
+018.23 the live HorseGPT bake-off has not been run
+018.24 the live HorseGPT bake-off has not been run
+018.25 the live HorseGPT bake-off has not been run
+018.26 the live HorseGPT bake-off has not been run
+018.27 the live HorseGPT bake-off has not been run
+018.28 the live HorseGPT bake-off has not been run
+018.29 the live HorseGPT bake-off has not been run
+034 the HorseGPT page, the live pull request, and the Vercel preview run on the Mac
+034.01 the HorseGPT page, the live pull request, and the Vercel preview run on the Mac
+034.02 the HorseGPT page, the live pull request, and the Vercel preview run on the Mac
+034.03 the HorseGPT page, the live pull request, and the Vercel preview run on the Mac
+034.04 the HorseGPT page, the live pull request, and the Vercel preview run on the Mac
+034.05 the HorseGPT page, the live pull request, and the Vercel preview run on the Mac
+034.06 the HorseGPT page, the live pull request, and the Vercel preview run on the Mac
+034.07 the HorseGPT page, the live pull request, and the Vercel preview run on the Mac
+034.08 the HorseGPT page, the live pull request, and the Vercel preview run on the Mac
+034.09 the HorseGPT page, the live pull request, and the Vercel preview run on the Mac
+037 the live bake-off of the seven setups has not been run
+037.01 the live bake-off of the seven setups has not been run
+037.02 the live bake-off of the seven setups has not been run
+037.03 the live bake-off of the seven setups has not been run
+037.04 the live bake-off of the seven setups has not been run
+037.05 the live bake-off of the seven setups has not been run
+037.06 the live bake-off of the seven setups has not been run
+039.28 the live bake-off leave-one-out run has not been recorded
+039.52 the live bake-off leave-one-out run has not been recorded
+041 the live bake-off leave-one-out run has not been recorded
+041.02 the live bake-off leave-one-out run has not been recorded
+042.02 the live bake-off leave-one-out run has not been recorded
+042.05 the live bake-off leave-one-out run has not been recorded
+049.87 the 17 to 18 Dec transcript and CORRECTIONS_LOG.md are not in this checkout
+057 the 17 to 18 Dec transcript and CORRECTIONS_LOG.md are not in this checkout
+057.03 the 17 to 18 Dec transcript and CORRECTIONS_LOG.md are not in this checkout
+061 bin/omb team apply --check runs against the Mac MausBot
