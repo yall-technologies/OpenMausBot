@@ -306,6 +306,8 @@ def test_asks_report_and_sync(tmp_path):
         assert compare_digests(studio, "playbooks", "same", "same") is None
         item = compare_digests(studio, "playbooks", "aaa", "bbb")
         assert item and any("Broken playbooks" in row["text"] for row in studio.inbox.items())
+        replayed = sync_once(conn, True)
+        assert replayed["applied"] == 0 and replayed["order"] == [1]
         try:
             require_profile(None)
             raise AssertionError("a missing profile was accepted")

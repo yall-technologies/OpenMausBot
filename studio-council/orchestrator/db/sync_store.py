@@ -27,6 +27,11 @@ def mark_sent(conn: sqlite3.Connection, seq: int) -> None:
     conn.execute("UPDATE sync_outbox SET sent = 1 WHERE seq = ?", (seq,))
 
 
+def replay_from_start(conn: sqlite3.Connection, table: str) -> int:
+    updated = conn.execute("UPDATE sync_outbox SET sent = 0 WHERE table_name = ?", (table,))
+    return updated.rowcount
+
+
 def apply_batch(conn: sqlite3.Connection, batch: list[dict]) -> int:
     changed = 0
     for row in batch:

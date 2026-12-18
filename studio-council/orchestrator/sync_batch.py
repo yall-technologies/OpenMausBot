@@ -1,7 +1,7 @@
 """A local write queues an outbox row. A replay ignores a version that is not newer."""
 
 from orchestrator.db.ids import new_id
-from orchestrator.db.sync_store import apply_batch, chatter_count, coverage, enqueue, line15, mark_sent, pending, reading, save_chatter, save_day, save_digest, save_reading, save_split
+from orchestrator.db.sync_store import apply_batch, chatter_count, coverage, enqueue, line15, mark_sent, pending, reading, replay_from_start, save_chatter, save_day, save_digest, save_reading, save_split
 
 
 COPIED = (
@@ -28,6 +28,7 @@ def compare_digests(studio, table: str, local_digest: str, cloud_digest: str) ->
     save_digest(studio.unit.conn, table, local_digest, cloud_digest)
     if local_digest == cloud_digest:
         return None
+    replay_from_start(studio.unit.conn, table)
     item = new_id()
     studio.inbox.file_item(item, "bug", f"Broken {table} digest", None, [f"digest:{table}"])
     return item
