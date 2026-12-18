@@ -14,6 +14,7 @@ TERMS = ROOT / "db" / "migrations" / "0019b_owner_terms.sql"
 def db():
     conn = sqlite3.connect(":memory:")
     conn.executescript(LEDGER.read_text())
+    conn.executescript(LEDGER.with_name("0019a_owner_terms_columns.sql").read_text())
     conn.executescript(TERMS.read_text())
     conn.executescript(STEPS.read_text())
     record(conn, "app", "item", 4, "failed", "2026-12-18T00:00:00Z", None)

@@ -29,6 +29,7 @@ class TermTargetTest(unittest.TestCase):
     def test_seven_phrases_load_and_the_batch_puts_deadlines_first(self):
         conn = sqlite3.connect(":memory:")
         conn.executescript(LEDGER.read_text())
+        conn.executescript(LEDGER.with_name("0019a_owner_terms_columns.sql").read_text())
         conn.executescript(TERMS.read_text())
         conn.executescript(TARGETS.read_text())
         loaded = load_sets(conn)

@@ -64,6 +64,8 @@ class WaveTest(unittest.TestCase):
         self.assertLessEqual(len(text.split()), 350)
         conn = sqlite3.connect(":memory:")
         conn.executescript(LEDGER.read_text())
+        conn.executescript(LEDGER.with_name("0019a_owner_terms_columns.sql").read_text())
+        conn.executescript(LEDGER.with_name("0019b_owner_terms.sql").read_text())
         with self.assertRaises(ValueError):
             add(conn, "models.order", "Cloud first", "not in the message", "use the cloud models", "decision", "2026-12-18T00:00:00Z")
         add(conn, "models.order", "Cloud first", "use the cloud models", "please use the cloud models", "decision", "2026-12-18T00:00:00Z")

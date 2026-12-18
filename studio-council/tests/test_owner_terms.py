@@ -33,6 +33,7 @@ class OwnerTermsTest(unittest.TestCase):
     def test_every_heard_word_maps_and_the_quote_stays(self):
         conn = sqlite3.connect(":memory:")
         conn.executescript(LEDGER.read_text())
+        conn.executescript(LEDGER.with_name("0019a_owner_terms_columns.sql").read_text())
         conn.executescript(TERMS.read_text())
         stored = dict(conn.execute("SELECT heard, means FROM owner_terms WHERE state = 'confirmed'"))
         for heard, means in HEARD.items():

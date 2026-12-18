@@ -19,6 +19,7 @@ class FreshTest(unittest.TestCase):
         self.assertEqual(TTL, {"live": 60, "daily": 86400, "stable": 7 * 24 * 3600})
         conn = sqlite3.connect(":memory:")
         conn.executescript(LEDGER.read_text())
+        conn.executescript(LEDGER.with_name("0019a_owner_terms_columns.sql").read_text())
         conn.executescript(FRESH.read_text())
         from orchestrator.db.state_facts import save_fact
         save_fact(conn, "job", "down", "2026-12-18T00:00:00", "python3 -c 'print(1)'", 60)

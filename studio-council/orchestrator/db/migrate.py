@@ -1,10 +1,33 @@
-"""One job: apply and undo the studio SQL migrations on a connection."""
+"""One job: apply and undo the studio SQL migrations on a connection.
 
+Each file runs once. The ledger table schema_migrations keeps its name and
+checksum, and a file whose text changed after it ran is refused. An
+ALTER TABLE ... ADD COLUMN for a column that already exists is skipped, so a
+database built before the ledger existed can still be brought up to date.
+"""
+
+import hashlib
+import re
 import sqlite3
 from pathlib import Path
 
 
 FORBIDDEN = "20261217170000_idea_to_operation.sql"
+
+LEDGER = (
+    "CREATE TABLE IF NOT EXISTS schema_migrations ("
+    "name TEXT PRIMARY KEY, checksum TEXT NOT NULL, "
+    "applied_at TEXT NOT NULL DEFAULT (datetime('now')))"
+)
+
+ADD_COLUMN = re.compile(
+    r'^\s*ALTER\s+TABLE\s+"?(\w+)"?\s+ADD\s+(?:COLUMN\s+)?"?(\w+)"?',
+    re.IGNORECASE,
+)
+
+
+class EditedMigration(RuntimeError):
+    """A migration file changed after it was applied. Write a new file instead."""
 
 
 def migration_files(folder: Path) -> list[Path]:
@@ -14,22 +37,89 @@ def migration_files(folder: Path) -> list[Path]:
     )
 
 
-def apply_all(conn: sqlite3.Connection, folder: Path) -> None:
+def checksum(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def statements(sql: str) -> list[str]:
+    out, buf = [], ""
+    for piece in sql.split(";"):
+        buf += piece + ";"
+        if sqlite3.complete_statement(buf):
+            if buf.strip(" \t\r\n;"):
+                out.append(buf)
+            buf = ""
+    if buf.strip(" \t\r\n;"):
+        out.append(buf)
+    return out
+
+
+def has_column(conn: sqlite3.Connection, table: str, column: str) -> bool:
+    rows = conn.execute(f'PRAGMA table_info("{table}")').fetchall()
+    return any(row[1].lower() == column.lower() for row in rows)
+
+
+def run_script(conn: sqlite3.Connection, sql: str, after: tuple = ()) -> None:
+    owns = not conn.in_transaction
+    if owns:
+        conn.execute("BEGIN")
+    try:
+        for statement in statements(sql):
+            match = ADD_COLUMN.match(_strip_comments(statement))
+            if match and has_column(conn, match.group(1), match.group(2)):
+                continue
+            conn.execute(statement)
+        if after:
+            conn.execute(*after)
+    except BaseException:
+        if owns:
+            conn.execute("ROLLBACK")
+        raise
+    if owns:
+        conn.execute("COMMIT")
+
+
+def _strip_comments(statement: str) -> str:
+    lines = [line for line in statement.splitlines() if not line.strip().startswith("--")]
+    return "\n".join(lines)
+
+
+def applied(conn: sqlite3.Connection) -> dict[str, str]:
+    conn.execute(LEDGER)
+    return dict(conn.execute("SELECT name, checksum FROM schema_migrations").fetchall())
+
+
+def apply_all(conn: sqlite3.Connection, folder: Path) -> list[str]:
+    done = applied(conn)
+    ran = []
     for path in migration_files(folder):
-        conn.executescript(path.read_text())
+        if path.name in done:
+            if done[path.name] != checksum(path):
+                raise EditedMigration(f"{path.name} changed after it was applied")
+            continue
+        apply_file(conn, path)
+        ran.append(path.name)
+    return ran
 
 
 def apply_file(conn: sqlite3.Connection, path: Path) -> None:
-    conn.executescript(path.read_text())
+    conn.execute(LEDGER)
+    record = (
+        "INSERT OR REPLACE INTO schema_migrations (name, checksum) VALUES (?, ?)",
+        (path.name, checksum(path)),
+    )
+    run_script(conn, path.read_text(), record)
 
 
 def undo_file(conn: sqlite3.Connection, path: Path) -> None:
     down = path.with_name(path.name[:-4] + ".down.sql")
-    conn.executescript(down.read_text())
+    conn.execute(LEDGER)
+    run_script(conn, down.read_text(), ("DELETE FROM schema_migrations WHERE name = ?", (path.name,)))
 
 
 def schema_dump(conn: sqlite3.Connection) -> str:
     rows = conn.execute(
-        "SELECT sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' ORDER BY name"
+        "SELECT sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' "
+        "AND name != 'schema_migrations' ORDER BY name"
     ).fetchall()
     return "\n".join(row[0] for row in rows)

@@ -37,6 +37,7 @@ class LedgerTest(unittest.TestCase):
     def test_seed_card_and_the_refusals(self):
         conn = sqlite3.connect(":memory:")
         conn.executescript(LEDGER.read_text())
+        conn.executescript(LEDGER.with_name("0019a_owner_terms_columns.sql").read_text())
         conn.executescript(FRESH.read_text())
         with self.assertRaises(ValueError):
             add(conn, "models.order", "cloud first", "not in the message", "use the cloud models", "decision", WHEN)
