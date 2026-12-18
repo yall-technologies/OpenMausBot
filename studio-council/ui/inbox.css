@@ -1,0 +1,63 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f1ea;
+  --ink: #1b1916;
+  --muted: #5c564c;
+  --line: #d9d2c5;
+  --paper: #fffdf8;
+  --focus: #1f4d3a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 "Iowan Old Style", Palatino, Georgia, serif;
+}
+header, main { max-width: 42rem; margin: 0 auto; padding: 1.5rem; }
+.mark { margin: 0; color: var(--muted); letter-spacing: 0.04em; }
+h1 { margin: 0.2rem 0 0; font-size: 2rem; font-weight: 600; }
+h2 { font-size: 1.15rem; }
+section { margin-top: 2rem; }
+label { display: block; margin-top: 0.8rem; font-weight: 600; }
+textarea, input {
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+button {
+  margin-top: 1rem;
+  padding: 0.55rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--focus);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.skip {
+  position: absolute;
+  left: 0.5rem;
+  top: -3rem;
+  background: var(--paper);
+  padding: 0.4rem 0.7rem;
+}
+.skip:focus { top: 0.5rem; }
+.alert { background: #f8e8e4; padding: 0.7rem 0.9rem; border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.4rem 0.3rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+caption { text-align: left; color: var(--muted); margin-bottom: 0.4rem; }
+.item { list-style: none; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 0.8rem; margin: 0.6rem 0; }
+ul { padding: 0; }
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto; }
+}

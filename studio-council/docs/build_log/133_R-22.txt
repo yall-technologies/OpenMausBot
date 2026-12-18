@@ -1,0 +1,14 @@
+COMMAND: bash tests/e2e/test_intake.sh
+WORKDIR: studio-council
+WHEN: 2026-12-18T12:10:00Z
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /agent/repos/OpenMausBot/studio-council
+configfile: pytest.ini
+collected 8 items
+
+tests/test_inbox_live.py .....                                           [ 62%]
+tests/test_service_live.py ...                                           [100%]
+
+============================== 8 passed in 5.21s ===============================
+EXIT:0

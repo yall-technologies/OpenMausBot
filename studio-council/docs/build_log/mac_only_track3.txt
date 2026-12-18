@@ -1,0 +1,10 @@
+These boxes need a Mac, the live council proxy, or the Owner on live HorseGPT. They were not run in this VM.
+
+136.12 Check 7.1 needs git -C the Mac OpenMausBot checkout.
+138.05 and 138.06 Check 7.2 needs curl 127.0.0.1:8010/v1/models. No council proxy is running here.
+139.05 Check 7.3 needs a live proxy tool call.
+140.07 and 140.08 Check 7.4 needs a jailed OpenCode process kept for 10 minutes on the Mac.
+143.06 and 143.07 Check 7.5 needs the Mac Settings, AI, Routing test button.
+144.08 and 144.09 Check 7.6 needs a live council bot reading a skill body.
+145.09 and 145.10 Check 7.7 needs the local voice server.
+175 Step 9.3 needs the Owner to type a real idea and a live HorseGPT merge.
