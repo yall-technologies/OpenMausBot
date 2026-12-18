@@ -1,0 +1,6 @@
+COMMAND: python3 -m pytest studio-council/tests/test_brief_compiler.py::BriefPhaseTest::test_missing_field_and_missing_path_are_refused -q
+START: 2026-12-18T12:09:53Z
+.                                                                        [100%]
+1 passed in 0.03s
+EXIT:0
+END: 2026-12-18T12:09:54Z

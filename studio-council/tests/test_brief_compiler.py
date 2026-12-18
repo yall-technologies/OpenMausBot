@@ -105,6 +105,10 @@ class BriefPhaseTest(unittest.TestCase):
         ):
             self.assertIn(line, engineering["text"])
         self.assertIn("root cause: page.tsx stock check", engineering["text"])
+        self.assertIn("supplies (open)", engineering["text"])
+        self.assertIn("web/app/(app)/barn/page.tsx", engineering["text"])
+        self.assertIn("engineering -> growth", engineering["text"])
+        self.assertIn("forecast P80 Friday; last verdict pass", engineering["text"])
 
     def test_missing_field_and_missing_path_are_refused(self):
         empty = dict(ENGINEERING)

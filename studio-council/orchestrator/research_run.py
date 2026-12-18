@@ -5,7 +5,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
 from urllib.request import urlopen
 
-from orchestrator.db.research_io import insert_quarantine, insert_research_memory, insert_run
+from orchestrator.db.research_io import insert_quarantine, insert_run
+from orchestrator.memory_store import put as remember
 from orchestrator.db.tx import transaction
 from orchestrator.paths import ROOT
 
@@ -72,7 +73,7 @@ def run_research(conn, worktree: Path, topic: str, urls: list[str], question: st
         run_id = insert_run(conn, topic, str(path), "2026-12-18T00:00:00Z")
         for url in quarantined:
             insert_quarantine(conn, run_id, url, INJECTION)
-        memory_id = insert_research_memory(conn, topic, answer, "2026-12-18T00:00:00Z")
+        memory_id = remember(conn, kind="research", title=topic, body=answer, trust="unproven")
     return {
         "id": run_id,
         "path": str(path),

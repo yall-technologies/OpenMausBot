@@ -20,14 +20,3 @@ def insert_quarantine(conn: sqlite3.Connection, run_id: str, url: str, reason: s
         (new_id(), run_id, url, reason),
     )
 
-
-def insert_research_memory(conn: sqlite3.Connection, title: str, body: str, created_at: str) -> str:
-    row_id = new_id()
-    conn.execute(
-        """
-        INSERT INTO organizational_memory (id, kind, title, body, trust, uses, created_at)
-        VALUES (?, 'research', ?, ?, 'unproven', 0, ?)
-        """,
-        (row_id, title, body, created_at),
-    )
-    return row_id

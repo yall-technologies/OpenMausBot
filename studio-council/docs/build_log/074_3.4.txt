@@ -1,0 +1,6 @@
+COMMAND: python3 -m pytest studio-council/tests/test_pushback.py -q
+START: 2026-12-18T12:09:46Z
+......                                                                   [100%]
+6 passed in 2.73s
+EXIT:0
+END: 2026-12-18T12:09:49Z

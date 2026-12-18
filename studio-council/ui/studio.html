@@ -93,6 +93,36 @@
       <p id="packet-result" role="status" data-testid="packet-result">No packet yet.</p>
     </section>
 
+    <section aria-labelledby="reply-heading">
+      <h2 id="reply-heading">Reply</h2>
+      <form id="reply-form">
+        <label for="reply-role">Role</label>
+        <input id="reply-role" required autocomplete="off">
+        <label for="reply-position">Position</label>
+        <textarea id="reply-position" required rows="2"></textarea>
+        <label for="reply-objection">Strongest objection</label>
+        <textarea id="reply-objection" rows="2"></textarea>
+        <label for="reply-source">Evidence source</label>
+        <input id="reply-source" required autocomplete="off">
+        <button type="submit" data-testid="record-reply">Record reply</button>
+      </form>
+      <p id="reply-error" role="alert" hidden></p>
+      <p id="reply-result" role="status">No reply yet.</p>
+    </section>
+
+    <section aria-labelledby="recall-heading">
+      <h2 id="recall-heading">Recall</h2>
+      <form id="recall-form">
+        <label for="recall-q">Question</label>
+        <input id="recall-q" required autocomplete="off">
+        <label for="recall-workspace">Workspace slug</label>
+        <input id="recall-workspace" autocomplete="off">
+        <button type="submit" data-testid="recall">Recall</button>
+      </form>
+      <p id="recall-error" role="alert" hidden></p>
+      <p id="recall-result" role="status">No recall yet.</p>
+    </section>
+
     <section aria-labelledby="forecast-heading">
       <h2 id="forecast-heading">Forecast</h2>
       <form id="forecast-form">

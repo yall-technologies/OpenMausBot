@@ -20,6 +20,13 @@ class Running:
         self.base = f"http://127.0.0.1:{self.httpd.server_address[1]}"
         self.root = root
 
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        self.close()
+        return False
+
     def close(self):
         self.httpd.shutdown()
         self.httpd.server_close()

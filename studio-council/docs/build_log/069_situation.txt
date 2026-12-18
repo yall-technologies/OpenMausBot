@@ -1,0 +1,6 @@
+COMMAND: python3 -m pytest studio-council/tests/test_brief_compiler.py::BriefPhaseTest::test_b46_briefs_are_specific_and_stored -q
+START: 2026-12-18T12:09:54Z
+.                                                                        [100%]
+1 passed in 0.04s
+EXIT:0
+END: 2026-12-18T12:09:54Z

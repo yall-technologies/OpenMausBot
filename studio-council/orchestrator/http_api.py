@@ -4,10 +4,11 @@ import json
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 from orchestrator.brief_check import BriefError
 from orchestrator.db.apply_sql import apply_dir
+from orchestrator.db.memory_io import ensure_archive
 from orchestrator.db.tx import open_db
 from orchestrator.escalation import EscalationError
 from orchestrator.paths import ROOT
@@ -20,7 +21,11 @@ from orchestrator.intent_check import validate_disagreement
 from orchestrator.serve_andy import andy_packet, store_intent
 from orchestrator.serve_brakes import apply_brake, apply_escalation, set_pause
 from orchestrator.serve_briefs import compile_many, jail, jail_new
+from orchestrator.memory_recall import recall
+from orchestrator.memory_store import put as remember_row
 from orchestrator.serve_plans import simulate
+from orchestrator.serve_pushback import gate_locked, preference, record_objection, record_override, record_reply
+from orchestrator.status import office_status
 from orchestrator.team_file import load as load_team
 
 UI = ROOT / "ui"
@@ -31,13 +36,19 @@ MIGRATIONS = (
     "0022_intent.sql",
     "0023_memory_guard.sql",
     "0024_planner.sql",
+    "0025_pushback.sql",
+    "0026_memory_fts.sql",
+    "0027_memory_archive.sql",
     "0028_plan_graph.sql",
+    "0029_status_view.sql",
+    "0030_reuse.sql",
 )
 MAX_BODY = 1_000_000
 
 
 def prepare(conn) -> None:
     apply_dir(conn, ROOT / "db" / "migrations", list(MIGRATIONS))
+    ensure_archive(conn)
 
 
 def ensure_demo(work_root: Path) -> Path:
@@ -77,6 +88,15 @@ class StudioHandler(BaseHTTPRequestHandler):
             doc = load_team()
             bots = [{"name": bot["name"], "title": bot["title"], "model": bot["model"]} for bot in doc["bots"]]
             self._send(200, {"bots": bots})
+            return
+        if path.startswith("/v1/recall"):
+            parsed = urlparse(self.path)
+            query = parse_qs(parsed.query)
+            question = (query.get("q") or [""])[0]
+            workspace = (query.get("workspace") or [""])[0]
+            with self.server.app["lock"]:
+                rows = recall(self.server.app["conn"], question, workspace=workspace)
+            self._send(200, {"results": rows})
             return
         if path == "/studio.js":
             self._bytes(200, (UI / "studio.js").read_bytes(), "text/javascript; charset=utf-8")
@@ -146,6 +166,45 @@ class StudioHandler(BaseHTTPRequestHandler):
                 target = target / "model_notes.json"
             write_notes(target, notes)
             return 200, {"notes": notes, "path": str(target)}
+        if path == "/v1/memory":
+            row_id = remember_row(
+                app["conn"],
+                kind=str(payload.get("kind") or "lesson"),
+                title=str(payload.get("title") or ""),
+                body=str(payload.get("body") or ""),
+                trust=str(payload.get("trust") or "unproven"),
+                workspace=str(payload.get("workspace") or ""),
+                role=str(payload.get("role") or ""),
+                task_kind=str(payload.get("task_kind") or ""),
+                embedding=payload.get("embedding"),
+                embedding_model=str(payload.get("embedding_model") or ""),
+            )
+            return 200, {"id": row_id}
+        if path == "/v1/recall":
+            rows = recall(
+                app["conn"],
+                str(payload.get("question") or ""),
+                workspace=str(payload.get("workspace") or ""),
+                role=str(payload.get("role") or ""),
+                task_kind=str(payload.get("task_kind") or ""),
+                model=str(payload.get("model") or "nomic-embed-text"),
+                query_embedding=payload.get("embedding"),
+            )
+            return 200, {"results": rows}
+        if path == "/v1/replies":
+            return 200, record_reply(app["conn"], str(payload.get("role") or ""), payload.get("reply") or {})
+        if path == "/v1/objections":
+            worktree = jail(app["work_root"], str(payload.get("worktree") or "demo"))
+            return 200, record_objection(app["conn"], worktree, payload)
+        if path == "/v1/gates/locked":
+            worktree = jail(app["work_root"], str(payload.get("worktree") or "demo"))
+            return 200, gate_locked(app["conn"], worktree, str(payload.get("milestone") or ""), str(payload.get("path") or ""))
+        if path == "/v1/preference":
+            return 200, preference(str(payload.get("owner_text") or ""), bool(payload.get("table_exists")))
+        if path == "/v1/status":
+            return 200, office_status(app["conn"], str(payload.get("role") or ""), str(payload.get("question") or ""), str(payload.get("workspace") or ""))
+        if path == "/v1/overrides":
+            return 200, record_override(app["conn"], str(payload.get("owner_words") or ""), str(payload.get("council_case") or ""))
         if path == "/v1/research":
             worktree = jail(app["work_root"], str(payload.get("worktree") or "demo"))
             return 200, run_research(

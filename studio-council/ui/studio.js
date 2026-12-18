@@ -148,6 +148,43 @@ packetForm.addEventListener("submit", async (event) => {
   }
 });
 
+document.querySelector("#reply-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  document.querySelector("#reply-error").hidden = true;
+  try {
+    const body = await post("/v1/replies", {
+      role: document.querySelector("#reply-role").value.trim(),
+      reply: {
+        used_memory: ["rows already stored for this workspace"],
+        cites: ["the brief on screen"],
+        refs: ["the source field"],
+        position: document.querySelector("#reply-position").value.trim(),
+        evidence: [{ source: document.querySelector("#reply-source").value.trim() }],
+        strongest_objection: document.querySelector("#reply-objection").value.trim(),
+        would_change_my_mind: "A cited row that contradicts the position.",
+      },
+    });
+    show("#reply-result", `Stored reply ${body.id}.`);
+  } catch (err) {
+    fail("#reply-error", "#reply-result", err.message, "No reply yet.");
+  }
+});
+
+document.querySelector("#recall-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  document.querySelector("#recall-error").hidden = true;
+  try {
+    const body = await post("/v1/recall", {
+      question: document.querySelector("#recall-q").value.trim(),
+      workspace: document.querySelector("#recall-workspace").value.trim(),
+    });
+    const lines = body.results.map((row) => row.title);
+    show("#recall-result", lines.length ? lines.join("; ") : "No matching rows.");
+  } catch (err) {
+    fail("#recall-error", "#recall-result", err.message, "No recall yet.");
+  }
+});
+
 forecastForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   document.querySelector("#forecast-error").hidden = true;

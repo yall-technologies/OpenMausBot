@@ -1,0 +1,6 @@
+COMMAND: python3 -c "urllib.request.urlopen('http://127.0.0.1:11434/api/tags')"
+START: 2026-12-18T12:09:54Z
+URLError: [Errno 111] Connection refused
+REASON: nomic-embed-text on 127.0.0.1:11434 is not running on this VM.
+EXIT:1
+END: 2026-12-18T12:09:54Z
