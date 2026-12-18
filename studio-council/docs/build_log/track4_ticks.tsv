@@ -408,3 +408,44 @@ box_id	status	proof_file	test_cmd	commit_sha
 206.53	DONE	studio-council/docs/build_log/206.53_promote.txt	python3 -m pytest tests/test_m1.py::test_learner_cannot_read_private_and_promote_strips_person_fields -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
 196.02	MAC_ONLY	studio-council/docs/build_log/196.02_audio.txt	uname -s	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
 196.09	MAC_ONLY	studio-council/docs/build_log/196.09_speech.txt	uname -s	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+201.01	DONE	studio-council/docs/build_log/201.01_anon_wheel.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+201.03	DONE	studio-council/docs/build_log/201.03_wheel_rls.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+202.14	DONE	studio-council/docs/build_log/202.14_studio_api.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+202.17	DONE	studio-council/docs/build_log/202.17_one_schema.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+202.19	DONE	studio-council/docs/build_log/202.19_knowledge.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+202.31	DONE	studio-council/docs/build_log/202.31_app_policy.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+202.38	DONE	studio-council/docs/build_log/202.38_migrator.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+205	DONE	studio-council/docs/build_log/205_R-52.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+205.01	DONE	studio-council/docs/build_log/205.01_counts.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+205.02	DONE	studio-council/docs/build_log/205.02_view.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+205.03	DONE	studio-council/docs/build_log/205.03_bridge.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+206.19	DONE	studio-council/docs/build_log/206.19_blob.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+206.26	DONE	studio-council/docs/build_log/206.26_inbound.txt	python3 -m pytest tests/test_t4_wave10.py::test_small_gates_and_the_current_spec_row -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+206.28	DONE	studio-council/docs/build_log/206.28_worker_alert.txt	python3 -m pytest tests/test_t4_wave10.py::test_small_gates_and_the_current_spec_row -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+206.43	DONE	studio-council/docs/build_log/206.43_review.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+206.44	DONE	studio-council/docs/build_log/206.44_tokens.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+206.49	DONE	studio-council/docs/build_log/206.49_embed.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+206.56	DONE	studio-council/docs/build_log/206.56_no_sync.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+219.13	DONE	studio-council/docs/build_log/219.13_lock.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+219.15	DONE	studio-council/docs/build_log/219.15_concurrent.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+219.16	DONE	studio-council/docs/build_log/219.16_split.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+219.18	DONE	studio-council/docs/build_log/219.18_excluded.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+220	DONE	studio-council/docs/build_log/220_R-62.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+220.01	DONE	studio-council/docs/build_log/220.01_correlation.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+223.03	DONE	studio-council/docs/build_log/223.03_industry.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+223.06	DONE	studio-council/docs/build_log/223.06_order.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+228.03	DONE	studio-council/docs/build_log/228.03_no_deploy.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+228.11	DONE	studio-council/docs/build_log/228.11_stage1.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+230	DONE	studio-council/docs/build_log/230_11.3.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+241	DONE	studio-council/docs/build_log/241_13.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+196.03	MAC_ONLY	studio-council/docs/build_log/196.03_team_apply.txt	command -v omb; command -v team; uname -s	c0b9318bd971641b82b16af44f44af8984debfa9
+196.08	MAC_ONLY	studio-council/docs/build_log/196.08_omb_doctor.txt	command -v omb; uname -s	c0b9318bd971641b82b16af44f44af8984debfa9
+196.12	MAC_ONLY	studio-council/docs/build_log/196.12_mausbot_settings.txt	uname -s	c0b9318bd971641b82b16af44f44af8984debfa9
+202.13	MAC_ONLY	studio-council/docs/build_log/202.13_pgmq.txt	sudo -u postgres psql -d postgres -tAc "select name from pg_available_extensions where name = 'pgmq'"	c0b9318bd971641b82b16af44f44af8984debfa9
+219.07	MAC_ONLY	studio-council/docs/build_log/219.07_dashboard.txt	command -v supabase; uname -s	c0b9318bd971641b82b16af44f44af8984debfa9
+219.09	MAC_ONLY	studio-council/docs/build_log/219.09_dump.txt	command -v rclone; command -v age; uname -s	c0b9318bd971641b82b16af44f44af8984debfa9
+219.10	MAC_ONLY	studio-council/docs/build_log/219.10_rclone.txt	command -v rclone; uname -s	c0b9318bd971641b82b16af44f44af8984debfa9
+219.23	MAC_ONLY	studio-council/docs/build_log/219.23_grafana.txt	command -v grafana-server; uname -s	c0b9318bd971641b82b16af44f44af8984debfa9
+219.26	MAC_ONLY	studio-council/docs/build_log/219.26_posthog.txt	command -v posthog; uname -s	c0b9318bd971641b82b16af44f44af8984debfa9
+224.01	MAC_ONLY	studio-council/docs/build_log/224.01_video.txt	uname -s	c0b9318bd971641b82b16af44f44af8984debfa9
+224.03	MAC_ONLY	studio-council/docs/build_log/224.03_video_cost.txt	uname -s	c0b9318bd971641b82b16af44f44af8984debfa9
