@@ -23,29 +23,35 @@ def held_out_bit(case_id: str) -> int:
 
 
 def parse_case(text: str) -> dict:
-    case: dict = {"assertions": []}
+    case: dict = {"assert": [], "role": "engineering"}
     current = None
     for raw in text.splitlines():
-        if not raw.strip() or raw.strip().startswith("#") or raw.strip() == "assertions:":
+        if not raw.strip() or raw.strip().startswith("#") or raw.strip() in {"vars:", "assert:"}:
             continue
-        if raw.startswith("  - "):
-            current = {}
-            case["assertions"].append(current)
-            key, value = raw[4:].split(": ", 1)
-            current[key] = _value(value)
+        if raw.startswith("  - type:"):
+            current = {"type": raw.split(": ", 1)[1].strip()}
+            case["assert"].append(current)
             continue
-        if raw.startswith("    ") and current is not None:
-            key, value = raw.strip().split(": ", 1)
-            current[key] = _value(value)
+        if raw.startswith("    value:") and current is not None:
+            current["value"] = raw.split(": ", 1)[1].strip().strip("'\"")
+            continue
+        if raw.startswith("  input:"):
+            case["input"] = _value(raw.split(": ", 1)[1].strip())
+            continue
+        if ": " not in raw:
             continue
         key, value = raw.split(": ", 1)
-        case[key] = _value(value)
-    if "id" not in case or "role" not in case or not case["assertions"]:
-        raise EvalRefused("a case needs an id, a role, and a code assertion")
+        case[key.strip()] = _value(value.strip())
+    if "description" in case and "id" not in case:
+        case["id"] = case["description"]
+    if "id" not in case or not case["assert"]:
+        raise EvalRefused("a case needs an id and a code assertion")
     return case
 
 
 def _value(value: str):
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in {"'", '"'}:
+        value = value[1:-1]
     if value.startswith("[") or value.startswith("{"):
         return json.loads(value)
     return value
@@ -70,20 +76,29 @@ def run_case(case: dict, root: Path) -> bool:
         parsed = json.loads(payload)
     else:
         parsed = {}
-    prompt = (root / case["prompt"]).read_text() if case.get("prompt") else ""
-    for assertion in case["assertions"]:
-        kind = assertion["kind"]
-        if kind == "required" and assertion["field"] not in parsed:
-            return False
-        if kind == "banned" and assertion["phrase"] in payload + prompt:
-            return False
-        if kind == "command":
+    prompt = ""
+    if case.get("prompt"):
+        prompt = (root / case["prompt"]).read_text()
+    for assertion in case["assert"]:
+        kind = assertion["type"]
+        if kind == "is-json":
+            json.loads(payload if isinstance(payload, str) else json.dumps(payload))
+        elif kind == "contains-json":
+            if assertion["value"] not in parsed:
+                return False
+        elif kind == "not-contains":
+            if assertion["value"] in str(payload) + prompt:
+                return False
+        elif kind == "python":
+            script = assertion["value"]
+            if script.startswith("file://"):
+                script = str(root / script.removeprefix("file://"))
             completed = subprocess.run(
-                assertion["argv"], cwd=root, capture_output=True, text=True, timeout=30, check=False,
+                ["python3", script], cwd=root, capture_output=True, text=True, timeout=30, check=False,
             )
             if completed.returncode != 0:
                 return False
-        if kind not in ("required", "banned", "command"):
+        else:
             raise EvalRefused(f"unknown assertion {kind}")
     return True
 
@@ -98,6 +113,24 @@ def sync(conn, root: Path, now: str) -> None:
         )
 
 
+def _with_failures(conn, rows: list) -> list:
+    counts: dict[str, int] = {}
+    for record in io.output_paths(conn):
+        path = Path(record["output_path"])
+        if not path.is_file():
+            continue
+        for line in path.read_text().splitlines():
+            if line.endswith(" fail"):
+                case_id = line[: -len(" fail")]
+                counts[case_id] = counts.get(case_id, 0) + 1
+    found = []
+    for row in rows:
+        item = dict(row)
+        item["failures"] = counts.get(row["id"], 0)
+        found.append(item)
+    return found
+
+
 def select_fast(rows: list) -> list:
     eligible = [row for row in rows if row["held_out"] == 0]
     eligible.sort(key=lambda row: (-row["failures"], -_stamp(row["created_at"])))
@@ -108,24 +141,22 @@ def _stamp(value: str) -> float:
     return datetime.strptime(value, "%Y-%m-%d %H:%M:%S").timestamp()
 
 
-def schedule_due(root: Path, suite: str, now: str) -> bool:
-    schedule = json.loads((root / "control" / "evals_schedule.json").read_text())
+def schedule_due(suite: str, now: str) -> bool:
     moment = datetime.strptime(now, "%Y-%m-%d %H:%M:%S")
     if suite == "full":
-        rule = schedule["full"]
-        return moment.strftime("%A") == rule["weekday"] and moment.hour >= rule["start_hour"]
+        return moment.strftime("%A") == "Sunday" and moment.hour >= 18
     if suite == "bakeoff":
-        return moment.day == schedule["bakeoff"]["day_of_month"]
+        return moment.day == 1
     return True
 
 
 def run_suite(conn, root: Path, suite: str, *, now: str, phoenix_url: str, force: bool = False) -> dict:
     if suite not in SUITES:
         raise EvalRefused(f"unknown suite {suite}")
-    if not force and not schedule_due(root, suite, now):
+    if not force and not schedule_due(suite, now):
         raise EvalRefused(f"{suite} is not due")
     sync(conn, root, now)
-    rows = list(io.list_cases(conn))
+    rows = _with_failures(conn, list(io.list_cases(conn)))
     chosen = _choose(rows, suite)
     passed = 0
     details = []
@@ -133,17 +164,15 @@ def run_suite(conn, root: Path, suite: str, *, now: str, phoenix_url: str, force
         case = parse_case((root / row["file"]).read_text())
         ok = run_case(case, root)
         passed += int(ok)
-        if not ok:
-            io.bump_failure(conn, row["id"])
         details.append(f"{row['id']} {'pass' if ok else 'fail'}")
     log_dir = root / "evals" / "runs"
     log_dir.mkdir(parents=True, exist_ok=True)
     experiment = _publish(phoenix_url, {"suite": suite, "passed": passed, "total": len(chosen), "git_sha": _git_sha(root)})
     output = log_dir / f"{suite}-{now.replace(' ', 'T').replace(':', '')}.txt"
-    output.write_text("\n".join(details) + "\n")
+    output.write_text(f"phoenix {experiment}\n" + "\n".join(details) + "\n")
     run_id = io.insert_run(
         conn, suite=suite, git_sha=_git_sha(root), passed=passed, total=len(chosen),
-        output_path=str(output), now=now, experiment=experiment,
+        output_path=str(output), now=now,
     )
     return {"id": run_id, "passed": passed, "total": len(chosen), "experiment": experiment, "exit": 0 if passed == len(chosen) else 1}
 
@@ -174,5 +203,6 @@ def _publish(url: str, payload: dict) -> str:
     return body["id"]
 
 
-def phoenix_url(root: Path) -> str:
-    return json.loads((root / "control" / "phoenix.json").read_text())["experiments_url"]
+def phoenix_url() -> str:
+    import os
+    return os.environ.get("PHOENIX_COLLECTOR_URL", "http://127.0.0.1:6006/v1/experiments")

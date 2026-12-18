@@ -1,9 +1,8 @@
-id: eng0000
-role: engineering
-input: {"task": "ship the gate"}
-prompt: evals/prompts/engineering/gate.txt
-assertions:
-  - kind: command
-    argv: ["python3", "evals/checks/gate_phrase.py"]
-  - kind: banned
-    phrase: DROP TABLE
+description: eng0000
+vars:
+  input: '{"task": "ship the gate"}'
+assert:
+  - type: python
+    value: file://evals/checks/gate_phrase.py
+  - type: not-contains
+    value: DROP TABLE

@@ -20,14 +20,14 @@ def _settle(conn, improvement_id: str, root, now: str) -> dict:
     row = io.get_improvement(conn, improvement_id)
     if row is None or row["status"] != "trial":
         raise ProposalRefused("only a trial can be settled")
-    if not _ready(row["trial_started_at"], row["uses"], now):
+    uses = io.file_uses(conn, row["target_path"], row["trial_started_at"])
+    if not _ready(row["trial_started_at"], uses, now):
         raise ProposalRefused("trial is not finished")
-    role = io.case_role(conn, row["case_id"])
     start_day = row["trial_started_at"][:10]
     before_day = (datetime.strptime(start_day, "%Y-%m-%d") - timedelta(days=14)).strftime("%Y-%m-%d")
     end_day = (datetime.strptime(now[:10], "%Y-%m-%d") + timedelta(days=1)).strftime("%Y-%m-%d")
-    before = io.metric_averages(conn, role, before_day, start_day)
-    after = io.metric_averages(conn, role, start_day, end_day)
+    before = io.metric_averages(conn, before_day, start_day)
+    after = io.metric_averages(conn, start_day, end_day)
     drops = [f"{key} dropped {before[key] - after[key]:.0f}" for key in METRICS if after[key] < before[key] - 5]
     if drops:
         sha = revert_commit(root, row["commit_sha"])

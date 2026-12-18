@@ -28,7 +28,7 @@ def main() -> int:
     try:
         result = run_suite(
             conn, root, args.suite, now=args.now,
-            phoenix_url=args.phoenix or phoenix_url(root), force=args.force,
+            phoenix_url=args.phoenix or phoenix_url(), force=args.force,
         )
         conn.commit()
     except EvalRefused as error:

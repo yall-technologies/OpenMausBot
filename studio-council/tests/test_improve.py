@@ -18,13 +18,12 @@ ROOT = Path(__file__).resolve().parents[1]
 BIN = ROOT / "bin" / "improve"
 NOW = "2026-12-18 12:00:00"
 CHECK = "import pathlib, sys\ntext = pathlib.Path('control/prompts/gate.txt').read_text()\nsys.exit(0 if 'run the named checks' in text else 1)\n"
-CASE = """id: casefix1
-role: engineering
-born_from: failure-1
-input: {"task": "ship the gate"}
-assertions:
-  - kind: command
-    argv: ["python3", "check_fix.py"]
+CASE = """description: casefix1
+vars:
+  input: '{"task": "ship the gate"}'
+assert:
+  - type: python
+    value: file://check_fix.py
 """
 
 
@@ -33,8 +32,7 @@ def _studio(directory: Path) -> Path:
     (root / "control" / "prompts").mkdir(parents=True)
     (root / "control" / "prompts" / "gate.txt").write_text("old prompt\n")
     (root / "check_fix.py").write_text(CHECK)
-    for name in ("protected_paths.json", "evals_schedule.json", "phoenix.json"):
-        shutil.copy(ROOT / "control" / name, root / "control" / name)
+    shutil.copy(ROOT / "control" / "protected_paths.json", root / "control" / "protected_paths.json")
     return root
 
 
@@ -61,8 +59,8 @@ class ImproveTest(unittest.TestCase):
                 (NOW,),
             )
             passing = (
-                "id: already\nrole: engineering\ninput: {\"task\": \"ship the gate\"}\n"
-                "assertions:\n  - kind: required\n    field: task\n"
+                "description: already\nvars:\n  input: '{\"task\": \"ship the gate\"}'\nassert:\n"
+                "  - type: contains-json\n    value: task\n"
             )
             with self.assertRaises(ProposalRefused):
                 propose(
@@ -112,11 +110,44 @@ class ImproveTest(unittest.TestCase):
             held = merge(conn, second["id"], root, now=NOW, reviewer="inspector", decision="approve")
             self.assertEqual(held["reason"], "held: one trial per file")
             conn.execute(
-                "UPDATE improvements SET uses = 5, trial_started_at = '2026-12-01 00:00:00' WHERE id = ?",
+                "UPDATE improvements SET trial_started_at = '2026-12-01 00:00:00' WHERE id = ?",
                 (made["id"],),
             )
-            io.insert_metrics(conn, "engineering", "2026-11-20", 80, 80, 80)
-            io.insert_metrics(conn, "engineering", "2026-12-05", 74, 80, 80)
+            insert_workspace = __import__("orchestrator.db.insert_workspace", fromlist=["insert_workspace"]).insert_workspace
+            insert_workspace(conn, "rates", "Rates", "numbers", str(root / "rates"), "branch-rates", NOW)
+            conn.execute("INSERT INTO milestones (id, workspace, seq, title) VALUES ('ratems', 'rates', 1, 'rates')")
+            for index in range(8):
+                conn.execute(
+                    "INSERT INTO gate_runs (id, milestone, attempt, command, exit_code, output_path, created_at)"
+                    " VALUES (?, 'ratems', 1, 'check', 0, 'out', '2026-11-20 00:00:00')",
+                    (f"gb{index}",),
+                )
+            for index in range(2):
+                conn.execute(
+                    "INSERT INTO gate_runs (id, milestone, attempt, command, exit_code, output_path, created_at)"
+                    " VALUES (?, 'ratems', 1, 'check', 1, 'out', '2026-11-20 00:00:00')",
+                    (f"gf{index}",),
+                )
+            for index in range(74):
+                conn.execute(
+                    "INSERT INTO gate_runs (id, milestone, attempt, command, exit_code, output_path, created_at)"
+                    " VALUES (?, 'ratems', 1, 'check', 0, 'out', '2026-12-05 00:00:00')",
+                    (f"ga{index}",),
+                )
+            for index in range(26):
+                conn.execute(
+                    "INSERT INTO gate_runs (id, milestone, attempt, command, exit_code, output_path, created_at)"
+                    " VALUES (?, 'ratems', 1, 'check', 1, 'out', '2026-12-05 00:00:00')",
+                    (f"gx{index}",),
+                )
+            for index in range(5):
+                used = root / "evals" / "runs" / f"use{index}.txt"
+                used.parent.mkdir(parents=True, exist_ok=True)
+                used.write_text("control/prompts/gate.txt\n")
+                io.insert_run(
+                    conn, suite="fast", git_sha="uncommitted", passed=1, total=1,
+                    output_path=str(used), now="2026-12-05 00:00:00",
+                )
             conn.commit()
             settled = settle(conn, made["id"], root, now="2026-12-10 00:00:00")
             self.assertEqual(settled["status"], "reverted")
@@ -143,13 +174,13 @@ class ImproveTest(unittest.TestCase):
             touched = propose(
                 conn, root=root, now=NOW, phoenix_url=phoenix.url, kind="process", target_path="control/prompts/gate.txt",
                 new_text="evals/\n", case_text=(
-                    "id: evaltouch\nrole: engineering\ninput: {\"task\": \"ship the gate\"}\nassertions:\n"
-                    "  - kind: command\n    argv: [\"python3\", \"always_fail.py\"]\n"
+                    "description: evaltouch\nvars:\n  input: '{\"task\": \"ship the gate\"}'\nassert:\n"
+                    "  - type: python\n    value: file://always_fail.py\n"
                 ), case_id="evaltouch", proposer="engineering", source="local_audit",
             )
-            self.assertEqual(
-                conn.execute("SELECT held_for FROM improvements WHERE id = ?", (touched["id"],)).fetchone()["held_for"],
-                "andy,inspector",
+            self.assertIn(
+                "held for Andy and the inspector",
+                conn.execute("SELECT reason FROM improvements WHERE id = ?", (touched["id"],)).fetchone()["reason"],
             )
             rules = json.loads((ROOT / "control" / "protected_paths.json").read_text())
             for item in rules["andy_and_inspector"]:
@@ -161,8 +192,8 @@ class ImproveTest(unittest.TestCase):
             )
             with self.assertRaises(sqlite3.IntegrityError):
                 conn.execute(
-                    "INSERT INTO improvements (id, kind, target_path, diff_path, case_id, proposer, reviewer, source)"
-                    " VALUES ('i1', 'prompt', 'control/a.txt', 'control/a.diff', 'c1', 'engineering', 'engineering', 'night')"
+                    "INSERT INTO improvements (id, kind, target_path, diff_path, case_id, proposer, reviewer)"
+                    " VALUES ('i1', 'prompt', 'control/a.txt', 'control/a.diff', 'c1', 'engineering', 'engineering')"
                 )
             packet = inspector_packet("diff", "case", "fast 0/1", "fast 1/1")
             self.assertNotIn("argument", packet)

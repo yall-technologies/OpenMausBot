@@ -76,10 +76,9 @@ def _propose(conn, *, root, now, phoenix_url, kind, target_path, new_text, case_
         raise ProposalRefused("the Standard and guards.py stay under the Owner lock")
     if source not in SOURCES:
         raise ProposalRefused("a proposal names its source")
-    if adds_step and not removal_considered:
-        raise ProposalRefused("a step-adding proposal needs removal_considered")
-    if adds_step and not parking_considered:
-        raise ProposalRefused("a step-adding proposal needs parking_considered")
+    considered = removal_considered or parking_considered
+    if adds_step and not considered:
+        raise ProposalRefused("a step-adding proposal needs removal_considered (parking_considered)")
     if kind == "model_route":
         raw = io.cause_evidence(conn, root_cause_id or "")
         if raw is None or not model_lock_holds(json.loads(raw)):
@@ -103,14 +102,13 @@ def _propose(conn, *, root, now, phoenix_url, kind, target_path, new_text, case_
     case_row = io.case_by_id(conn, case_id)
     if case_row is None:
         raise ProposalRefused("the new case was not recorded")
+    reason = f"held for Andy and the inspector: {', '.join(held)}" if held else None
     improvement_id = io.insert_improvement(conn, {
         "root_cause_id": root_cause_id, "complaint_id": complaint_id, "kind": kind, "target_path": target_path,
         "diff_path": str(diff_path.relative_to(root)), "case_id": case_id, "proposer": proposer,
-        "run_before": fast["id"], "source": source, "adds_step": adds_step,
-        "removal_considered": removal_considered, "parking_considered": parking_considered,
-        "held_for": "andy,inspector" if held else None,
+        "run_before": fast["id"], "reason": reason,
     })
-    return {"id": improvement_id, "held_for": "andy,inspector" if held else None, "run_before": fast["id"]}
+    return {"id": improvement_id, "held_for": reason, "run_before": fast["id"]}
 
 
 def advance(conn, improvement_id: str, root: Path, *, now: str, phoenix_url: str) -> dict:
@@ -123,7 +121,7 @@ def _advance(conn, improvement_id: str, root: Path, *, now: str, phoenix_url: st
     row = io.get_improvement(conn, improvement_id)
     if row is None:
         raise ProposalRefused("unknown improvement")
-    if row["held_for"]:
+    if (row["reason"] or "").startswith("held for Andy"):
         raise ProposalRefused("held for Andy and the inspector")
     diff = (root / row["diff_path"]).read_text()
     case = parse_case((root / io.case_by_id(conn, row["case_id"])["file"]).read_text())
@@ -151,7 +149,7 @@ def _advance(conn, improvement_id: str, root: Path, *, now: str, phoenix_url: st
     if blockers:
         io.set_status(conn, improvement_id, "rejected", now=now, reason="; ".join(blockers))
         return {"status": "rejected", "blockers": blockers}
-    io.set_run_after(conn, improvement_id, fast["id"], score_before, score_after)
+    io.set_run_after(conn, improvement_id, fast["id"])
     return {"status": "proposed", "blockers": [], "packet": inspector_packet(diff, case["id"], score_before, score_after)}
 
 
@@ -167,7 +165,7 @@ def _merge(conn, improvement_id: str, root: Path, *, now: str, reviewer: str, de
         raise ProposalRefused("unknown improvement")
     if not row["run_before"] or not row["run_after"]:
         raise ProposalRefused("merge needs the red run and the green run")
-    if row["held_for"]:
+    if (row["reason"] or "").startswith("held for Andy"):
         raise ProposalRefused("held for Andy and the inspector")
     if decision not in ("approve", "reject"):
         raise ProposalRefused("the inspector answers approve or reject")
@@ -175,7 +173,11 @@ def _merge(conn, improvement_id: str, root: Path, *, now: str, reviewer: str, de
         raise ProposalRefused("reviewer is the proposer")
     diff = (root / row["diff_path"]).read_text()
     case_text = (root / io.case_by_id(conn, row["case_id"])["file"]).read_text()
-    packet = inspector_packet(diff, case_text, row["score_before"], row["score_after"])
+    before = io.run_score(conn, row["run_before"])
+    after = io.run_score(conn, row["run_after"])
+    packet = inspector_packet(
+        diff, case_text, f"fast {before['passed']}/{before['total']}", f"fast {after['passed']}/{after['total']}",
+    )
     if set(packet) != {"diff", "failing_case", "scores"}:
         raise ProposalRefused("the inspector sees only the evidence")
     if decision == "reject":
@@ -203,10 +205,13 @@ def shadow(conn, improvement_id: str, root: Path, messages: list[dict], *, now: 
     candidate = _candidate(root, (root / row["diff_path"]).read_text(), row["target_path"])
     candidate_score = _score(candidate, messages)
     won = int(bool(messages) and candidate_score >= live_score)
-    io.insert_shadow(
-        conn, improvement_id=improvement_id, messages=len(messages), live_score=live_score,
-        candidate_score=candidate_score, won=won, now=now,
-    )
+    for message in messages:
+        live_hit = "hit" if message["keyword"] in before.decode() else "miss"
+        shadow_hit = "hit" if message["keyword"] in candidate else "miss"
+        io.insert_shadow(
+            conn, improvement_id=improvement_id, message_id=message.get("id") or message["keyword"],
+            live_result=live_hit, shadow_result=shadow_hit, now=now,
+        )
     if live.read_bytes() != before:
         raise ProposalRefused("shadow wrote the live file")
     return {"won": won, "delivered": 0, "live_score": live_score, "candidate_score": candidate_score}
@@ -231,13 +236,16 @@ def _candidate(root: Path, diff: str, target: str) -> str:
         return dest.read_text()
 
 
-def distill_win(conn, item_id: str, *, now: str) -> str | None:
+def distill_win(conn, milestone_id: str, *, now: str) -> str | None:
     def work():
-        item = io.work_item(conn, item_id)
-        if item is None or item["size"] != "L" or item["first_passed"] != 1:
+        milestone = io.milestone_title(conn, milestone_id)
+        if milestone is None or not milestone["title"].startswith("L "):
             return None
-        existing = io.procedure_for(conn, item_id)
+        gates = io.milestone_gates(conn, milestone_id)
+        if not gates or gates[0]["exit_code"] != 0:
+            return None
+        existing = io.latest_procedure(conn, milestone_id)
         if existing:
-            return existing["id"]
-        return io.insert_procedure(conn, item_id, item["size"], "win", item["body"], now)
+            return f"{existing['kind']}:{existing['version']}"
+        return io.insert_procedure(conn, milestone_id, json.dumps([milestone["title"]]), now)
     return _transaction(conn, work)

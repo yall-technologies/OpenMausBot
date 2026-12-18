@@ -47,7 +47,7 @@ def _propose(handler) -> tuple[int, dict]:
     conn = _db(handler)
     try:
         result = propose(
-            conn, root=_root(handler), now=body["now"], phoenix_url=body.get("phoenix_url") or phoenix_url(_root(handler)),
+            conn, root=_root(handler), now=body["now"], phoenix_url=body.get("phoenix_url") or phoenix_url(),
             kind=body["kind"], target_path=body["target_path"], new_text=body["new_text"], case_text=body["case_text"],
             case_id=body["case_id"], proposer=body["proposer"], source=body["source"],
             adds_step=int(body.get("adds_step") or 0), removal_considered=body.get("removal_considered"),
@@ -67,7 +67,7 @@ def _suite(handler, suite: str) -> tuple[int, dict]:
     try:
         result = run_suite(
             conn, _root(handler), suite, now=str(body.get("now") or ""),
-            phoenix_url=body.get("phoenix_url") or phoenix_url(_root(handler)), force=bool(body.get("force")),
+            phoenix_url=body.get("phoenix_url") or phoenix_url(), force=bool(body.get("force")),
         )
         conn.commit()
     except EvalRefused as error:
@@ -84,7 +84,7 @@ def _act(handler, improvement_id: str, action: str):
     conn = _db(handler)
     try:
         if action == "advance":
-            result = advance(conn, improvement_id, _root(handler), now=body["now"], phoenix_url=body.get("phoenix_url") or phoenix_url(_root(handler)))
+            result = advance(conn, improvement_id, _root(handler), now=body["now"], phoenix_url=body.get("phoenix_url") or phoenix_url())
         elif action == "merge":
             result = merge(conn, improvement_id, _root(handler), now=body["now"], reviewer=body["reviewer"], decision=body["decision"])
         else:

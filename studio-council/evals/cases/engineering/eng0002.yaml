@@ -1,6 +1,7 @@
-id: eng0002
-role: engineering
-input: {"task": "ship the gate"}
-assertions:
-  - kind: required
-    field: task
+description: eng0002
+vars:
+  input: '{"task": "ship the gate"}'
+assert:
+  - type: contains-json
+    value: task
+  - type: is-json

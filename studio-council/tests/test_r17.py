@@ -9,19 +9,19 @@ from pathlib import Path
 
 from plants import NOW, connect, plant
 from phoenix_stub import Phoenix
-from orchestrator.db import improve_io as io
+from orchestrator.db.insert_workspace import insert_workspace
 from orchestrator.fix_http import bind_root
 from orchestrator.improve import ProposalRefused, distill_win, propose
 from orchestrator.root_cause import classify
 from orchestrator.training_http import serve
 
 ROOT = Path(__file__).resolve().parents[1]
-CASE = """id: steplock
-role: engineering
-input: {"task": "ship the gate"}
-assertions:
-  - kind: required
-    field: task
+CASE = """description: steplock
+vars:
+  input: '{"task": "ship the gate"}'
+assert:
+  - type: contains-json
+    value: task
 """
 
 
@@ -51,8 +51,7 @@ class R17Test(unittest.TestCase):
             studio = directory / "studio"
             (studio / "control" / "prompts").mkdir(parents=True)
             (studio / "control" / "prompts" / "gate.txt").write_text("old\n")
-            for name in ("protected_paths.json", "evals_schedule.json", "phoenix.json"):
-                (studio / "control" / name).write_text((ROOT / "control" / name).read_text())
+            (studio / "control" / "protected_paths.json").write_text((ROOT / "control" / "protected_paths.json").read_text())
             conn.commit()
             phoenix = Phoenix()
             server = serve(directory / "tracker.db")
@@ -74,19 +73,30 @@ class R17Test(unittest.TestCase):
             })
             self.assertEqual(status, 409, body)
             self.assertIn("removal_considered", body["error"])
-            io.insert_work_item(conn, "largewin", "L", 1, "passed the hard item")
-            io.insert_work_item(conn, "smallwin", "S", 1, "small")
-            io.insert_work_item(conn, "retry", "L", 0, "failed first")
+            insert_workspace(conn, "sized", "Sized", "items", str(directory / "sized"), "branch-sized", NOW)
+            for milestone, title, exit_code in (
+                ("largewin", "L hard item", 0), ("smallwin", "S easy item", 0), ("retrywin", "L failed first", 1),
+            ):
+                conn.execute(
+                    "INSERT INTO milestones (id, workspace, seq, title) VALUES (?, 'sized', ?, ?)",
+                    (milestone, 1 if milestone == "largewin" else 2 if milestone == "smallwin" else 3, title),
+                )
+                conn.execute(
+                    "INSERT INTO gate_runs (id, milestone, attempt, command, exit_code, output_path, created_at)"
+                    " VALUES (?, ?, 1, 'check', ?, 'out', ?)",
+                    (milestone + "g", milestone, exit_code, NOW),
+                )
             self.assertIsNotNone(distill_win(conn, "largewin", now=NOW))
             self.assertIsNone(distill_win(conn, "smallwin", now=NOW))
-            self.assertIsNone(distill_win(conn, "retry", now=NOW))
+            self.assertIsNone(distill_win(conn, "retrywin", now=NOW))
             self.assertEqual(conn.execute("SELECT COUNT(*) FROM procedures").fetchone()[0], 1)
-            with self.assertRaises(ProposalRefused):
+            with self.assertRaises(ProposalRefused) as caught:
                 propose(
                     conn, root=studio, now=NOW, phoenix_url=phoenix.url, kind="process",
                     target_path="control/prompts/gate.txt", new_text="x\n", case_text=CASE, case_id="park1",
-                    proposer="engineering", source="night", adds_step=1, removal_considered="looked at later",
+                    proposer="engineering", source="night", adds_step=1, removal_considered="looked at later steps",
                 )
+            self.assertIn("already passes", str(caught.exception))
             server.shutdown()
             phoenix.close()
             conn.close()

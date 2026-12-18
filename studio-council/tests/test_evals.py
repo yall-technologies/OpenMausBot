@@ -24,8 +24,6 @@ def _copy_catalog(directory: Path) -> Path:
     root = directory / "studio"
     shutil.copytree(ROOT / "evals", root / "evals")
     (root / "control").mkdir()
-    for name in ("evals_schedule.json", "phoenix.json", "protected_paths.json"):
-        shutil.copy(ROOT / "control" / name, root / "control" / name)
     return root
 
 
@@ -68,7 +66,6 @@ class EvalTest(unittest.TestCase):
             root = directory / "studio"
             (root / "evals" / "cases" / "bulk").mkdir(parents=True)
             (root / "control").mkdir()
-            shutil.copy(ROOT / "control" / "evals_schedule.json", root / "control" / "evals_schedule.json")
             held, plain = [], []
             number = 0
             while len(held) < 5 or len(plain) < 45:
@@ -77,18 +74,20 @@ class EvalTest(unittest.TestCase):
                 number += 1
             for name in held + plain:
                 (root / "evals" / "cases" / "bulk" / f"{name}.yaml").write_text(
-                    f"id: {name}\nrole: engineering\ninput: {{\"task\": \"ship the gate\"}}\nassertions:\n  - kind: required\n    field: task\n"
+                    f"description: {name}\nvars:\n  input: '{{\"task\": \"ship the gate\"}}'\nassert:\n  - type: contains-json\n    value: task\n"
                 )
             conn = connect(directory)
             sync(conn, root, NOW)
-            for name in plain[:40]:
-                conn.execute("UPDATE eval_failures SET runs = 3 WHERE case_id = ?", (name,))
-            for name in held:
-                conn.execute("UPDATE eval_failures SET runs = 9 WHERE case_id = ?", (name,))
-            picked = [row["id"] for row in select_fast(list(conn.execute(
-                "SELECT eval_cases.id, eval_cases.held_out, eval_cases.created_at, eval_failures.runs AS failures"
-                " FROM eval_cases JOIN eval_failures ON eval_failures.case_id = eval_cases.id"
-            )))]
+            seeded = root / "evals" / "runs" / "seed.txt"
+            seeded.parent.mkdir(parents=True, exist_ok=True)
+            seeded.write_text(
+                "".join(f"{name} fail\n" for name in plain[:40] for _ in range(3))
+                + "".join(f"{name} fail\n" for name in held for _ in range(9))
+            )
+            from orchestrator.db import improve_io as io
+            from orchestrator.evals_run import _with_failures
+            io.insert_run(conn, suite="fast", git_sha="uncommitted", passed=0, total=1, output_path=str(seeded), now=NOW)
+            picked = [row["id"] for row in select_fast(_with_failures(conn, list(io.list_cases(conn))))]
             self.assertEqual(len(picked), 40)
             self.assertEqual(set(picked), set(plain[:40]))
             phoenix = Phoenix()
@@ -111,13 +110,13 @@ class EvalTest(unittest.TestCase):
         self.assertTrue((ROOT / "evals" / "cases").is_dir())
         for case in load_cases(ROOT):
             self.assertTrue(case["input"])
-            self.assertTrue(case["assertions"])
+            self.assertTrue(case["assert"])
         text = (ROOT / "evals" / "promptfooconfig.yaml").read_text()
         for name in ("ceo", "office", "product", "design", "architect", "engineering", "qa-release", "ai-council", "growth", "money", "legal-safety", "ops-support", "inspector"):
-            self.assertIn(f"council-{name}", text)
+            self.assertIn(f"openai:chat:council-{name}", text)
             self.assertIn("http://127.0.0.1:8010/v1", text)
         for port in ("8001", "8002", "8003", "8006", "8007"):
-            self.assertIn(f"local-{port}", text)
+            self.assertIn(f"http://127.0.0.1:{port}/v1", text)
         with tempfile.TemporaryDirectory() as raw:
             conn = open_tracker(Path(raw) / "tracker.db")
             for path in migration_files(MIGRATIONS):
