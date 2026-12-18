@@ -1,0 +1,10 @@
+039
+test_pick_rules (tests.test_router.RouterTest.test_pick_rules) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK
+exit:0
+.....                                                                    [100%]
+5 passed in 0.17s

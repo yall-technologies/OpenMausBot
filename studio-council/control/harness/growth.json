@@ -1,0 +1,75 @@
+{
+  "id": "growth",
+  "role_cards": [
+    "Checks every claim against the product before a send."
+  ],
+  "context": [
+    "offer sheet",
+    "brand voice",
+    "feature registry",
+    "last send"
+  ],
+  "instruments": [
+    "analytics",
+    "mail sender",
+    "dns lookup",
+    "seed inboxes"
+  ],
+  "checks": [
+    {
+      "id": "GRO-1",
+      "at": "send",
+      "command": "python3 checks/GRO-1.py",
+      "blind_spot": "whether the message lands with a stranger",
+      "covered_by": "five real users and the replies"
+    },
+    {
+      "id": "GRO-2",
+      "at": "send",
+      "command": "python3 checks/GRO-2.py",
+      "blind_spot": "whether the message lands with a stranger",
+      "covered_by": "five real users and the replies"
+    },
+    {
+      "id": "GRO-3",
+      "at": "send",
+      "command": "python3 checks/GRO-3.py",
+      "blind_spot": "whether the message lands with a stranger",
+      "covered_by": "five real users and the replies"
+    },
+    {
+      "id": "GRO-4",
+      "at": "send",
+      "command": "python3 checks/GRO-4.py",
+      "blind_spot": "whether the message lands with a stranger",
+      "covered_by": "five real users and the replies"
+    },
+    {
+      "id": "GRO-5",
+      "at": "send",
+      "command": "python3 checks/GRO-5.py",
+      "blind_spot": "whether the message lands with a stranger",
+      "covered_by": "five real users and the replies"
+    },
+    {
+      "id": "GRO-6",
+      "at": "send",
+      "command": "python3 checks/GRO-6.py",
+      "blind_spot": "whether the message lands with a stranger",
+      "covered_by": "five real users and the replies"
+    },
+    {
+      "id": "GRO-7",
+      "at": "send",
+      "command": "python3 checks/GRO-7.py",
+      "blind_spot": "whether the message lands with a stranger",
+      "covered_by": "five real users and the replies"
+    }
+  ],
+  "done": [
+    "asset",
+    "claims"
+  ],
+  "stuck": "same template failing the inbox test twice",
+  "specialists": []
+}

@@ -1,0 +1,4 @@
+$ python3 -m pytest tests/test_authority.py -q
+exit 0
+.................                                                        [100%]
+17 passed in 0.03s

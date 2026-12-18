@@ -1,0 +1,6 @@
+$ python3 -m pytest tests/test_evals.py -q --tb=line
+start: 2026-12-18T11:59:54Z
+...                                                                      [100%]
+3 passed in 1.45s
+exit:0
+end: 2026-12-18T11:59:56Z

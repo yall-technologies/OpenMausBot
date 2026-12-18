@@ -1,0 +1,4 @@
+$ command -v grafana-server; uname -s
+Linux
+exit:0
+MAC_ONLY: The metrics series are Grafana. This host has no Grafana.

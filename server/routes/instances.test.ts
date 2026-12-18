@@ -624,6 +624,29 @@ describe("looking for Ollama", () => {
     expect(await refused.json()).toEqual({ error: "Enter an http or https address, such as http://127.0.0.1:11434." });
   });
 
+  it("sends a bearer key to Ollama and does not repeat that key", async () => {
+    const key = "sk-test-ollama-bearer99";
+    let authorization = "";
+    const ollama = createServer((request, response) => {
+      authorization = String(request.headers.authorization ?? "");
+      response.setHeader("content-type", "application/json");
+      if (request.url === "/api/tags") return response.end(JSON.stringify({ models: [{ name: "kimi-k3.1-pro" }] }));
+      if (request.url === "/api/version") return response.end(JSON.stringify({ version: "0.20.0" }));
+      response.statusCode = 404;
+      response.end("{}");
+    });
+    servers.push(ollama);
+    await new Promise<void>((ready) => ollama.listen(0, "127.0.0.1", ready));
+    const address = `http://127.0.0.1:${(ollama.address() as AddressInfo).port}`;
+    const { base } = await serve();
+    const response = await fetch(`${base}/api/instances/ollama?url=${encodeURIComponent(address)}`, { headers: { "x-ollama-key": key } });
+    const text = await response.text();
+    expect(response.status, text).toBe(200);
+    expect(authorization).toBe(`Bearer ${key}`);
+    expect(text).not.toContain(key);
+    expect(JSON.parse(text).status.models).toEqual([{ name: "kimi-k3.1-pro" }]);
+  });
+
   it("is only for the owner: a shared server's bot shell or a hosted workspace can't make this server ask an address", async () => {
     const shell = await serve({}, { kind: "loopback", scopes: ["admin"], trust: "service" });
     expect((await fetch(`${shell.base}/api/instances/ollama?url=${encodeURIComponent("http://127.0.0.1:9")}`)).status).toBe(403);

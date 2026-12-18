@@ -1,0 +1,13 @@
+DROP TABLE IF EXISTS reaudit_triggers;
+DROP TABLE IF EXISTS escalations;
+DROP TABLE IF EXISTS open_failures;
+DROP TABLE IF EXISTS briefs;
+DROP TABLE IF EXISTS replay_queue;
+DROP TABLE IF EXISTS replays;
+DROP VIEW IF EXISTS v_coverage_missing;
+DROP TABLE IF EXISTS coverage_gaps;
+DROP TABLE IF EXISTS root_causes;
+DROP TABLE IF EXISTS owner_verdicts;
+DROP TABLE IF EXISTS recall_log;
+DROP TABLE IF EXISTS inbox_raw;
+DROP TABLE IF EXISTS step_runs;

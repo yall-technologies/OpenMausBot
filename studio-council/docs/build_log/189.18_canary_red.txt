@@ -1,0 +1,6 @@
+$ python3 -m pytest tests/test_night.py::NightTest::test_a_missed_canary_turns_the_report_red -q --tb=line
+start: 2026-12-18T12:12:39Z
+.                                                                        [100%]
+1 passed in 0.11s
+exit:0
+end: 2026-12-18T12:12:39Z

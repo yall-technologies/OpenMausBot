@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""Run the night stages against a tracker and a studio root."""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from orchestrator.db.migrate import apply_all
+from orchestrator.night_turn import NightRefused
+from orchestrator.nightly import NightCrashed, run
+from orchestrator.training_http import open_tracker
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Studio night run")
+    parser.add_argument("--db", required=True)
+    parser.add_argument("--root", required=True)
+    parser.add_argument("--now", required=True)
+    parser.add_argument("--crash-after", type=int)
+    args = parser.parse_args()
+    root = Path(args.root)
+    tracker = Path(args.db)
+    conn = open_tracker(tracker)
+    apply_all(conn, Path(__file__).resolve().parents[1] / "db" / "migrations")
+    try:
+        result = run(conn, root, tracker, args.now, crash_after=args.crash_after)
+        conn.commit()
+    except NightCrashed as stopped:
+        print(json.dumps({"crashed_after": stopped.step}), flush=True)
+        return 0
+    except NightRefused as error:
+        print(json.dumps({"error": str(error)}), flush=True)
+        return 3
+    finally:
+        conn.close()
+    print(json.dumps({"paused": result.get("paused", False), "report": result.get("report")}), flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

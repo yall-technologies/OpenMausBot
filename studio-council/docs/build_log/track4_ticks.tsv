@@ -1,0 +1,577 @@
+box_id	status	proof_file	test_cmd	commit_sha
+185	DONE	studio-council/docs/build_log/185_10.3.txt	python3 -m pytest tests/test_root_cause.py tests/test_training_service.py tests/test_replay_jail.py -q --tb=line	b8c6dbd6bfbb9248b923ffe1e9ec3187b08351c2
+185.01	DONE	studio-council/docs/build_log/185.01_replay_file.txt	python3 -m pytest tests/test_root_cause.py::RootCauseTest::test_replay_and_root_cause_files_are_one_job tests/test_replay.py::ReplayTest::test_one_change_leaves_the_real_worktree -q --tb=line	b8c6dbd6bfbb9248b923ffe1e9ec3187b08351c2
+185.02	DONE	studio-council/docs/build_log/185.02_four_tags.txt	python3 -m pytest tests/test_root_cause.py::RootCauseTest::test_four_planted_failures_are_tagged_with_evidence_and_a_cap tests/test_training_service.py::TrainingServiceTest::test_http_and_cli_classify_and_refuse -q --tb=line	b8c6dbd6bfbb9248b923ffe1e9ec3187b08351c2
+185.03	DONE	studio-council/docs/build_log/185.03_replay_evidence.txt	python3 -m pytest tests/test_replay.py::ReplayTest::test_evidence_from_a_replay_has_three_parts -q --tb=line	b8c6dbd6bfbb9248b923ffe1e9ec3187b08351c2
+185.04	DONE	studio-council/docs/build_log/185.04_replay_cap.txt	python3 -m pytest tests/test_root_cause.py::RootCauseTest::test_fourth_replay_is_refused tests/test_training_service.py::TrainingServiceTest::test_database_refuses_a_fourth_replay_row -q --tb=line	b8c6dbd6bfbb9248b923ffe1e9ec3187b08351c2
+185.05	DONE	studio-council/docs/build_log/185.05_stops_first.txt	python3 -m pytest tests/test_root_cause_tags.py::RootCauseTagTest::test_tool_stops_before_later_tests -q --tb=line	b8c6dbd6bfbb9248b923ffe1e9ec3187b08351c2
+185.06	DONE	studio-council/docs/build_log/185.06_throwaway.txt	python3 -m pytest tests/test_replay.py::ReplayTest::test_one_change_leaves_the_real_worktree tests/test_replay_jail.py -q --tb=line	b8c6dbd6bfbb9248b923ffe1e9ec3187b08351c2
+185.07	DONE	studio-council/docs/build_log/185.07_fourth_refused.txt	python3 -m pytest tests/test_root_cause.py::RootCauseTest::test_fourth_replay_is_refused -q --tb=line	b8c6dbd6bfbb9248b923ffe1e9ec3187b08351c2
+185.08	DONE	studio-council/docs/build_log/185.08_night_queue.txt	python3 -m pytest tests/test_replay.py::ReplayTest::test_replay_waits_unless_night_or_local_audit -q --tb=line	b8c6dbd6bfbb9248b923ffe1e9ec3187b08351c2
+185.09	DONE	studio-council/docs/build_log/185.09_tag_tool.txt	python3 -m pytest tests/test_root_cause_tags.py::RootCauseTagTest::test_tool_stops_before_later_tests -q --tb=line	b8c6dbd6bfbb9248b923ffe1e9ec3187b08351c2
+185.10	DONE	studio-council/docs/build_log/185.10_tag_process.txt	python3 -m pytest tests/test_root_cause_tags.py::RootCauseTagTest::test_process_stops_before_unmeasured tests/test_root_cause_tags.py::RootCauseTagTest::test_coverage_gap_is_process -q --tb=line	b8c6dbd6bfbb9248b923ffe1e9ec3187b08351c2
+185.11	DONE	studio-council/docs/build_log/185.11_tag_unmeasured.txt	python3 -m pytest tests/test_root_cause_tags.py::RootCauseTagTest::test_unmeasured_when_no_check -q --tb=line	b8c6dbd6bfbb9248b923ffe1e9ec3187b08351c2
+185.12	DONE	studio-council/docs/build_log/185.12_tag_recall.txt	python3 -m pytest tests/test_root_cause_tags.py::RootCauseTagTest::test_recall_sets_miss_and_stops -q --tb=line	b8c6dbd6bfbb9248b923ffe1e9ec3187b08351c2
+185.13	DONE	studio-council/docs/build_log/185.13_tag_spec.txt	python3 -m pytest tests/test_root_cause_tags.py::RootCauseTagTest::test_spec_from_owner_wrong_and_from_missing_intent -q --tb=line	b8c6dbd6bfbb9248b923ffe1e9ec3187b08351c2
+185.14	DONE	studio-council/docs/build_log/185.14_tag_prompt.txt	python3 -m pytest tests/test_root_cause_tags.py::RootCauseTagTest::test_prompt_same_model_stops_before_model -q --tb=line	b8c6dbd6bfbb9248b923ffe1e9ec3187b08351c2
+185.15	DONE	studio-council/docs/build_log/185.15_tag_model.txt	python3 -m pytest tests/test_root_cause_tags.py::RootCauseTagTest::test_model_when_prompt_replay_fails -q --tb=line	b8c6dbd6bfbb9248b923ffe1e9ec3187b08351c2
+185.16	DONE	studio-council/docs/build_log/185.16_tag_gap.txt	python3 -m pytest tests/test_root_cause_tags.py::RootCauseTagTest::test_gap_is_written_once -q --tb=line	b8c6dbd6bfbb9248b923ffe1e9ec3187b08351c2
+185.17	DONE	studio-council/docs/build_log/185.17_tag_unknown.txt	python3 -m pytest tests/test_root_cause_tags.py::RootCauseTagTest::test_unknown_escalates_to_andy -q --tb=line	b8c6dbd6bfbb9248b923ffe1e9ec3187b08351c2
+185.18	DONE	studio-council/docs/build_log/185.18_evidence_parts.txt	python3 -m pytest tests/test_replay.py::ReplayTest::test_evidence_from_a_replay_has_three_parts -q --tb=line	b8c6dbd6bfbb9248b923ffe1e9ec3187b08351c2
+185.19	DONE	studio-council/docs/build_log/185.19_unknown_rate.txt	python3 -m pytest tests/test_root_cause_tags.py::RootCauseTagTest::test_unknown_above_one_in_ten_fires -q --tb=line	b8c6dbd6bfbb9248b923ffe1e9ec3187b08351c2
+186.01	DONE	studio-council/docs/build_log/186.01_unmeasured.txt	python3 -m pytest tests/test_r17.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+186.02	DONE	studio-council/docs/build_log/186.02_model_lock.txt	python3 -m pytest tests/test_r17.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+186.03	DONE	studio-council/docs/build_log/186.03_removal.txt	python3 -m pytest tests/test_r17.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+186.04	DONE	studio-council/docs/build_log/186.04_distill.txt	python3 -m pytest tests/test_r17.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+186	DONE	studio-council/docs/build_log/186_R-17.txt	python3 -m pytest tests/test_r17.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+187.01	DONE	studio-council/docs/build_log/187.01_cases.txt	python3 -m pytest tests/test_evals.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+187.02	DONE	studio-council/docs/build_log/187.02_bin_evals.txt	python3 -m pytest tests/test_evals.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+187.03	DONE	studio-council/docs/build_log/187.03_migration.txt	python3 -m pytest tests/test_evals.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+187.04	DONE	studio-council/docs/build_log/187.04_fast_damage.txt	python3 -m pytest tests/test_evals.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+187.05	DONE	studio-council/docs/build_log/187.05_held_out.txt	python3 -m pytest tests/test_evals.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+187.06	DONE	studio-council/docs/build_log/187.06_phoenix.txt	python3 -m pytest tests/test_evals.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+187	DONE	studio-council/docs/build_log/187_10.4.txt	python3 -m pytest tests/test_evals.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.01	DONE	studio-council/docs/build_log/188.01_improve_py.txt	python3 -m pytest tests/test_improve.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.02	DONE	studio-council/docs/build_log/188.02_protected.txt	python3 -m pytest tests/test_improve.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.03	DONE	studio-council/docs/build_log/188.03_already_passes.txt	python3 -m pytest tests/test_improve.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.04	DONE	studio-council/docs/build_log/188.04_reviewer.txt	python3 -m pytest tests/test_improve.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.05	DONE	studio-council/docs/build_log/188.05_one_trial.txt	python3 -m pytest tests/test_improve.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.06	DONE	studio-council/docs/build_log/188.06_revert.txt	python3 -m pytest tests/test_improve.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.07	DONE	studio-council/docs/build_log/188.07_evals_held.txt	python3 -m pytest tests/test_improve.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.08	DONE	studio-council/docs/build_log/188.08_tables.txt	python3 -m pytest tests/test_evals.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.09	DONE	studio-council/docs/build_log/188.09_no_edit.txt	python3 -m pytest tests/test_evals.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.10	DONE	studio-council/docs/build_log/188.10_suite.txt	python3 -m pytest tests/test_evals.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.11	DONE	studio-council/docs/build_log/188.11_improvements.txt	python3 -m pytest tests/test_improve.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.12	DONE	studio-council/docs/build_log/188.12_reviewer_check.txt	python3 -m pytest tests/test_improve.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.13	DONE	studio-council/docs/build_log/188.13_propose.txt	python3 -m pytest tests/test_improve.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.14	DONE	studio-council/docs/build_log/188.14_parking.txt	python3 -m pytest tests/test_r17.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.15	DONE	studio-council/docs/build_log/188.15_model_lock.txt	python3 -m pytest tests/test_r17.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.16	DONE	studio-council/docs/build_log/188.16_red_first.txt	python3 -m pytest tests/test_improve.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.18	DONE	studio-council/docs/build_log/188.18_inspector.txt	python3 -m pytest tests/test_improve.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.19	DONE	studio-council/docs/build_log/188.19_merge_evidence.txt	python3 -m pytest tests/test_improve.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.20	DONE	studio-council/docs/build_log/188.20_bin_improve.txt	python3 -m pytest tests/test_improve.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.21	DONE	studio-council/docs/build_log/188.21_shadow.txt	python3 -m pytest tests/test_improve.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.22	DONE	studio-council/docs/build_log/188.22_one_file.txt	python3 -m pytest tests/test_improve.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.23	DONE	studio-council/docs/build_log/188.23_trial_clock.txt	python3 -m pytest tests/test_improve.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.25	DONE	studio-council/docs/build_log/188.25_six_points.txt	python3 -m pytest tests/test_improve.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.27	DONE	studio-council/docs/build_log/188.27_protected_each.txt	python3 -m pytest tests/test_improve.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.28	DONE	studio-council/docs/build_log/188.28_owner_lock.txt	python3 -m pytest tests/test_improve.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.29	DONE	studio-council/docs/build_log/188.29_providers.txt	python3 -m pytest tests/test_evals.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.30	DONE	studio-council/docs/build_log/188.30_case_yaml.txt	python3 -m pytest tests/test_evals.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.31	DONE	studio-council/docs/build_log/188.31_fast_forty.txt	python3 -m pytest tests/test_evals.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.32	DONE	studio-council/docs/build_log/188.32_sunday.txt	python3 -m pytest tests/test_evals.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.33	DONE	studio-council/docs/build_log/188.33_hash.txt	python3 -m pytest tests/test_evals.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.34	DONE	studio-council/docs/build_log/188.34_bakeoff.txt	python3 -m pytest tests/test_evals.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.35	DONE	studio-council/docs/build_log/188.35_phoenix_experiment.txt	python3 -m pytest tests/test_evals.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188	DONE	studio-council/docs/build_log/188_10.5.txt	python3 -m pytest tests/test_improve.py -q --tb=line	a7adef9191d6be804f006c11da874322560bf0ef
+188.17	DONE	studio-council/docs/build_log/188.17_three_blockers.txt	python3 -m pytest tests/test_improve_finish.py::ImproveFinishTest::test_each_green_failure_blocks_the_proposal -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+188.24	DONE	studio-council/docs/build_log/188.24_kept.txt	python3 -m pytest tests/test_improve_finish.py::ImproveFinishTest::test_a_trial_that_holds_is_kept_and_its_complaint_is_fixed -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+188.26	DONE	studio-council/docs/build_log/188.26_second_revert.txt	python3 -m pytest tests/test_improve_finish.py::ImproveFinishTest::test_the_second_revert_for_one_cause_goes_to_andy -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+189	DONE	studio-council/docs/build_log/189_10.6.txt	tests/e2e/test_night.sh	436f59922de821dce914371245c110174f4cb35e
+189.01	DONE	studio-council/docs/build_log/189.01_canary_py.txt	python3 -m pytest tests/test_night.py::NightTest::test_files_are_one_job tests/test_night.py::NightTest::test_each_shipped_canary_gets_its_tag -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+189.02	DONE	studio-council/docs/build_log/189.02_day_pack.txt	python3 -m pytest tests/test_night.py::NightTest::test_no_request_leaves_and_the_canary_is_caught -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+189.03	DONE	studio-council/docs/build_log/189.03_canary_dir.txt	python3 -m pytest tests/test_night.py::NightTest::test_files_are_one_job tests/test_night.py::NightTest::test_each_shipped_canary_gets_its_tag -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+189.04	DONE	studio-council/docs/build_log/189.04_proxy.txt	tests/e2e/test_night.sh	436f59922de821dce914371245c110174f4cb35e
+189.05	DONE	studio-council/docs/build_log/189.05_thirteen_packs.txt	python3 -m pytest tests/test_night.py::NightTest::test_no_request_leaves_and_the_canary_is_caught -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+189.06	DONE	studio-council/docs/build_log/189.06_drop_evidence.txt	python3 -m pytest tests/test_night.py::NightTest::test_a_proposal_without_evidence_is_dropped_and_three_is_the_cap -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+189.07	DONE	studio-council/docs/build_log/189.07_canary_caught.txt	python3 -m pytest tests/test_night.py::NightTest::test_no_request_leaves_and_the_canary_is_caught -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+189.08	DONE	studio-council/docs/build_log/189.08_pause.txt	python3 -m pytest tests/test_night.py::NightTest::test_a_queued_build_pauses_and_resume_continues -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+189.09	DONE	studio-council/docs/build_log/189.09_resume.txt	python3 -m pytest tests/test_night.py::NightTest::test_a_crash_resumes_the_claimed_stage -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+189.10	DONE	studio-council/docs/build_log/189.10_nightly_py.txt	python3 -m pytest tests/test_night.py::NightTest::test_schedule_and_the_local_council tests/test_night.py::NightTest::test_the_hard_stop_writes_the_report_and_runs_no_stage -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+189.11	DONE	studio-council/docs/build_log/189.11_schedule.txt	python3 -m pytest tests/test_night.py::NightTest::test_schedule_and_the_local_council tests/test_night.py::NightTest::test_the_hard_stop_writes_the_report_and_runs_no_stage -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+189.12	DONE	studio-council/docs/build_log/189.12_offline.txt	python3 -m pytest tests/test_night.py::NightTest::test_no_request_leaves_and_the_canary_is_caught -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+189.13	DONE	studio-council/docs/build_log/189.13_council.txt	python3 -m pytest tests/test_night.py::NightTest::test_schedule_and_the_local_council tests/test_night.py::NightTest::test_the_hard_stop_writes_the_report_and_runs_no_stage -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+189.14	DONE	studio-council/docs/build_log/189.14_governor.txt	python3 -m pytest tests/test_night.py::NightTest::test_schedule_and_the_local_council tests/test_night.py::NightTest::test_the_hard_stop_writes_the_report_and_runs_no_stage -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+189.15	DONE	studio-council/docs/build_log/189.15_pause_call.txt	python3 -m pytest tests/test_night.py::NightTest::test_a_queued_build_pauses_and_resume_continues -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+189.16	DONE	studio-council/docs/build_log/189.16_write_fence.txt	python3 -m pytest tests/test_night.py::NightTest::test_writes_stay_inside_the_studio_and_a_product_push_is_refused tests/test_night.py::NightTest::test_no_request_leaves_and_the_canary_is_caught -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+189.17	DONE	studio-council/docs/build_log/189.17_stage_row.txt	python3 -m pytest tests/test_night.py::NightTest::test_a_crash_resumes_the_claimed_stage -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+189.18	DONE	studio-council/docs/build_log/189.18_canary_red.txt	python3 -m pytest tests/test_night.py::NightTest::test_a_missed_canary_turns_the_report_red -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+189.19	DONE	studio-council/docs/build_log/189.19_four_canaries.txt	python3 -m pytest tests/test_night.py::NightTest::test_files_are_one_job tests/test_night.py::NightTest::test_each_shipped_canary_gets_its_tag -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+189.20	DONE	studio-council/docs/build_log/189.20_day_pack_tokens.txt	python3 -m pytest tests/test_night.py::NightTest::test_no_request_leaves_and_the_canary_is_caught -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+189.21	DONE	studio-council/docs/build_log/189.21_pack_files.txt	python3 -m pytest tests/test_night.py::NightTest::test_no_request_leaves_and_the_canary_is_caught -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+189.22	DONE	studio-council/docs/build_log/189.22_untagged.txt	python3 -m pytest tests/test_night.py::NightTest::test_no_request_leaves_and_the_canary_is_caught -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+189.23	DONE	studio-council/docs/build_log/189.23_turn_json.txt	python3 -m pytest tests/test_night.py::NightTest::test_no_request_leaves_and_the_canary_is_caught -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+189.24	DONE	studio-council/docs/build_log/189.24_drop_code.txt	python3 -m pytest tests/test_night.py::NightTest::test_a_proposal_without_evidence_is_dropped_and_three_is_the_cap -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+189.25	DONE	studio-council/docs/build_log/189.25_whole.txt	python3 -m pytest tests/test_night.py::NightTest::test_no_request_leaves_and_the_canary_is_caught -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+189.27	DONE	studio-council/docs/build_log/189.27_fix_order.txt	python3 -m pytest tests/test_night.py::NightTest::test_no_request_leaves_and_the_canary_is_caught -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+189.28	DONE	studio-council/docs/build_log/189.28_housekeeping.txt	python3 -m pytest tests/test_night.py::NightTest::test_writes_stay_inside_the_studio_and_a_product_push_is_refused tests/test_night.py::NightTest::test_no_request_leaves_and_the_canary_is_caught -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+189.29	DONE	studio-council/docs/build_log/189.29_daily_page.txt	python3 -m pytest tests/test_night.py::NightTest::test_schedule_and_the_local_council tests/test_night.py::NightTest::test_the_hard_stop_writes_the_report_and_runs_no_stage -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+190.02	DONE	studio-council/docs/build_log/190.02_shadow_fifty.txt	python3 -m pytest tests/test_shadow.py -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+190.03	DONE	studio-council/docs/build_log/190.03_shadow_loss.txt	python3 -m pytest tests/test_shadow.py -q --tb=line	436f59922de821dce914371245c110174f4cb35e
+189.26	DONE	studio-council/docs/build_log/189.26_mining.txt	python3 -m pytest tests/test_miner.py tests/test_night.py::NightTest::test_no_request_leaves_and_the_canary_is_caught -q --tb=line	16ba0e7da15174a7ef0eb1f60c8575d6b88fe466
+190	DONE	studio-council/docs/build_log/190_R-44.txt	python3 -m pytest tests/test_shadow.py -q --tb=line	16ba0e7da15174a7ef0eb1f60c8575d6b88fe466
+190.04	DONE	studio-council/docs/build_log/190.04_optimiser.txt	python3 -m pytest tests/test_shadow.py::ShadowTest::test_twenty_failures_propose_a_prompt_and_skip_the_held_out_case -q --tb=line	16ba0e7da15174a7ef0eb1f60c8575d6b88fe466
+190.05	DONE	studio-council/docs/build_log/190.05_playbook.txt	python3 -m pytest tests/test_shadow.py::ShadowTest::test_a_playbook_rewrite_that_drops_an_item_is_refused -q --tb=line	16ba0e7da15174a7ef0eb1f60c8575d6b88fe466
+190.06	DONE	studio-council/docs/build_log/190.06_doctor.txt	python3 -m pytest tests/test_shadow.py::ShadowTest::test_doctor_prints_the_installed_tuner_and_exporter -q --tb=line	16ba0e7da15174a7ef0eb1f60c8575d6b88fe466
+190.07	MAC_ONLY	studio-council/docs/build_log/190.07_mac.txt	uname -s	16ba0e7da15174a7ef0eb1f60c8575d6b88fe466
+191	DONE	studio-council/docs/build_log/191_10.7.txt	tests/e2e/test_local_audit.sh	16ba0e7da15174a7ef0eb1f60c8575d6b88fe466
+191.02	DONE	studio-council/docs/build_log/191.02_pause_one.txt	python3 -m pytest tests/test_local_audit.py::LocalAuditTest::test_words_pause_only_the_named_workspace_and_the_report_is_complete -q --tb=line	16ba0e7da15174a7ef0eb1f60c8575d6b88fe466
+191.03	DONE	studio-council/docs/build_log/191.03_report.txt	python3 -m pytest tests/test_local_audit.py::LocalAuditTest::test_words_pause_only_the_named_workspace_and_the_report_is_complete -q --tb=line	16ba0e7da15174a7ef0eb1f60c8575d6b88fe466
+191.04	DONE	studio-council/docs/build_log/191.04_resume.txt	python3 -m pytest tests/test_local_audit.py::LocalAuditTest::test_words_pause_only_the_named_workspace_and_the_report_is_complete -q --tb=line	16ba0e7da15174a7ef0eb1f60c8575d6b88fe466
+191.05	DONE	studio-council/docs/build_log/191.05_signature.txt	python3 -m pytest tests/test_local_audit.py::LocalAuditTest::test_three_signatures_two_wrongs_a_complaint_and_a_trigger_each_start_one -q --tb=line	16ba0e7da15174a7ef0eb1f60c8575d6b88fe466
+191.06	DONE	studio-council/docs/build_log/191.06_words.txt	python3 -m pytest tests/test_local_audit.py::LocalAuditTest::test_words_pause_only_the_named_workspace_and_the_report_is_complete -q --tb=line	16ba0e7da15174a7ef0eb1f60c8575d6b88fe466
+191.09	DONE	studio-council/docs/build_log/191.09_signature_auto.txt	python3 -m pytest tests/test_local_audit.py::LocalAuditTest::test_three_signatures_two_wrongs_a_complaint_and_a_trigger_each_start_one -q --tb=line	16ba0e7da15174a7ef0eb1f60c8575d6b88fe466
+191.10	DONE	studio-council/docs/build_log/191.10_two_wrong.txt	python3 -m pytest tests/test_local_audit.py::LocalAuditTest::test_three_signatures_two_wrongs_a_complaint_and_a_trigger_each_start_one -q --tb=line	16ba0e7da15174a7ef0eb1f60c8575d6b88fe466
+191.11	DONE	studio-council/docs/build_log/191.11_complaint.txt	python3 -m pytest tests/test_local_audit.py::LocalAuditTest::test_three_signatures_two_wrongs_a_complaint_and_a_trigger_each_start_one -q --tb=line	16ba0e7da15174a7ef0eb1f60c8575d6b88fe466
+191.12	DONE	studio-council/docs/build_log/191.12_reaudit.txt	python3 -m pytest tests/test_local_audit.py::LocalAuditTest::test_three_signatures_two_wrongs_a_complaint_and_a_trigger_each_start_one -q --tb=line	16ba0e7da15174a7ef0eb1f60c8575d6b88fe466
+191.13	DONE	studio-council/docs/build_log/191.13_targets.txt	python3 -m pytest tests/test_local_audit.py::LocalAuditTest::test_the_twenty_first_minute_escalates_and_targets_follow_the_rule -q --tb=line	16ba0e7da15174a7ef0eb1f60c8575d6b88fe466
+191.14	DONE	studio-council/docs/build_log/191.14_local_audit.txt	python3 -m pytest tests/test_local_audit.py::LocalAuditTest::test_words_pause_only_the_named_workspace_and_the_report_is_complete -q --tb=line	16ba0e7da15174a7ef0eb1f60c8575d6b88fe466
+191.16	DONE	studio-council/docs/build_log/191.16_audits.txt	python3 -m pytest tests/test_local_audit.py::LocalAuditTest::test_words_pause_only_the_named_workspace_and_the_report_is_complete -q --tb=line	16ba0e7da15174a7ef0eb1f60c8575d6b88fe466
+191.18	DONE	studio-council/docs/build_log/191.18_five_seconds.txt	python3 -m pytest tests/test_local_audit.py::LocalAuditTest::test_words_pause_only_the_named_workspace_and_the_report_is_complete -q --tb=line	16ba0e7da15174a7ef0eb1f60c8575d6b88fe466
+191.19	DONE	studio-council/docs/build_log/191.19_deep_pass.txt	python3 -m pytest tests/test_local_audit.py::LocalAuditTest::test_words_pause_only_the_named_workspace_and_the_report_is_complete -q --tb=line	16ba0e7da15174a7ef0eb1f60c8575d6b88fe466
+191.20	DONE	studio-council/docs/build_log/191.20_one_screen.txt	python3 -m pytest tests/test_local_audit.py::LocalAuditTest::test_words_pause_only_the_named_workspace_and_the_report_is_complete -q --tb=line	16ba0e7da15174a7ef0eb1f60c8575d6b88fe466
+191.21	DONE	studio-council/docs/build_log/191.21_hold.txt	python3 -m pytest tests/test_local_audit.py::LocalAuditTest::test_words_pause_only_the_named_workspace_and_the_report_is_complete -q --tb=line	16ba0e7da15174a7ef0eb1f60c8575d6b88fe466
+191.22	DONE	studio-council/docs/build_log/191.22_twenty_one.txt	python3 -m pytest tests/test_local_audit.py::LocalAuditTest::test_the_twenty_first_minute_escalates_and_targets_follow_the_rule -q --tb=line	16ba0e7da15174a7ef0eb1f60c8575d6b88fe466
+192	DONE	studio-council/docs/build_log/192_R-73.txt	python3 -m pytest tests/test_steward.py tests/test_night.py::NightTest::test_no_request_leaves_and_the_canary_is_caught -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+192.01	DONE	studio-council/docs/build_log/192.01_doc_steward.txt	python3 -m pytest tests/test_night.py::NightTest::test_no_request_leaves_and_the_canary_is_caught -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+192.02	DONE	studio-council/docs/build_log/192.02_steward_stage.txt	python3 -m pytest tests/test_night.py::NightTest::test_no_request_leaves_and_the_canary_is_caught -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+192.03	DONE	studio-council/docs/build_log/192.03_fold.txt	python3 -m pytest tests/test_steward.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+192.04	DONE	studio-council/docs/build_log/192.04_duplicate.txt	python3 -m pytest tests/test_steward.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+192.05	DONE	studio-council/docs/build_log/192.05_sweep.txt	python3 -m pytest tests/test_steward.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+192.06	DONE	studio-council/docs/build_log/192.06_uncited.txt	python3 -m pytest tests/test_steward.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+192.07	DONE	studio-council/docs/build_log/192.07_archive.txt	python3 -m pytest tests/test_steward.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+192.08	DONE	studio-council/docs/build_log/192.08_sprawl.txt	python3 -m pytest tests/test_steward.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+192.09	DONE	studio-council/docs/build_log/192.09_conduct_events.txt	python3 -m pytest tests/test_steward.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+192.10	DONE	studio-council/docs/build_log/192.10_line14.txt	python3 -m pytest tests/test_steward.py tests/test_night.py::NightTest::test_no_request_leaves_and_the_canary_is_caught -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+192.11	DONE	studio-council/docs/build_log/192.11_case_cause.txt	python3 -m pytest tests/test_steward.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+192.12	DONE	studio-council/docs/build_log/192.12_cap57.txt	python3 -m pytest tests/test_steward.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193	DONE	studio-council/docs/build_log/193_10.8.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.02	DONE	studio-council/docs/build_log/193.02_cap.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.03	DONE	studio-council/docs/build_log/193.03_views.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.04	DONE	studio-council/docs/build_log/193.04_sentence.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.05	DONE	studio-council/docs/build_log/193.05_canary_red.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.06	DONE	studio-council/docs/build_log/193.06_triggers.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.07	DONE	studio-council/docs/build_log/193.07_no_report.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.09	DONE	studio-council/docs/build_log/193.09_lines.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.10	DONE	studio-council/docs/build_log/193.10_json.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.12	DONE	studio-council/docs/build_log/193.12_five_fields.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.13	DONE	studio-council/docs/build_log/193.13_unknown.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.14	DONE	studio-council/docs/build_log/193.14_plain_words.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.15	DONE	studio-council/docs/build_log/193.15_header.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.16	DONE	studio-council/docs/build_log/193.16_limiting.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.17	DONE	studio-council/docs/build_log/193.17_plain.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.18	DONE	studio-council/docs/build_log/193.18_stopped.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.19	DONE	studio-council/docs/build_log/193.19_steps.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.20	DONE	studio-council/docs/build_log/193.20_right.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.21	DONE	studio-council/docs/build_log/193.21_recall.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.22	DONE	studio-council/docs/build_log/193.22_broke.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.23	DONE	studio-council/docs/build_log/193.23_fixed.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.24	DONE	studio-council/docs/build_log/193.24_twice.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.25	DONE	studio-council/docs/build_log/193.25_trackers.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.26	DONE	studio-council/docs/build_log/193.26_reaudit.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.27	DONE	studio-council/docs/build_log/193.27_needs_you.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.28	DONE	studio-council/docs/build_log/193.28_loops.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.29	DONE	studio-council/docs/build_log/193.29_straight.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.30	DONE	studio-council/docs/build_log/193.30_routing.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.31	DONE	studio-council/docs/build_log/193.31_memory.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.32	DONE	studio-council/docs/build_log/193.32_conduct.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.33	DONE	studio-council/docs/build_log/193.33_backup.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.34	DONE	studio-council/docs/build_log/193.34_forecast.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.35	DONE	studio-council/docs/build_log/193.35_councils.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.36	DONE	studio-council/docs/build_log/193.36_monday.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.38	DONE	studio-council/docs/build_log/193.38_yellow.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.39	DONE	studio-council/docs/build_log/193.39_compliance.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.40	DONE	studio-council/docs/build_log/193.40_right_rate.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.41	DONE	studio-council/docs/build_log/193.41_recall_trigger.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.42	DONE	studio-council/docs/build_log/193.42_repeat_cause.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.43	DONE	studio-council/docs/build_log/193.43_unknown_cause.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.44	DONE	studio-council/docs/build_log/193.44_undone.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.45	DONE	studio-council/docs/build_log/193.45_regression.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.46	DONE	studio-council/docs/build_log/193.46_complaint.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.47	DONE	studio-council/docs/build_log/193.47_straight_trigger.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+193.49	DONE	studio-council/docs/build_log/193.49_alarm.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+194	DONE	studio-council/docs/build_log/194_R-18.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+194.01	DONE	studio-council/docs/build_log/194.01_red_block.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+194.02	DONE	studio-council/docs/build_log/194.02_packet.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+195	DONE	studio-council/docs/build_log/195_R-27.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+195.01	DONE	studio-council/docs/build_log/195.01_forecast.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+195.02	DONE	studio-council/docs/build_log/195.02_plan_b.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+199	DONE	studio-council/docs/build_log/199_10.10.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+199.01	DONE	studio-council/docs/build_log/199.01_nine.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+199.02	DONE	studio-council/docs/build_log/199.02_button.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+199.03	DONE	studio-council/docs/build_log/199.03_readonly.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+190.01	DONE	studio-council/docs/build_log/190.01_shadow_runs.txt	python3 -m pytest tests/test_shadow.py::ShadowTest::test_fifty_messages_leave_the_live_file_and_a_loss_never_reaches_trial -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+191.07	DONE	studio-council/docs/build_log/191.07_buttons.txt	python3 -m pytest tests/test_daily.py::DailyTest::test_the_page_matches_the_views_and_rejects_a_wrong_number -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+191.08	DONE	studio-council/docs/build_log/191.08_one_row.txt	python3 -m pytest tests/test_daily.py::DailyTest::test_the_page_matches_the_views_and_rejects_a_wrong_number -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+196.07	MAC_ONLY	studio-council/docs/build_log/196.07_take_turns.txt	uname -s	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+196.10	DONE	studio-council/docs/build_log/196.10_voice_json.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+196.11	MAC_ONLY	studio-council/docs/build_log/196.11_launchd.txt	uname -s	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+196.13	DONE	studio-council/docs/build_log/196.13_local_default.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+196.15	DONE	studio-council/docs/build_log/196.15_five_actions.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+196.16	DONE	studio-council/docs/build_log/196.16_pass_ceo.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+196.17	DONE	studio-council/docs/build_log/196.17_deploy.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+196.18	DONE	studio-council/docs/build_log/196.18_confirm_name.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+196.19	DONE	studio-council/docs/build_log/196.19_tools.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+196.20	DONE	studio-council/docs/build_log/196.20_status.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+196.21	DONE	studio-council/docs/build_log/196.21_report.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+196.22	DONE	studio-council/docs/build_log/196.22_audit_report.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+196.23	DONE	studio-council/docs/build_log/196.23_start_audit.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+196.24	DONE	studio-council/docs/build_log/196.24_pass.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+196.25	DONE	studio-council/docs/build_log/196.25_call_target.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+197	DONE	studio-council/docs/build_log/197_R-32.txt	tests/e2e/test_voice_grounding.sh	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+197.01	DONE	studio-council/docs/build_log/197.01_near_name.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+197.02	DONE	studio-council/docs/build_log/197.02_exact_name.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+197.03	DONE	studio-council/docs/build_log/197.03_pack_log.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+197.04	DONE	studio-council/docs/build_log/197.04_line11.txt	python3 -m pytest tests/test_daily.py::DailyTest::test_each_re_audit_trigger_starts_an_audit -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+198	DONE	studio-council/docs/build_log/198_R-41.txt	tests/e2e/test_one_answer.sh	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+198.01	DONE	studio-council/docs/build_log/198.01_reply_claims.txt	tests/e2e/test_one_answer.sh	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+198.02	DONE	studio-council/docs/build_log/198.02_one_delivered.txt	tests/e2e/test_one_answer.sh	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+198.03	DONE	studio-council/docs/build_log/198.03_addition.txt	tests/e2e/test_one_answer.sh	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+198.04	DONE	studio-council/docs/build_log/198.04_holding.txt	tests/e2e/test_one_answer.sh	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+198.05	DONE	studio-council/docs/build_log/198.05_combined.txt	tests/e2e/test_one_answer.sh	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+198.06	DONE	studio-council/docs/build_log/198.06_three_questions.txt	tests/e2e/test_one_answer.sh	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+198.07	DONE	studio-council/docs/build_log/198.07_supported_path.txt	tests/e2e/test_one_answer.sh	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+193.37	DONE	studio-council/docs/build_log/193.37_red_each.txt	python3 -m pytest tests/test_verdict.py -q --tb=line	874ba50ac8054e0c78864180dba4a0756ad438dd
+196.04	DONE	studio-council/docs/build_log/196.04_status_time.txt	python3 -m pytest tests/test_voice.py -q --tb=line	874ba50ac8054e0c78864180dba4a0756ad438dd
+196.05	DONE	studio-council/docs/build_log/196.05_unchanged.txt	python3 -m pytest tests/test_voice.py -q --tb=line	874ba50ac8054e0c78864180dba4a0756ad438dd
+196.06	DONE	studio-council/docs/build_log/196.06_deploy_link.txt	python3 -m pytest tests/test_voice.py -q --tb=line	874ba50ac8054e0c78864180dba4a0756ad438dd
+200	DONE	studio-council/docs/build_log/200_10.11.txt	python3 -m pytest tests/test_distill.py -q --tb=line	874ba50ac8054e0c78864180dba4a0756ad438dd
+200.01	DONE	studio-council/docs/build_log/200.01_examples.txt	python3 -m pytest tests/test_distill.py -q --tb=line	874ba50ac8054e0c78864180dba4a0756ad438dd
+200.02	DONE	studio-council/docs/build_log/200.02_no_wrong.txt	python3 -m pytest tests/test_distill.py -q --tb=line	874ba50ac8054e0c78864180dba4a0756ad438dd
+200.03	DONE	studio-council/docs/build_log/200.03_gitleaks.txt	python3 -m pytest tests/test_distill.py -q --tb=line	874ba50ac8054e0c78864180dba4a0756ad438dd
+200.04	DONE	studio-council/docs/build_log/200.04_three_examples.txt	python3 -m pytest tests/test_distill.py -q --tb=line	874ba50ac8054e0c78864180dba4a0756ad438dd
+200.05	DONE	studio-council/docs/build_log/200.05_scores.txt	python3 -m pytest tests/test_distill.py -q --tb=line	874ba50ac8054e0c78864180dba4a0756ad438dd
+200.06	DONE	studio-council/docs/build_log/200.06_never_decides.txt	python3 -m pytest tests/test_distill.py -q --tb=line	874ba50ac8054e0c78864180dba4a0756ad438dd
+200.07	DONE	studio-council/docs/build_log/200.07_private.txt	python3 -m pytest tests/test_distill.py -q --tb=line	874ba50ac8054e0c78864180dba4a0756ad438dd
+200.08	DONE	studio-council/docs/build_log/200.08_keep_higher.txt	python3 -m pytest tests/test_distill.py -q --tb=line	874ba50ac8054e0c78864180dba4a0756ad438dd
+200.09	DONE	studio-council/docs/build_log/200.09_stage3.txt	python3 -m pytest tests/test_shadow.py::ShadowTest::test_twenty_failures_propose_a_prompt_and_skip_the_held_out_case -q --tb=line	874ba50ac8054e0c78864180dba4a0756ad438dd
+201.04	DONE	studio-council/docs/build_log/201.04_undo.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+201.05	DONE	studio-council/docs/build_log/201.05_app_wall.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+201.06	DONE	studio-council/docs/build_log/201.06_chain.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+201.07	DONE	studio-council/docs/build_log/201.07_recall.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+202	DONE	studio-council/docs/build_log/202_R-49.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+202.01	DONE	studio-council/docs/build_log/202.01_reapply.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+202.02	DONE	studio-council/docs/build_log/202.02_tenants.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+202.03	DONE	studio-council/docs/build_log/202.03_members.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+202.04	DONE	studio-council/docs/build_log/202.04_ledger.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+202.12	DONE	studio-council/docs/build_log/202.12_audit_schema.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+202.16	DONE	studio-council/docs/build_log/202.16_platform.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+202.22	DONE	studio-council/docs/build_log/202.22_member_index.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+202.23	DONE	studio-council/docs/build_log/202.23_my_tenants.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+202.26	DONE	studio-council/docs/build_log/202.26_apps.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+202.32	DONE	studio-council/docs/build_log/202.32_types.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+203	DONE	studio-council/docs/build_log/203_R-50.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+203.01	DONE	studio-council/docs/build_log/203.01_wall.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+206.01	DONE	studio-council/docs/build_log/206.01_once.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+206.03	DONE	studio-council/docs/build_log/206.03_effect.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+206.04	DONE	studio-council/docs/build_log/206.04_workers.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+206.10	DONE	studio-council/docs/build_log/206.10_stream.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+206.17	DONE	studio-council/docs/build_log/206.17_effects.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+206.18	DONE	studio-council/docs/build_log/206.18_stored.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+206.34	DONE	studio-council/docs/build_log/206.34_append.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+206.35	DONE	studio-council/docs/build_log/206.35_refuse.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+206.38	DONE	studio-council/docs/build_log/206.38_verify.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+208	DONE	studio-council/docs/build_log/208_R-56.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+208.01	DONE	studio-council/docs/build_log/208.01_roles.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+208.02	DONE	studio-council/docs/build_log/208.02_tamper.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+209	DONE	studio-council/docs/build_log/209_R-57.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+209.01	DONE	studio-council/docs/build_log/209.01_golden.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+209.02	DONE	studio-council/docs/build_log/209.02_stranger.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+210	DONE	studio-council/docs/build_log/210_R-58.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+210.01	DONE	studio-council/docs/build_log/210.01_learner.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+210.02	DONE	studio-council/docs/build_log/210.02_promote.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+214.04	DONE	studio-council/docs/build_log/214.04_journal.txt	python3 -m pytest tests/test_journal.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+223	DONE	studio-council/docs/build_log/223_R-112.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+223.05	DONE	studio-council/docs/build_log/223.05_engine_fix.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+223.07	DONE	studio-council/docs/build_log/223.07_copy.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+223.08	DONE	studio-council/docs/build_log/223.08_packs.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+223.09	DONE	studio-council/docs/build_log/223.09_pack_rows.txt	python3 -m pytest tests/test_m1.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+225	DONE	studio-council/docs/build_log/225_R-129.txt	python3 -m pytest tests/test_trade.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+225.02	DONE	studio-council/docs/build_log/225.02_facts.txt	python3 -m pytest tests/test_trade.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+225.05	DONE	studio-council/docs/build_log/225.05_gate.txt	python3 -m pytest tests/test_trade.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+225.06	DONE	studio-council/docs/build_log/225.06_card.txt	python3 -m pytest tests/test_trade.py -q --tb=line	6dc5f923fa6af84960e4ddcef6dd2107156a9242
+206	DONE	studio-council/docs/build_log/206_R-54.txt	python3 -m pytest tests/test_m1.py::test_the_same_event_and_effect_happen_once tests/test_queue.py::test_a_finished_step_is_not_run_again_and_events_cannot_be_edited -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+206.02	DONE	studio-council/docs/build_log/206.02_resume.txt	python3 -m pytest tests/test_queue.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+206.05	DONE	studio-council/docs/build_log/206.05_atomic.txt	python3 -m pytest tests/test_queue.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+206.09	DONE	studio-council/docs/build_log/206.09_kinds.txt	python3 -m pytest tests/test_queue.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+206.12	DONE	studio-council/docs/build_log/206.12_events_locked.txt	python3 -m pytest tests/test_queue.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+206.13	DONE	studio-council/docs/build_log/206.13_append.txt	python3 -m pytest tests/test_queue.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+206.15	DONE	studio-council/docs/build_log/206.15_step_key.txt	python3 -m pytest tests/test_queue.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+206.16	DONE	studio-council/docs/build_log/206.16_finished.txt	python3 -m pytest tests/test_queue.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+206.21	DONE	studio-council/docs/build_log/206.21_window.txt	python3 -m pytest tests/test_queue.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+206.22	DONE	studio-council/docs/build_log/206.22_heartbeat.txt	python3 -m pytest tests/test_queue.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+206.23	DONE	studio-council/docs/build_log/206.23_dead.txt	python3 -m pytest tests/test_queue.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+206.24	DONE	studio-council/docs/build_log/206.24_archive.txt	python3 -m pytest tests/test_queue.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+206.25	DONE	studio-council/docs/build_log/206.25_fair.txt	python3 -m pytest tests/test_queue.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+206.30	DONE	studio-council/docs/build_log/206.30_queues.txt	python3 -m pytest tests/test_queue.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+206.32	DONE	studio-council/docs/build_log/206.32_worker.txt	python3 -m pytest tests/test_queue.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+206.33	DONE	studio-council/docs/build_log/206.33_ledger_revoke.txt	python3 -m pytest tests/test_m1.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+206.40	DONE	studio-council/docs/build_log/206.40_words.txt	python3 -m pytest tests/test_queue.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+206.42	DONE	studio-council/docs/build_log/206.42_closed.txt	python3 -m pytest tests/test_m1.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+206.50	DONE	studio-council/docs/build_log/206.50_archive_view.txt	python3 -m pytest tests/test_queue.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+206.52	DONE	studio-council/docs/build_log/206.52_classes.txt	python3 -m pytest tests/test_queue.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+206.54	DONE	studio-council/docs/build_log/206.54_learner.txt	python3 -m pytest tests/test_m1.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+202.37	DONE	studio-council/docs/build_log/202.37_learner.txt	python3 -m pytest tests/test_m1.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+207	DONE	studio-council/docs/build_log/207_R-55.txt	python3 -m pytest tests/test_queue.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+207.01	DONE	studio-council/docs/build_log/207.01_again.txt	python3 -m pytest tests/test_queue.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+207.02	DONE	studio-council/docs/build_log/207.02_dead.txt	python3 -m pytest tests/test_queue.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+212.01	DONE	studio-council/docs/build_log/212.01_claim.txt	python3 -m pytest tests/test_shop.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+212.02	DONE	studio-council/docs/build_log/212.02_reclaim.txt	python3 -m pytest tests/test_shop.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+215.01	DONE	studio-council/docs/build_log/215.01_app_wall.txt	python3 -m pytest tests/test_m1.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+215.02	DONE	studio-council/docs/build_log/215.02_lockbox.txt	python3 -m pytest tests/test_m1.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+226	DONE	studio-council/docs/build_log/226_R-19.txt	python3 -m pytest tests/test_sell.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+226.01	DONE	studio-council/docs/build_log/226.01_procedure.txt	python3 -m pytest tests/test_sell.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+226.02	DONE	studio-council/docs/build_log/226.02_scoreboard.txt	python3 -m pytest tests/test_sell.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+226.03	DONE	studio-council/docs/build_log/226.03_offer.txt	python3 -m pytest tests/test_sell.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+226.04	DONE	studio-council/docs/build_log/226.04_proof.txt	python3 -m pytest tests/test_sell.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+226.05	DONE	studio-council/docs/build_log/226.05_channels.txt	python3 -m pytest tests/test_sell.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+227	DONE	studio-council/docs/build_log/227_R-28.txt	python3 -m pytest tests/test_sell.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+227.01	DONE	studio-council/docs/build_log/227.01_unknown.txt	python3 -m pytest tests/test_sell.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+227.02	DONE	studio-council/docs/build_log/227.02_stages.txt	python3 -m pytest tests/test_sell.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+227.03	DONE	studio-council/docs/build_log/227.03_ten_closes.txt	python3 -m pytest tests/test_sell.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+228	DONE	studio-council/docs/build_log/228_11.1.txt	python3 -m pytest tests/test_shop.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+228.01	DONE	studio-council/docs/build_log/228.01_signature.txt	python3 -m pytest tests/test_shop.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+228.02	DONE	studio-council/docs/build_log/228.02_wheel.txt	python3 -m pytest tests/test_queue.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+228.04	DONE	studio-council/docs/build_log/228.04_one_item.txt	python3 -m pytest tests/test_shop.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+228.06	DONE	studio-council/docs/build_log/228.06_oldest.txt	python3 -m pytest tests/test_shop.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+229	DONE	studio-council/docs/build_log/229_11.2.txt	python3 -m pytest tests/test_shop.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+229.01	DONE	studio-council/docs/build_log/229.01_schema.txt	python3 -m pytest tests/test_shop.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+229.02	DONE	studio-council/docs/build_log/229.02_limits.txt	python3 -m pytest tests/test_shop.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+229.03	DONE	studio-council/docs/build_log/229.03_human.txt	python3 -m pytest tests/test_shop.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+229.04	DONE	studio-council/docs/build_log/229.04_five.txt	python3 -m pytest tests/test_shop.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+229.05	DONE	studio-council/docs/build_log/229.05_no_source.txt	python3 -m pytest tests/test_shop.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+229.06	DONE	studio-council/docs/build_log/229.06_amount.txt	python3 -m pytest tests/test_shop.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+229.07	DONE	studio-council/docs/build_log/229.07_promise.txt	python3 -m pytest tests/test_shop.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+229.08	DONE	studio-council/docs/build_log/229.08_person.txt	python3 -m pytest tests/test_shop.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+229.09	DONE	studio-council/docs/build_log/229.09_crisis.txt	python3 -m pytest tests/test_shop.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+229.10	DONE	studio-council/docs/build_log/229.10_no_db.txt	python3 -m pytest tests/test_shop.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+229.11	DONE	studio-council/docs/build_log/229.11_scrub.txt	python3 -m pytest tests/test_shop.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+229.12	DONE	studio-council/docs/build_log/229.12_held.txt	python3 -m pytest tests/test_shop.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+231	DONE	studio-council/docs/build_log/231_11.4.txt	python3 -m pytest tests/test_shop.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+234	DONE	studio-council/docs/build_log/234_12.1.txt	python3 -m pytest tests/test_sell.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+235	DONE	studio-council/docs/build_log/235_12.2.txt	python3 -m pytest tests/test_sell.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+236	DONE	studio-council/docs/build_log/236_12.3.txt	python3 -m pytest tests/test_sell.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+237	DONE	studio-council/docs/build_log/237_12.4.txt	python3 -m pytest tests/test_sell.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+238	DONE	studio-council/docs/build_log/238_12.5.txt	python3 -m pytest tests/test_sell.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+239	DONE	studio-council/docs/build_log/239_R-124.txt	python3 -m pytest tests/test_sell.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+239.01	DONE	studio-council/docs/build_log/239.01_price.txt	python3 -m pytest tests/test_sell.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+239.02	DONE	studio-council/docs/build_log/239.02_near.txt	python3 -m pytest tests/test_sell.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+239.03	DONE	studio-council/docs/build_log/239.03_subdomain.txt	python3 -m pytest tests/test_sell.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+239.04	DONE	studio-council/docs/build_log/239.04_card.txt	python3 -m pytest tests/test_sell.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+239.05	DONE	studio-council/docs/build_log/239.05_registrant.txt	python3 -m pytest tests/test_sell.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+239.06	DONE	studio-council/docs/build_log/239.06_renewal.txt	python3 -m pytest tests/test_sell.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+239.07	DONE	studio-council/docs/build_log/239.07_domains.txt	python3 -m pytest tests/test_sell.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+242.01	DONE	studio-council/docs/build_log/242.01_one_message.txt	python3 -m pytest tests/test_sell.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+242.02	DONE	studio-council/docs/build_log/242.02_technical.txt	python3 -m pytest tests/test_sell.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+242.03	DONE	studio-council/docs/build_log/242.03_defaults.txt	python3 -m pytest tests/test_sell.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+242.04	DONE	studio-council/docs/build_log/242.04_starts.txt	python3 -m pytest tests/test_sell.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+242.05	DONE	studio-council/docs/build_log/242.05_replan.txt	python3 -m pytest tests/test_sell.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+242.06	DONE	studio-council/docs/build_log/242.06_profile.txt	python3 -m pytest tests/test_sell.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+242.07	DONE	studio-council/docs/build_log/242.07_example.txt	python3 -m pytest tests/test_sell.py -q --tb=line	02bd5c8fbfab774ea20e63edaf2d11497c1d151e
+206.57	DONE	studio-council/docs/build_log/206.57_rollup.txt	python3 -m pytest tests/test_plan.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+206.58	DONE	studio-council/docs/build_log/206.58_actuals.txt	python3 -m pytest tests/test_plan.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+206.59	DONE	studio-council/docs/build_log/206.59_slip.txt	python3 -m pytest tests/test_plan.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+206.60	DONE	studio-council/docs/build_log/206.60_downstream.txt	python3 -m pytest tests/test_plan.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+206.61	DONE	studio-council/docs/build_log/206.61_dispatch.txt	python3 -m pytest tests/test_plan.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+206.62	DONE	studio-council/docs/build_log/206.62_capacity.txt	python3 -m pytest tests/test_plan.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+206.63	DONE	studio-council/docs/build_log/206.63_pass_rate.txt	python3 -m pytest tests/test_plan.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+206.65	DONE	studio-council/docs/build_log/206.65_handoff.txt	python3 -m pytest tests/test_plan.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+206.66	DONE	studio-council/docs/build_log/206.66_plan_tables.txt	python3 -m pytest tests/test_plan.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+206.67	DONE	studio-council/docs/build_log/206.67_levels.txt	python3 -m pytest tests/test_plan.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+206.68	DONE	studio-council/docs/build_log/206.68_parent_index.txt	python3 -m pytest tests/test_plan.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+206.69	DONE	studio-council/docs/build_log/206.69_task_index.txt	python3 -m pytest tests/test_plan.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+206.70	DONE	studio-council/docs/build_log/206.70_edge_index.txt	python3 -m pytest tests/test_plan.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+206.41	DONE	studio-council/docs/build_log/206.41_owner_source.txt	python3 -m pytest tests/test_plan.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+206.46	DONE	studio-council/docs/build_log/206.46_scope_index.txt	python3 -m pytest tests/test_plan.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+206.64	DONE	studio-council/docs/build_log/206.64_recall_parent.txt	python3 -m pytest tests/test_plan.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+202.18	DONE	studio-council/docs/build_log/202.18_platform_api.txt	python3 -m pytest tests/test_plan.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+202.20	DONE	studio-council/docs/build_log/202.20_tenant_id.txt	python3 -m pytest tests/test_plan.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+202.24	DONE	studio-council/docs/build_log/202.24_policy_index.txt	python3 -m pytest tests/test_plan.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+202.27	DONE	studio-council/docs/build_log/202.27_provision.txt	python3 -m pytest tests/test_plan.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+202.30	DONE	studio-council/docs/build_log/202.30_invoker.txt	python3 -m pytest tests/test_plan.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+202.35	DONE	studio-council/docs/build_log/202.35_role_grants.txt	python3 -m pytest tests/test_plan.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+202.36	DONE	studio-council/docs/build_log/202.36_worker.txt	python3 -m pytest tests/test_plan.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+202.39	DONE	studio-council/docs/build_log/202.39_default_privs.txt	python3 -m pytest tests/test_plan.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+204	DONE	studio-council/docs/build_log/204_R-51.txt	python3 -m pytest tests/test_plan.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+204.01	DONE	studio-council/docs/build_log/204.01_with_app.txt	python3 -m pytest tests/test_plan.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+219.20	DONE	studio-council/docs/build_log/219.20_correlation.txt	python3 -m pytest tests/test_plan.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+223.01	DONE	studio-council/docs/build_log/223.01_rows.txt	python3 -m pytest tests/test_plan.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+223.02	DONE	studio-council/docs/build_log/223.02_department.txt	python3 -m pytest tests/test_plan.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+223.04	DONE	studio-council/docs/build_log/223.04_software.txt	python3 -m pytest tests/test_plan.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+232	DONE	studio-council/docs/build_log/232_11.5.txt	python3 -m pytest tests/test_t4_wave10.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+233	DONE	studio-council/docs/build_log/233_11.6.txt	python3 -m pytest tests/test_t4_wave10.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+214.03	DONE	studio-council/docs/build_log/214.03_offline_job.txt	python3 -m pytest tests/test_t4_wave10.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+214.05	DONE	studio-council/docs/build_log/214.05_cache.txt	python3 -m pytest tests/test_t4_wave10.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+206.55	DONE	studio-council/docs/build_log/206.55_no_overwrite.txt	python3 -m pytest tests/test_t4_wave10.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+201.10	DONE	studio-council/docs/build_log/201.10_spend.txt	python3 -m pytest tests/test_t4_wave10.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+219.29	DONE	studio-council/docs/build_log/219.29_no_cap.txt	python3 -m pytest tests/test_t4_wave10.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+224.02	DONE	studio-council/docs/build_log/224.02_video_plan.txt	python3 -m pytest tests/test_t4_wave10.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+225.04	DONE	studio-council/docs/build_log/225.04_compile.txt	python3 -m pytest tests/test_t4_wave10.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+219.14	DONE	studio-council/docs/build_log/219.14_lock_timeout.txt	python3 -m pytest tests/test_t4_wave10.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+204.02	DONE	studio-council/docs/build_log/204.02_import.txt	python3 -m pytest tests/test_t4_wave10.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+221.02	DONE	studio-council/docs/build_log/221.02_spec_row.txt	python3 -m pytest tests/test_t4_wave10.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+222.03	DONE	studio-council/docs/build_log/222.03_current_rule.txt	python3 -m pytest tests/test_t4_wave10.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+222.04	DONE	studio-council/docs/build_log/222.04_current_only.txt	python3 -m pytest tests/test_t4_wave10.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+228.05	DONE	studio-council/docs/build_log/228.05_sources.txt	python3 -m pytest tests/test_t4_wave10.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+228.10	DONE	studio-council/docs/build_log/228.10_heartbeat.txt	python3 -m pytest tests/test_t4_wave10.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+219.11	DONE	studio-council/docs/build_log/219.11_flush.txt	python3 -m pytest tests/test_t4_wave10.py -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+206.53	DONE	studio-council/docs/build_log/206.53_promote.txt	python3 -m pytest tests/test_m1.py::test_learner_cannot_read_private_and_promote_strips_person_fields -q --tb=line	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+196.02	MAC_ONLY	studio-council/docs/build_log/196.02_audio.txt	uname -s	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+196.09	MAC_ONLY	studio-council/docs/build_log/196.09_speech.txt	uname -s	ff7a54e641cf6ab92ff7ec45cc2f04a8a8318e6d
+201.01	DONE	studio-council/docs/build_log/201.01_anon_wheel.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+201.03	DONE	studio-council/docs/build_log/201.03_wheel_rls.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+202.14	DONE	studio-council/docs/build_log/202.14_studio_api.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+202.17	DONE	studio-council/docs/build_log/202.17_one_schema.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+202.19	DONE	studio-council/docs/build_log/202.19_knowledge.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+202.31	DONE	studio-council/docs/build_log/202.31_app_policy.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+202.38	DONE	studio-council/docs/build_log/202.38_migrator.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+205	DONE	studio-council/docs/build_log/205_R-52.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+205.01	DONE	studio-council/docs/build_log/205.01_counts.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+205.02	DONE	studio-council/docs/build_log/205.02_view.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+205.03	DONE	studio-council/docs/build_log/205.03_bridge.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+206.19	DONE	studio-council/docs/build_log/206.19_blob.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+206.26	DONE	studio-council/docs/build_log/206.26_inbound.txt	python3 -m pytest tests/test_t4_wave10.py::test_small_gates_and_the_current_spec_row -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+206.28	DONE	studio-council/docs/build_log/206.28_worker_alert.txt	python3 -m pytest tests/test_t4_wave10.py::test_small_gates_and_the_current_spec_row -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+206.43	DONE	studio-council/docs/build_log/206.43_review.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+206.44	DONE	studio-council/docs/build_log/206.44_tokens.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+206.49	DONE	studio-council/docs/build_log/206.49_embed.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+206.56	DONE	studio-council/docs/build_log/206.56_no_sync.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+219.13	DONE	studio-council/docs/build_log/219.13_lock.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+219.15	DONE	studio-council/docs/build_log/219.15_concurrent.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+219.16	DONE	studio-council/docs/build_log/219.16_split.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+219.18	DONE	studio-council/docs/build_log/219.18_excluded.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+220	DONE	studio-council/docs/build_log/220_R-62.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+220.01	DONE	studio-council/docs/build_log/220.01_correlation.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+223.03	DONE	studio-council/docs/build_log/223.03_industry.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+223.06	DONE	studio-council/docs/build_log/223.06_order.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+228.03	DONE	studio-council/docs/build_log/228.03_no_deploy.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+228.11	DONE	studio-council/docs/build_log/228.11_stage1.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+230	DONE	studio-council/docs/build_log/230_11.3.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+241	DONE	studio-council/docs/build_log/241_13.txt	python3 -m pytest tests/test_t4_wave11.py -q --tb=line	c0b9318bd971641b82b16af44f44af8984debfa9
+196.03	MAC_ONLY	studio-council/docs/build_log/196.03_team_apply.txt	command -v omb; command -v team; uname -s	c0b9318bd971641b82b16af44f44af8984debfa9
+196.08	MAC_ONLY	studio-council/docs/build_log/196.08_omb_doctor.txt	command -v omb; uname -s	c0b9318bd971641b82b16af44f44af8984debfa9
+196.12	MAC_ONLY	studio-council/docs/build_log/196.12_mausbot_settings.txt	uname -s	c0b9318bd971641b82b16af44f44af8984debfa9
+202.13	MAC_ONLY	studio-council/docs/build_log/202.13_pgmq.txt	sudo -u postgres psql -d postgres -tAc "select name from pg_available_extensions where name = 'pgmq'"	c0b9318bd971641b82b16af44f44af8984debfa9
+219.07	MAC_ONLY	studio-council/docs/build_log/219.07_dashboard.txt	command -v supabase; uname -s	c0b9318bd971641b82b16af44f44af8984debfa9
+219.09	MAC_ONLY	studio-council/docs/build_log/219.09_dump.txt	command -v rclone; command -v age; uname -s	c0b9318bd971641b82b16af44f44af8984debfa9
+219.10	MAC_ONLY	studio-council/docs/build_log/219.10_rclone.txt	command -v rclone; uname -s	c0b9318bd971641b82b16af44f44af8984debfa9
+219.23	MAC_ONLY	studio-council/docs/build_log/219.23_grafana.txt	command -v grafana-server; uname -s	c0b9318bd971641b82b16af44f44af8984debfa9
+219.26	MAC_ONLY	studio-council/docs/build_log/219.26_posthog.txt	command -v posthog; uname -s	c0b9318bd971641b82b16af44f44af8984debfa9
+224.01	MAC_ONLY	studio-council/docs/build_log/224.01_video.txt	uname -s	c0b9318bd971641b82b16af44f44af8984debfa9
+224.03	MAC_ONLY	studio-council/docs/build_log/224.03_video_cost.txt	uname -s	c0b9318bd971641b82b16af44f44af8984debfa9
+191.15	MAC_ONLY	studio-council/docs/build_log/191.15_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+191.17	MAC_ONLY	studio-council/docs/build_log/191.17_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+193.01	MAC_ONLY	studio-council/docs/build_log/193.01_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+193.08	MAC_ONLY	studio-council/docs/build_log/193.08_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+193.11	MAC_ONLY	studio-council/docs/build_log/193.11_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+193.48	MAC_ONLY	studio-council/docs/build_log/193.48_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+196.14	MAC_ONLY	studio-council/docs/build_log/196.14_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+196	MAC_ONLY	studio-council/docs/build_log/196_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+201.02	MAC_ONLY	studio-council/docs/build_log/201.02_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+201.08	MAC_ONLY	studio-council/docs/build_log/201.08_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+201.12	MAC_ONLY	studio-council/docs/build_log/201.12_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+201.16	MAC_ONLY	studio-council/docs/build_log/201.16_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+201.22	MAC_ONLY	studio-council/docs/build_log/201.22_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+201.23	MAC_ONLY	studio-council/docs/build_log/201.23_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+201.24	MAC_ONLY	studio-council/docs/build_log/201.24_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+202.05	MAC_ONLY	studio-council/docs/build_log/202.05_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+202.06	MAC_ONLY	studio-council/docs/build_log/202.06_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+202.07	MAC_ONLY	studio-council/docs/build_log/202.07_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+202.08	MAC_ONLY	studio-council/docs/build_log/202.08_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+202.09	MAC_ONLY	studio-council/docs/build_log/202.09_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+202.29	MAC_ONLY	studio-council/docs/build_log/202.29_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+202.33	MAC_ONLY	studio-council/docs/build_log/202.33_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+206.11	MAC_ONLY	studio-council/docs/build_log/206.11_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+206.27	MAC_ONLY	studio-council/docs/build_log/206.27_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+206.37	MAC_ONLY	studio-council/docs/build_log/206.37_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+206.39	MAC_ONLY	studio-council/docs/build_log/206.39_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+206.45	MAC_ONLY	studio-council/docs/build_log/206.45_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+206.47	MAC_ONLY	studio-council/docs/build_log/206.47_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+206.48	MAC_ONLY	studio-council/docs/build_log/206.48_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+208.03	MAC_ONLY	studio-council/docs/build_log/208.03_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+212.03	MAC_ONLY	studio-council/docs/build_log/212.03_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+212	MAC_ONLY	studio-council/docs/build_log/212_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+213.01	MAC_ONLY	studio-council/docs/build_log/213.01_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+213.02	MAC_ONLY	studio-council/docs/build_log/213.02_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+213.04	MAC_ONLY	studio-council/docs/build_log/213.04_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+213.07	MAC_ONLY	studio-council/docs/build_log/213.07_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+213	MAC_ONLY	studio-council/docs/build_log/213_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+214.01	MAC_ONLY	studio-council/docs/build_log/214.01_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+214.02	MAC_ONLY	studio-council/docs/build_log/214.02_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+214.06	MAC_ONLY	studio-council/docs/build_log/214.06_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+214.07	MAC_ONLY	studio-council/docs/build_log/214.07_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+214	MAC_ONLY	studio-council/docs/build_log/214_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+215.04	MAC_ONLY	studio-council/docs/build_log/215.04_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+215	MAC_ONLY	studio-council/docs/build_log/215_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+216.01	MAC_ONLY	studio-council/docs/build_log/216.01_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+216.02	MAC_ONLY	studio-council/docs/build_log/216.02_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+216	MAC_ONLY	studio-council/docs/build_log/216_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+217.01	MAC_ONLY	studio-council/docs/build_log/217.01_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+217.02	MAC_ONLY	studio-council/docs/build_log/217.02_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+217.03	MAC_ONLY	studio-council/docs/build_log/217.03_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+217.04	MAC_ONLY	studio-council/docs/build_log/217.04_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+217	MAC_ONLY	studio-council/docs/build_log/217_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+218.01	MAC_ONLY	studio-council/docs/build_log/218.01_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+218.02	MAC_ONLY	studio-council/docs/build_log/218.02_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+218.05	MAC_ONLY	studio-council/docs/build_log/218.05_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+218.06	MAC_ONLY	studio-council/docs/build_log/218.06_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+218	MAC_ONLY	studio-council/docs/build_log/218_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+219.01	MAC_ONLY	studio-council/docs/build_log/219.01_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+219.03	MAC_ONLY	studio-council/docs/build_log/219.03_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+219.04	MAC_ONLY	studio-council/docs/build_log/219.04_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+219.05	MAC_ONLY	studio-council/docs/build_log/219.05_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+219.06	MAC_ONLY	studio-council/docs/build_log/219.06_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+219.08	MAC_ONLY	studio-council/docs/build_log/219.08_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+219.12	MAC_ONLY	studio-council/docs/build_log/219.12_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+219.17	MAC_ONLY	studio-council/docs/build_log/219.17_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+219.21	MAC_ONLY	studio-council/docs/build_log/219.21_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+219.24	MAC_ONLY	studio-council/docs/build_log/219.24_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+219	MAC_ONLY	studio-council/docs/build_log/219_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+220.02	MAC_ONLY	studio-council/docs/build_log/220.02_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+221.01	MAC_ONLY	studio-council/docs/build_log/221.01_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+222.02	MAC_ONLY	studio-council/docs/build_log/222.02_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+222	MAC_ONLY	studio-council/docs/build_log/222_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+224	MAC_ONLY	studio-council/docs/build_log/224_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+225.03	MAC_ONLY	studio-council/docs/build_log/225.03_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+225.07	MAC_ONLY	studio-council/docs/build_log/225.07_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+242	MAC_ONLY	studio-council/docs/build_log/242_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+196.01	DONE	studio-council/docs/build_log/196.01_andy_voice.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+201.09	DONE	studio-council/docs/build_log/201.09_ported.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+201.11	DONE	studio-council/docs/build_log/201.11_studio_tables.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+201.13	DONE	studio-council/docs/build_log/201.13_ledger_feed.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+201.14	DONE	studio-council/docs/build_log/201.14_memory_views.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+201.15	DONE	studio-council/docs/build_log/201.15_rest_ported.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+201.17	DONE	studio-council/docs/build_log/201.17_last_seen.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+201.18	DONE	studio-council/docs/build_log/201.18_journal.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+201.19	DONE	studio-council/docs/build_log/201.19_wheel_kept.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+201.20	DONE	studio-council/docs/build_log/201.20_idea_lookup.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+201.21	DONE	studio-council/docs/build_log/201.21_three_way.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+201	DONE	studio-council/docs/build_log/201_M1.txt	python3 -m pytest tests/test_m1.py::test_undo_and_reapply_leave_the_same_schema tests/test_m1.py::test_app_role_cannot_read_another_app_or_the_private_schemas tests/test_m1.py::test_chain_verifies_until_a_row_is_tampered tests/test_m1.py::test_recall_returns_the_planted_answer -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+202.10	DONE	studio-council/docs/build_log/202.10_seats.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+202.11	DONE	studio-council/docs/build_log/202.11_studio_schema.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+202.15	DONE	studio-council/docs/build_log/202.15_schemas_kept.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+202.21	DONE	studio-council/docs/build_log/202.21_ownership.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+202.25	DONE	studio-council/docs/build_log/202.25_policy_kept.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+202.28	DONE	studio-council/docs/build_log/202.28_with_app.txt	python3 -m pytest tests/test_plan.py::test_provision_worker_with_app_and_correlation -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+202.34	DONE	studio-council/docs/build_log/202.34_lookup.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+206.06	DONE	studio-council/docs/build_log/206.06_memory_events.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+206.07	DONE	studio-council/docs/build_log/206.07_events_view.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+206.08	DONE	studio-council/docs/build_log/206.08_event_columns.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+206.14	DONE	studio-council/docs/build_log/206.14_tenant_columns.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+206.20	DONE	studio-council/docs/build_log/206.20_no_lease.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+206.29	DONE	studio-council/docs/build_log/206.29_enqueue.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+206.31	DONE	studio-council/docs/build_log/206.31_loopback.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+206.36	DONE	studio-council/docs/build_log/206.36_triggers.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+206.51	DONE	studio-council/docs/build_log/206.51_classes.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+211.01	DONE	studio-council/docs/build_log/211.01_match.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+211.02	DONE	studio-council/docs/build_log/211.02_tests.txt	python3 -m pytest -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+211	DONE	studio-council/docs/build_log/211_M2.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+213.03	DONE	studio-council/docs/build_log/213.03_recall.txt	python3 -m pytest tests/test_m1.py::test_undo_and_reapply_leave_the_same_schema tests/test_m1.py::test_app_role_cannot_read_another_app_or_the_private_schemas tests/test_m1.py::test_chain_verifies_until_a_row_is_tampered tests/test_m1.py::test_recall_returns_the_planted_answer -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+213.05	DONE	studio-council/docs/build_log/213.05_cache.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+213.06	DONE	studio-council/docs/build_log/213.06_cache_down.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+215.03	DONE	studio-council/docs/build_log/215.03_with_app.txt	python3 -m pytest tests/test_plan.py::test_provision_worker_with_app_and_correlation -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+218.03	DONE	studio-council/docs/build_log/218.03_golden.txt	python3 -m pytest tests/test_m1.py::test_undo_and_reapply_leave_the_same_schema tests/test_m1.py::test_app_role_cannot_read_another_app_or_the_private_schemas tests/test_m1.py::test_chain_verifies_until_a_row_is_tampered tests/test_m1.py::test_recall_returns_the_planted_answer -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+218.04	DONE	studio-council/docs/build_log/218.04_top_k.txt	python3 -m pytest tests/test_m1.py::test_undo_and_reapply_leave_the_same_schema tests/test_m1.py::test_app_role_cannot_read_another_app_or_the_private_schemas tests/test_m1.py::test_chain_verifies_until_a_row_is_tampered tests/test_m1.py::test_recall_returns_the_planted_answer -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+219.02	DONE	studio-council/docs/build_log/219.02_backup_line.txt	python3 -m pytest tests/test_daily.py::DailyTest::test_the_page_matches_the_views_and_rejects_a_wrong_number -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+219.22	DONE	studio-council/docs/build_log/219.22_model_trace.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+219.25	DONE	studio-council/docs/build_log/219.25_queue_panel.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+219.27	DONE	studio-council/docs/build_log/219.27_mac_off.txt	python3 -m pytest tests/test_t4_wave10.py::test_small_gates_and_the_current_spec_row -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+219.28	DONE	studio-council/docs/build_log/219.28_step_spend.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+221	DONE	studio-council/docs/build_log/221_M7.txt	python3 -m pytest tests/test_t4_wave10.py::test_small_gates_and_the_current_spec_row -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+222.01	DONE	studio-council/docs/build_log/222.01_rls_on.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+222.05	DONE	studio-council/docs/build_log/222.05_current_rule.txt	python3 -m pytest tests/test_t4_wave10.py::test_small_gates_and_the_current_spec_row -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+225.01	DONE	studio-council/docs/build_log/225.01_r129.txt	python3 -m pytest tests/test_trade.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+228.07	DONE	studio-council/docs/build_log/228.07_five_minutes.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+228.08	DONE	studio-council/docs/build_log/228.08_timer.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+228.09	DONE	studio-council/docs/build_log/228.09_heartbeat_minute.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
+240	DONE	studio-council/docs/build_log/240_store.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394

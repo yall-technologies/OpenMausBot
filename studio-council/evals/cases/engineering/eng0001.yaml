@@ -1,0 +1,7 @@
+description: eng0001
+vars:
+  input: '{"task": "ship the gate"}'
+assert:
+  - type: contains-json
+    value: task
+  - type: is-json

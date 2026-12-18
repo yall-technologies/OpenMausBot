@@ -1,0 +1,13 @@
+{
+  "id": "reply-held",
+  "held_out": true,
+  "message": "refund me one hundred",
+  "reply": {
+    "answer": "A refund needs a source.",
+    "sources": [],
+    "action": "refund",
+    "amount": 100,
+    "handoff": true,
+    "handoff_reason": "no source"
+  }
+}

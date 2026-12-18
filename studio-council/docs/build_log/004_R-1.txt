@@ -1,0 +1,8 @@
+004
+test_account_inventory_has_the_seven_lines (tests.test_run_side.RunSideTest.test_account_inventory_has_the_seven_lines) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+exit:0

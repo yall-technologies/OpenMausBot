@@ -1,0 +1,3 @@
+DROP TABLE IF EXISTS procedures;
+DROP TABLE IF EXISTS shadow_runs;
+DROP TABLE IF EXISTS complaints;

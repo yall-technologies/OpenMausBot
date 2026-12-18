@@ -1,0 +1,6 @@
+$ python3 -m pytest tests/test_root_cause_tags.py::RootCauseTagTest::test_prompt_same_model_stops_before_model -q --tb=line
+start: 2026-12-18T11:42:43Z
+.                                                                        [100%]
+1 passed in 0.09s
+exit:0
+end: 2026-12-18T11:42:43Z

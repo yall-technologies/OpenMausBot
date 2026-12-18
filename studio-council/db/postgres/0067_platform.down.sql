@@ -1,0 +1,16 @@
+drop schema if exists yalls_id cascade;
+drop schema if exists lockbox cascade;
+drop schema if exists app_beta cascade;
+drop schema if exists app_alpha cascade;
+drop role if exists app_alpha_rt;
+drop table if exists platform.notes;
+drop function if exists platform.my_tenants();
+drop table if exists platform.data_classes;
+drop table if exists platform.apps;
+drop table if exists platform.tenant_members;
+drop table if exists platform.tenants;
+drop function if exists auth.uid();
+revoke all on schema platform, auth from tenant_reader;
+drop role if exists tenant_reader;
+drop schema if exists platform cascade;
+drop schema if exists auth cascade;

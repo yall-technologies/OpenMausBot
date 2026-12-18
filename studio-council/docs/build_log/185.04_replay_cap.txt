@@ -1,0 +1,6 @@
+$ python3 -m pytest tests/test_root_cause.py::RootCauseTest::test_fourth_replay_is_refused tests/test_training_service.py::TrainingServiceTest::test_database_refuses_a_fourth_replay_row -q --tb=line
+start: 2026-12-18T11:42:39Z
+..                                                                       [100%]
+2 passed in 0.22s
+exit:0
+end: 2026-12-18T11:42:39Z

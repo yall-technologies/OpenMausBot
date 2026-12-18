@@ -1,0 +1,16 @@
+{
+  "andy_and_inspector": [
+    "standard_v1.md",
+    "guards.py",
+    "control/jails/",
+    "evals/",
+    "orchestrator/root_cause.py",
+    "orchestrator/canary.py",
+    "db/migrations/0011_",
+    "db/migrations/0012_",
+    "db/migrations/0013_",
+    ".env",
+    "keys/"
+  ],
+  "owner_lock": ["standard_v1.md", "guards.py"]
+}

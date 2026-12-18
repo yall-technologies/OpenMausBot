@@ -1,0 +1,67 @@
+{
+  "id": "design",
+  "role_cards": [
+    "Walks every screen in each of its eight states."
+  ],
+  "context": [
+    "component catalog",
+    "glossary",
+    "brand voice",
+    "screens"
+  ],
+  "instruments": [
+    "browser automation",
+    "accessibility scanner",
+    "pixel compare",
+    "speed scan"
+  ],
+  "checks": [
+    {
+      "id": "DES-1",
+      "at": "review",
+      "command": "python3 checks/DES-1.py",
+      "blind_spot": "automated scans miss what a person notices",
+      "covered_by": "scripted probes and the preview walk"
+    },
+    {
+      "id": "DES-2",
+      "at": "review",
+      "command": "python3 checks/DES-2.py",
+      "blind_spot": "automated scans miss what a person notices",
+      "covered_by": "scripted probes and the preview walk"
+    },
+    {
+      "id": "DES-3",
+      "at": "review",
+      "command": "python3 checks/DES-3.py",
+      "blind_spot": "automated scans miss what a person notices",
+      "covered_by": "scripted probes and the preview walk"
+    },
+    {
+      "id": "DES-4",
+      "at": "review",
+      "command": "python3 checks/DES-4.py",
+      "blind_spot": "automated scans miss what a person notices",
+      "covered_by": "scripted probes and the preview walk"
+    },
+    {
+      "id": "DES-5",
+      "at": "review",
+      "command": "python3 checks/DES-5.py",
+      "blind_spot": "automated scans miss what a person notices",
+      "covered_by": "scripted probes and the preview walk"
+    },
+    {
+      "id": "DES-6",
+      "at": "review",
+      "command": "python3 checks/DES-6.py",
+      "blind_spot": "automated scans miss what a person notices",
+      "covered_by": "scripted probes and the preview walk"
+    }
+  ],
+  "done": [
+    "screenshot"
+  ],
+  "stuck": "same violation id on the same screen twice",
+  "specialists": []
+}

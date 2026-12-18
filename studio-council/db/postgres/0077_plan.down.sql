@@ -1,0 +1,13 @@
+drop function if exists studio.pass_rate();
+drop function if exists studio.handoff(uuid);
+drop function if exists studio.slip(uuid, int);
+drop function if exists studio.dispatch_ready();
+drop function if exists studio.add_actual(text, int);
+drop function if exists studio.replan(uuid);
+drop table if exists studio.brief_lines;
+drop table if exists studio.plan_checks;
+drop table if exists studio.task_actuals;
+drop table if exists studio.task_estimates;
+drop table if exists studio.capacity;
+drop table if exists studio.plan_edges;
+drop table if exists studio.plan_nodes;

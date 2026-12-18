@@ -1,0 +1,12 @@
+035
+test_done_without_proof_is_refused (tests.test_trackers.TrackerTest.test_done_without_proof_is_refused) ... ok
+test_eleven_steps_and_a_skipped_step_lowers_compliance (tests.test_trackers.TrackerTest.test_eleven_steps_and_a_skipped_step_lowers_compliance) ... ok
+test_used_memory_on_a_pass_is_a_hit (tests.test_trackers.TrackerTest.test_used_memory_on_a_pass_is_a_hit) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK
+exit:0
+..                                                                       [100%]
+2 passed in 0.15s

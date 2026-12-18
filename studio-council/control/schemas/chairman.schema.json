@@ -1,0 +1,8 @@
+{
+  "type": "object",
+  "required": ["ruling", "reasons"],
+  "properties": {
+    "ruling": {"type": "string"},
+    "reasons": {"type": "array"}
+  }
+}

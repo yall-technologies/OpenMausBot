@@ -1,0 +1,58 @@
+{
+  "id": "inspector",
+  "role_cards": [
+    "Picks its own sample and does the work again."
+  ],
+  "context": [
+    "evidence",
+    "diffs",
+    "test output",
+    "proof rows"
+  ],
+  "instruments": [
+    "clean copy",
+    "evidence pack"
+  ],
+  "checks": [
+    {
+      "id": "INS-1",
+      "at": "inspect",
+      "command": "python3 checks/INS-1.py",
+      "blind_spot": "an inspector that always agrees",
+      "covered_by": "the planted nightly failure"
+    },
+    {
+      "id": "INS-2",
+      "at": "inspect",
+      "command": "python3 checks/INS-2.py",
+      "blind_spot": "an inspector that always agrees",
+      "covered_by": "the planted nightly failure"
+    },
+    {
+      "id": "INS-3",
+      "at": "inspect",
+      "command": "python3 checks/INS-3.py",
+      "blind_spot": "an inspector that always agrees",
+      "covered_by": "the planted nightly failure"
+    },
+    {
+      "id": "INS-4",
+      "at": "inspect",
+      "command": "python3 checks/INS-4.py",
+      "blind_spot": "an inspector that always agrees",
+      "covered_by": "the planted nightly failure"
+    },
+    {
+      "id": "INS-5",
+      "at": "inspect",
+      "command": "python3 checks/INS-5.py",
+      "blind_spot": "an inspector that always agrees",
+      "covered_by": "the planted nightly failure"
+    }
+  ],
+  "done": [
+    "verdict"
+  ],
+  "stuck": "two inspections disagreeing on the same evidence",
+  "specialists": []
+}

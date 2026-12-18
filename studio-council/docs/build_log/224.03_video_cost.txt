@@ -1,0 +1,4 @@
+$ uname -s
+Linux
+exit:0
+MAC_ONLY: The sandbox upload, three qualities, and the vendor cost row need the managed video account. This host has none.

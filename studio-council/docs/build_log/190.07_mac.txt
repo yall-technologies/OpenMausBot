@@ -1,0 +1,5 @@
+$ uname -s
+Linux
+MAC_ONLY: this host is Linux, so it cannot confirm the DSPy build or the speech model installed on the Mac.
+bin/doctor records this machine in 190.06.
+exit:0

@@ -1,0 +1,11 @@
+020 and 024
+test_claim_once_and_restart_does_not_double (tests.test_daemon.DaemonTest.test_claim_once_and_restart_does_not_double) ... ok
+test_dead_lease_returns_to_queue_without_losing_the_row (tests.test_daemon.DaemonTest.test_dead_lease_returns_to_queue_without_losing_the_row) ... ok
+test_paused_stops_claims (tests.test_daemon.DaemonTest.test_paused_stops_claims) ... ok
+test_loop_incident_and_duplicate_event_rules (tests.test_daemon.RunSideTest.test_loop_incident_and_duplicate_event_rules) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.006s
+
+OK
+exit:0

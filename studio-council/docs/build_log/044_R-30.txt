@@ -1,0 +1,10 @@
+044
+test_pack_limits_and_a_reply_cannot_precede_its_pack (tests.test_context_pack.ContextPackTest.test_pack_limits_and_a_reply_cannot_precede_its_pack) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+exit:0
+.....                                                                    [100%]
+5 passed in 0.29s

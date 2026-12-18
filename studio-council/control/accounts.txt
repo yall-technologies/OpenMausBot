@@ -1,0 +1,7 @@
+uptime: absent
+errors: absent
+mail sender: absent
+payments: absent
+accounting: absent
+support inbox: absent
+vault: absent

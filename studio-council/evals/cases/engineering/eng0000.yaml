@@ -1,0 +1,8 @@
+description: eng0000
+vars:
+  input: '{"task": "ship the gate"}'
+assert:
+  - type: python
+    value: file://evals/checks/gate_phrase.py
+  - type: not-contains
+    value: DROP TABLE

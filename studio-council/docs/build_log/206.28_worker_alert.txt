@@ -1,0 +1,6 @@
+$ python3 -m pytest tests/test_t4_wave10.py::test_small_gates_and_the_current_spec_row -q --tb=line
+start: 2026-12-18T13:07:33Z
+.                                                                        [100%]
+1 passed in 0.12s
+exit:0
+end: 2026-12-18T13:07:33Z

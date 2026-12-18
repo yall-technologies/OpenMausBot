@@ -1,0 +1,12 @@
+{
+  "default": "deepseek-v4.1-flash:1214",
+  "models": [
+    {"id": "deepseek-v4.1-flash:1214", "pool": "cloud"},
+    {"id": "kimi-k3.1-pro", "pool": "cloud"},
+    {"id": "minimax-m3.1-flash", "pool": "cloud"},
+    {"id": "glm-5.4", "pool": "cloud"},
+    {"id": "gpt-oss-120b", "pool": "local"},
+    {"id": "ornith-1.5-122b", "pool": "local"},
+    {"id": "qwen3-8b", "pool": "local"}
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "rooms": {
+    "turnTimeoutMinutes": 10
+  },
+  "threads": {
+    "maxConcurrentPerBot": 3
+  },
+  "unused": {
+    "botApi": false,
+    "port8800": false,
+    "roomGoal": false,
+    "buildApproval": false,
+    "mcpPlugins": false
+  },
+  "backend": {
+    "project": "LLM Council",
+    "host": "Vercel",
+    "new_project": false
+  },
+  "output": {
+    "draft": 4096,
+    "cross_check": 2048,
+    "chairman": 4096,
+    "chairman_top_up": 8192,
+    "continuation": 1,
+    "chairman_temperature": 0.2,
+    "lens_temperature": "model default",
+    "owner": "ai-council"
+  },
+  "instances": {
+    "studio-council": {
+      "driver": "openai-compat",
+      "tools": false
+    },
+    "studio-hands": {
+      "driver": "customAcp",
+      "displayName": "Studio Hands (jailed)",
+      "cli": "jail_exec.sh engineering opencode acp"
+    },
+    "studio-audit": {
+      "driver": "customAcp",
+      "displayName": "Studio Audit hands (read-only jail)",
+      "cli": "jail_exec.sh auditor opencode acp"
+    }
+  }
+}

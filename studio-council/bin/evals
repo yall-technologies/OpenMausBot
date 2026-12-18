@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""Run one regression suite and publish the score to Phoenix."""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from orchestrator.db.migrate import apply_all
+from orchestrator.evals_run import EvalRefused, SUITES, phoenix_url, run_suite
+from orchestrator.training_http import open_tracker
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Studio regression set")
+    parser.add_argument("suite", choices=SUITES)
+    parser.add_argument("--db", required=True)
+    parser.add_argument("--root", default=str(Path(__file__).resolve().parents[1]))
+    parser.add_argument("--phoenix")
+    parser.add_argument("--now", required=True)
+    parser.add_argument("--force", action="store_true")
+    args = parser.parse_args()
+    root = Path(args.root)
+    conn = open_tracker(Path(args.db))
+    apply_all(conn, Path(__file__).resolve().parents[1] / "db" / "migrations")
+    try:
+        result = run_suite(
+            conn, root, args.suite, now=args.now,
+            phoenix_url=args.phoenix or phoenix_url(), force=args.force,
+        )
+        conn.commit()
+    except EvalRefused as error:
+        print(json.dumps({"error": str(error)}), flush=True)
+        return 3
+    finally:
+        conn.close()
+    print(json.dumps(result), flush=True)
+    return result["exit"]
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

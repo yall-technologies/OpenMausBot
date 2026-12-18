@@ -1,0 +1,122 @@
+[
+  {
+    "id": "A-02",
+    "title": "Studio screens inside the MausBot app",
+    "body": "Studio screens inside the MausBot app: stage indicator, one-tap YES/NO card, telemetry pill, ripple drawer. Built first on show_widget, pin_widget and show_html.",
+    "tags": "screens widget yes no",
+    "why": "screens inside the MausBot app",
+    "replug": "Phase 8",
+    "state": "later",
+    "source_file": "ARCHIVE_LATER.json"
+  },
+  {
+    "id": "A-03",
+    "title": "Mini-app starter kit",
+    "body": "Mini-app starter kit: every new mini app starts from one proven module skeleton. The planner's reuse search lists it first. Also called the golden template and the starter template for new apps.",
+    "tags": "golden template starter template mini-app",
+    "why": "proven module skeleton for new apps",
+    "replug": "Phase 7",
+    "state": "later",
+    "source_file": "ARCHIVE_LATER.json"
+  },
+  {
+    "id": "A-04",
+    "title": "Department column on specialists",
+    "body": "specialists.json gains a department column holding D01 to D17. The 13 councils and 54 seats do not change.",
+    "tags": "department specialists",
+    "why": "one department on every specialist",
+    "replug": "Step 2.1",
+    "state": "later",
+    "source_file": "ARCHIVE_LATER.json"
+  },
+  {
+    "id": "A-06",
+    "title": "Self-evolving org record",
+    "body": "table org_changes and the trigger table org_triggers.json. When a trigger fires Andy decides and acts. Nothing is ever erased by a change.",
+    "tags": "org changes triggers",
+    "why": "record an org change before acting",
+    "replug": "Phase 4",
+    "state": "later",
+    "source_file": "ARCHIVE_LATER.json"
+  },
+  {
+    "id": "A-07",
+    "title": "Capability ladder paper drill",
+    "body": "Andy answers levels L1 to L5: what the Studio can do today, what is missing, and the step that closes it.",
+    "tags": "ladder drill capability",
+    "why": "paper drill of the capability ladder",
+    "replug": "Phase 5",
+    "state": "later",
+    "source_file": "ARCHIVE_LATER.json"
+  },
+  {
+    "id": "A-08",
+    "title": "Anti-agreement checks",
+    "body": "A required counter-case, a position changes only on new evidence which must be named, no flattery in place of an assessment, and the flip test.",
+    "tags": "counter-case flip evidence",
+    "why": "counter-case and the flip test",
+    "replug": "Phase 3",
+    "state": "later",
+    "source_file": "ARCHIVE_LATER.json"
+  },
+  {
+    "id": "A-09",
+    "title": "Chaos gate before release",
+    "body": "On the preview deploy, break the database, a third-party call, the network and the session, and confirm the app fails safely.",
+    "tags": "chaos preview release",
+    "why": "break the preview before release",
+    "replug": "Phase 8",
+    "state": "later",
+    "source_file": "ARCHIVE_LATER.json"
+  },
+  {
+    "id": "A-12",
+    "title": "Trail line on replies",
+    "body": "Each reply to the Owner ends with one line built from the daemon's dispatch rows showing which councils and hands handled it and the item id.",
+    "tags": "trail dispatch reply",
+    "why": "trail line from the dispatch rows",
+    "replug": "Phase 3",
+    "state": "later",
+    "source_file": "ARCHIVE_LATER.json"
+  },
+  {
+    "id": "A-13",
+    "title": "Subdomain per app",
+    "body": "Subdomain per app, for example barnmanager. The app router maps each mini app's subdomain to its module and the path form keeps working.",
+    "tags": "subdomain dns app",
+    "why": "one subdomain for each app",
+    "replug": "Phase 7",
+    "state": "later",
+    "source_file": "ARCHIVE_LATER.json"
+  },
+  {
+    "id": "A-19",
+    "title": "Gate documents as required work",
+    "body": "Required artifacts gain the boundary matrix, threat model, data map, three alternatives, billing lifecycle, unit cost and launch plan.",
+    "tags": "documents threat map",
+    "why": "required documents before the build",
+    "replug": "Phase 3",
+    "state": "later",
+    "source_file": "ARCHIVE_LATER.json"
+  },
+  {
+    "id": "A-24",
+    "title": "Six accessibility checks",
+    "body": "Keyboard-only walk-through, visible focus order, screen-reader reading, 200 percent zoom, meaning not by colour alone, and error messages that say how to fix the problem.",
+    "tags": "accessibility keyboard zoom",
+    "why": "six checks done by the inspector",
+    "replug": "Step 8.2",
+    "state": "later",
+    "source_file": "ARCHIVE_LATER.json"
+  },
+  {
+    "id": "A-27",
+    "title": "Pre-mortem on every plan",
+    "body": "Before a plan is final the council writes the most likely causes of failure. Each cause gets a way to detect it and a ready fix.",
+    "tags": "premortem plan causes",
+    "why": "causes written before the plan",
+    "replug": "Planner",
+    "state": "later",
+    "source_file": "ARCHIVE_LATER.json"
+  }
+]

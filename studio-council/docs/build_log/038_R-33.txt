@@ -1,0 +1,8 @@
+038
+test_labels_overrides_and_vision (tests.test_route_classify.RouteClassifyTest.test_labels_overrides_and_vision) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+exit:0

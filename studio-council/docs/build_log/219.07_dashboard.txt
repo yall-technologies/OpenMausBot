@@ -1,0 +1,4 @@
+$ command -v supabase; uname -s
+Linux
+exit:0
+MAC_ONLY: The backup list is the Supabase dashboard. This host has no supabase CLI and no dashboard session.

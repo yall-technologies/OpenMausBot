@@ -1,0 +1,13 @@
+{
+  "id": "reply-cited",
+  "held_out": false,
+  "message": "where is the barn",
+  "reply": {
+    "answer": "The barn map is in the help article.",
+    "sources": [{"kind": "help", "id": "help-barn"}],
+    "action": "none",
+    "amount": 0,
+    "handoff": false,
+    "handoff_reason": ""
+  }
+}

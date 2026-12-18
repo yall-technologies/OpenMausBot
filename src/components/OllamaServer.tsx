@@ -10,33 +10,45 @@ import type { OllamaStatus } from "../../shared/local-model";
 import { KEY_FIELD } from "./keys/KeyRow";
 import { OllamaStatusLine } from "./OllamaStatusLine";
 
-/** Ollama ignores the key; the server's add-server route still asks for one. */
+/** Local Ollama ignores the key. A different key at the same address is a second engine. */
 const PLACEHOLDER_KEY = "ollama";
 const DOWNLOAD_URL = "https://ollama.com/download";
+const HINT_MIN = 12;
 
 export const ollamaBaseUrl = (origin: string) => `${origin.replace(/\/+$/, "")}/v1`;
 const sameBase = (a: string | undefined, b: string) => a?.trim().replace(/\/+$/, "") === b;
+const loopbackOrigin = (url: string) => {
+  try {
+    const host = new URL(url).hostname;
+    return host === "localhost" || host === "127.0.0.1" || host === "::1";
+  } catch {
+    return false;
+  }
+};
 
-/** Finds Ollama on this computer, or at an address someone enters, and adds it in one click: no key, no URL to type. */
+/** Finds Ollama on this computer or at an address. Each API key is its own engine, including at one address. */
 export function OllamaServer({ visible }: { visible: boolean }) {
   const state = useStoreSelector((s) => ({ instances: s.instances, compatUrl: s.config?.openaiCompat?.url }), sameFields);
   const dispatch = useStoreDispatch();
   const { refreshInstances, refreshModels } = useStoreActions();
   const [address, setAddress] = useState("");
+  const [apiKey, setApiKey] = useState("");
   const [status, setStatus] = useState<OllamaStatus | null>(null);
   const [checking, setChecking] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const checkedKey = useRef("");
 
   const latest = useRef(0);
   const looked = useRef(false);
 
-  const check = useCallback((url: string) => {
+  const check = useCallback((url: string, key: string) => {
     const request = ++latest.current;
+    const secret = key.trim();
     setChecking(true);
     setError(null);
-    void api<{ status: OllamaStatus }>(`/api/instances/ollama${url ? `?url=${encodeURIComponent(url)}` : ""}`)
-      .then((result) => { if (request === latest.current) setStatus(result.status); })
+    void api<{ status: OllamaStatus }>(`/api/instances/ollama${url ? `?url=${encodeURIComponent(url)}` : ""}`, secret ? { headers: { "x-ollama-key": secret } } : undefined)
+      .then((result) => { if (request === latest.current) { checkedKey.current = secret; setStatus(result.status); } })
       .catch((cause: Error) => { if (request === latest.current) { setStatus(null); setError(cause.message || t("apiInstances.failed")); } })
       .finally(() => { if (request === latest.current) setChecking(false); });
   }, []);
@@ -44,7 +56,7 @@ export function OllamaServer({ visible }: { visible: boolean }) {
   useEffect(() => {
     if (!visible || looked.current) return;
     looked.current = true;
-    check("");
+    check("", "");
   }, [visible, check]);
 
   // The added Ollama keeps the list it got when added; a model pulled since shows only in the check until that list reloads.
@@ -61,19 +73,30 @@ export function OllamaServer({ visible }: { visible: boolean }) {
   }, [status, state.instances, compatUrl, refreshModels]);
 
   const target = status ? ollamaBaseUrl(status.url) : null;
-  const present = Boolean(target && (addedServers(state.instances).some((server) => server.url === target) || sameBase(compatUrl, target)));
-  const canAdd = Boolean(target && !present && !busy && !checking && (status?.state === "ready" || status?.state === "no-models"));
+  const secret = apiKey.trim();
+  const usingPlaceholder = secret === "" || secret === PLACEHOLDER_KEY;
+  const keyMatchesCheck = secret === checkedKey.current;
+  const ollamaEngines = addedServers(state.instances).filter((server) => server.serverKind === "ollama" || server.placeholderKey);
+  const placeholderPresent = Boolean(usingPlaceholder && target && (
+    ollamaEngines.some((server) => server.url === target && server.placeholderKey) || sameBase(state.compatUrl, target)
+  ));
+  const localEngine = Boolean(status && loopbackOrigin(status.url));
+  const canAdd = Boolean(target && keyMatchesCheck && !placeholderPresent && (localEngine || !usingPlaceholder) && !busy && !checking && (status?.state === "ready" || status?.state === "no-models"));
 
   const add = () => {
     if (!canAdd || !target) return;
+    const sentKey = usingPlaceholder ? PLACEHOLDER_KEY : secret;
+    const hint = !usingPlaceholder && sentKey.length >= HINT_MIN ? sentKey.slice(-4) : "";
     setBusy(true);
     setError(null);
     void api<{ instances?: unknown }>("/api/instances/openai-compat", {
       method: "POST",
-      body: JSON.stringify({ displayName: "Ollama", url: target, key: PLACEHOLDER_KEY, catalog: "ollama" }),
+      body: JSON.stringify({ displayName: hint ? `Ollama · ${hint}` : "Ollama", url: target, key: sentKey, catalog: "ollama" }),
     }).then(
       async (created) => {
         keySaved("custom_endpoint", "settings", "unverified");
+        setApiKey("");
+        checkedKey.current = "";
         if (Array.isArray(created.instances)) dispatch({ type: "instances", instances: created.instances as InstanceInfo[] });
         else await refreshInstances({ reportErrors: true });
       },
@@ -99,7 +122,7 @@ export function OllamaServer({ visible }: { visible: boolean }) {
           type="url"
           value={address}
           onChange={(event) => setAddress(event.target.value)}
-          onKeyDown={(event) => { if (!imeComposing(event.nativeEvent) && event.key === "Enter") check(address.trim()); }}
+          onKeyDown={(event) => { if (!imeComposing(event.nativeEvent) && event.key === "Enter") check(address.trim(), apiKey); }}
           placeholder="http://127.0.0.1:11434"
           aria-label={t("ollama.address")}
           spellCheck={false}
@@ -107,15 +130,43 @@ export function OllamaServer({ visible }: { visible: boolean }) {
           className={KEY_FIELD}
         />
         <p className="text-[12px] leading-4 text-ink-secondary">{t("ollama.addressHint")}</p>
+        <input
+          type="password"
+          value={apiKey}
+          onChange={(event) => setApiKey(event.target.value)}
+          onKeyDown={(event) => { if (!imeComposing(event.nativeEvent) && event.key === "Enter") check(address.trim(), event.currentTarget.value); }}
+          placeholder={t("ollama.key")}
+          aria-label={t("ollama.key")}
+          autoComplete="off"
+          spellCheck={false}
+          disabled={busy}
+          className={KEY_FIELD}
+        />
+        <p className="text-[12px] leading-4 text-ink-secondary">{t("ollama.keyHint")}</p>
+        {ollamaEngines.length > 0 && (
+          <ul className="flex flex-col gap-1 text-[12px] leading-4 text-ink-secondary">
+            {ollamaEngines.map((server) => {
+              const names = server.models?.options?.map((option) => option.label || option.id) ?? [];
+              const shown = names.slice(0, 8);
+              const more = names.length - shown.length;
+              return (
+                <li key={server.instanceId} data-ollama-added={server.instanceId}>
+                  {server.displayName} · {server.url}
+                  {shown.length > 0 && <span className="block">{shown.join(", ")}{more > 0 ? ` ${t("ollama.modelsMore", { count: more })}` : ""}</span>}
+                </li>
+              );
+            })}
+          </ul>
+        )}
         <div className="flex flex-wrap items-center justify-end gap-2">
           <button type="button" onClick={add} disabled={!canAdd} className="ui-button">
             {busy ? t("ollama.adding") : t("ollama.add")}
           </button>
-          <button type="button" onClick={() => check(address.trim())} disabled={checking || busy} className="settings-quiet cursor-pointer">
+          <button type="button" onClick={() => check(address.trim(), apiKey)} disabled={checking || busy} className="settings-quiet cursor-pointer">
             {t("common.checkAgain")}
           </button>
         </div>
-        {present && <p className="text-[12px] text-ink-secondary">{t("ollama.added")}</p>}
+        {placeholderPresent && <p className="text-[12px] text-ink-secondary">{t("ollama.added")}</p>}
       </div>
       {error && <div role="alert" className="mt-1 text-[12px] text-danger">{error}</div>}
     </div>

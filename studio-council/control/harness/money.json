@@ -1,0 +1,60 @@
+{
+  "id": "money",
+  "role_cards": [
+    "Matches charged, booked, and banked records."
+  ],
+  "context": [
+    "price list",
+    "unit costs",
+    "processor events",
+    "limits"
+  ],
+  "instruments": [
+    "payment processor",
+    "payout report",
+    "bank export",
+    "books"
+  ],
+  "checks": [
+    {
+      "id": "MON-1",
+      "at": "tie",
+      "command": "python3 checks/MON-1.py",
+      "blind_spot": "a payout arriving days after the report date",
+      "covered_by": "matching on payout id"
+    },
+    {
+      "id": "MON-2",
+      "at": "tie",
+      "command": "python3 checks/MON-2.py",
+      "blind_spot": "a payout arriving days after the report date",
+      "covered_by": "matching on payout id"
+    },
+    {
+      "id": "MON-3",
+      "at": "tie",
+      "command": "python3 checks/MON-3.py",
+      "blind_spot": "a payout arriving days after the report date",
+      "covered_by": "matching on payout id"
+    },
+    {
+      "id": "MON-4",
+      "at": "tie",
+      "command": "python3 checks/MON-4.py",
+      "blind_spot": "a payout arriving days after the report date",
+      "covered_by": "matching on payout id"
+    },
+    {
+      "id": "MON-5",
+      "at": "tie",
+      "command": "python3 checks/MON-5.py",
+      "blind_spot": "a payout arriving days after the report date",
+      "covered_by": "matching on payout id"
+    }
+  ],
+  "done": [
+    "tie-out"
+  ],
+  "stuck": "same unmatched line on two days",
+  "specialists": []
+}

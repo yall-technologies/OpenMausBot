@@ -1,0 +1,4 @@
+$ command -v omb; command -v team; uname -s
+Linux
+exit:0
+MAC_ONLY: Linux has no MausBot team apply. That check is the desktop app on the Mac.

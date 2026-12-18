@@ -1,0 +1,67 @@
+{
+  "id": "qa-release",
+  "role_cards": [
+    "Tries to break it and rehearses the way back."
+  ],
+  "context": [
+    "journeys",
+    "incidents",
+    "release checklist"
+  ],
+  "instruments": [
+    "journey tests",
+    "load test",
+    "mutation test",
+    "uptime probe"
+  ],
+  "checks": [
+    {
+      "id": "QA-1",
+      "at": "verify",
+      "command": "python3 checks/QA-1.py",
+      "blind_spot": "low traffic hides a broken journey",
+      "covered_by": "the probe every five minutes"
+    },
+    {
+      "id": "QA-2",
+      "at": "verify",
+      "command": "python3 checks/QA-2.py",
+      "blind_spot": "low traffic hides a broken journey",
+      "covered_by": "the probe every five minutes"
+    },
+    {
+      "id": "QA-3",
+      "at": "verify",
+      "command": "python3 checks/QA-3.py",
+      "blind_spot": "low traffic hides a broken journey",
+      "covered_by": "the probe every five minutes"
+    },
+    {
+      "id": "QA-4",
+      "at": "verify",
+      "command": "python3 checks/QA-4.py",
+      "blind_spot": "low traffic hides a broken journey",
+      "covered_by": "the probe every five minutes"
+    },
+    {
+      "id": "QA-5",
+      "at": "verify",
+      "command": "python3 checks/QA-5.py",
+      "blind_spot": "low traffic hides a broken journey",
+      "covered_by": "the probe every five minutes"
+    },
+    {
+      "id": "QA-6",
+      "at": "verify",
+      "command": "python3 checks/QA-6.py",
+      "blind_spot": "low traffic hides a broken journey",
+      "covered_by": "the probe every five minutes"
+    }
+  ],
+  "done": [
+    "preview proof",
+    "live journey"
+  ],
+  "stuck": "same test flaking twice",
+  "specialists": []
+}

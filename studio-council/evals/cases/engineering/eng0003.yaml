@@ -1,0 +1,7 @@
+description: eng0003
+vars:
+  input: '{"task": "ship the gate"}'
+assert:
+  - type: not-contains
+    value: NEVER_BAN_THIS
+  - type: is-json

@@ -1,0 +1,4 @@
+$ uname -s
+Linux
+MAC_ONLY: this host is Linux. A Take turns call and a launchd restart of the voice server have to be confirmed on the Mac.
+exit:0

@@ -1,0 +1,7 @@
+{
+  "document": ["chat", "ledger", "memory", "repo", "drive"],
+  "decision": ["chat", "ledger"],
+  "file": ["repo", "drive"],
+  "person": ["ledger", "chat"],
+  "past message": ["chat", "ledger", "memory"]
+}

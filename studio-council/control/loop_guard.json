@@ -1,0 +1,7 @@
+{
+  "hands": ["eng-exec", "qa-exec", "ops-exec"],
+  "enabled": true,
+  "steerAt": 5,
+  "stopAt": 20,
+  "daemonDefault": false
+}

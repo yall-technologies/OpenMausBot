@@ -1,0 +1,6 @@
+$ python3 -m pytest tests/test_m1.py::test_learner_cannot_read_private_and_promote_strips_person_fields -q --tb=line
+start: 2026-12-18T13:02:14Z
+.                                                                        [100%]
+1 passed in 0.86s
+exit:0
+end: 2026-12-18T13:02:15Z

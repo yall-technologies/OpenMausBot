@@ -1,0 +1,14 @@
+$ uname -s
+Linux
+exit:0
+
+$ sudo -u postgres psql -d postgres -tAc "select coalesce(string_agg(name, ','), 'none') from pg_available_extensions where name in ('vector','pg_partman','pgaudit','pg_jsonschema','pgmq','pg_cron')"
+none
+exit:0
+
+$ sudo -u postgres psql -d postgres -tAc "select datname from pg_database where datname in ('llm_council','horsegpt')"
+exit:0
+
+$ command -v omb; command -v supabase; command -v rclone; command -v grafana-server; command -v posthog; true
+exit:0
+MAC_ONLY: web/instrumentation.ts is the HorseGPT app. That tree is not in this checkout.

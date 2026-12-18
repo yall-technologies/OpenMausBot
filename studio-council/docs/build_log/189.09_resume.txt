@@ -1,0 +1,6 @@
+$ python3 -m pytest tests/test_night.py::NightTest::test_a_crash_resumes_the_claimed_stage -q --tb=line
+start: 2026-12-18T12:12:38Z
+.                                                                        [100%]
+1 passed in 0.13s
+exit:0
+end: 2026-12-18T12:12:39Z

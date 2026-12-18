@@ -1,0 +1,59 @@
+{
+  "id": "architect",
+  "role_cards": [
+    "Writes the decision, the options turned down, and how to reverse it."
+  ],
+  "context": [
+    "catalog",
+    "past decisions",
+    "schema",
+    "load target"
+  ],
+  "instruments": [
+    "repo read",
+    "schema compare",
+    "dependency scan"
+  ],
+  "checks": [
+    {
+      "id": "ARC-1",
+      "at": "design",
+      "command": "python3 checks/ARC-1.py",
+      "blind_spot": "cost only at ten times the load",
+      "covered_by": "the performance test"
+    },
+    {
+      "id": "ARC-2",
+      "at": "design",
+      "command": "python3 checks/ARC-2.py",
+      "blind_spot": "cost only at ten times the load",
+      "covered_by": "the performance test"
+    },
+    {
+      "id": "ARC-3",
+      "at": "design",
+      "command": "python3 checks/ARC-3.py",
+      "blind_spot": "cost only at ten times the load",
+      "covered_by": "the performance test"
+    },
+    {
+      "id": "ARC-4",
+      "at": "design",
+      "command": "python3 checks/ARC-4.py",
+      "blind_spot": "cost only at ten times the load",
+      "covered_by": "the performance test"
+    },
+    {
+      "id": "ARC-5",
+      "at": "design",
+      "command": "python3 checks/ARC-5.py",
+      "blind_spot": "cost only at ten times the load",
+      "covered_by": "the performance test"
+    }
+  ],
+  "done": [
+    "decision record"
+  ],
+  "stuck": "same design returned twice for the same risk",
+  "specialists": []
+}

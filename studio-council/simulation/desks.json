@@ -1,0 +1,151 @@
+{
+  "cases": [
+    {
+      "name": "Base (3 lanes)",
+      "tasks": 6000,
+      "structures": {
+        "written": {
+          "runs": 400,
+          "p50": 25.16,
+          "p80": 26.45
+        },
+        "desks": {
+          "runs": 400,
+          "p50": 20.39,
+          "p80": 21.65
+        },
+        "swarm": {
+          "runs": 400,
+          "p50": 28.9,
+          "p80": 30.43
+        }
+      }
+    },
+    {
+      "name": "Every benefit halved",
+      "tasks": 6000,
+      "structures": {
+        "written": {
+          "runs": 400,
+          "p50": 12.55,
+          "p80": 13.23
+        },
+        "desks": {
+          "runs": 400,
+          "p50": 10.19,
+          "p80": 10.82
+        },
+        "swarm": {
+          "runs": 400,
+          "p50": 14.52,
+          "p80": 15.38
+        }
+      }
+    },
+    {
+      "name": "Council turns 2.7 times slower",
+      "tasks": 6000,
+      "structures": {
+        "written": {
+          "runs": 400,
+          "p50": 67.15,
+          "p80": 71.37
+        },
+        "desks": {
+          "runs": 400,
+          "p50": 55.73,
+          "p80": 58.72
+        },
+        "swarm": {
+          "runs": 400,
+          "p50": 76.96,
+          "p80": 81.99
+        }
+      }
+    },
+    {
+      "name": "Hands ask twice as often",
+      "tasks": 6000,
+      "structures": {
+        "written": {
+          "runs": 400,
+          "p50": 49.76,
+          "p80": 53.23
+        },
+        "desks": {
+          "runs": 400,
+          "p50": 40.95,
+          "p80": 43.49
+        },
+        "swarm": {
+          "runs": 400,
+          "p50": 57.78,
+          "p80": 61.12
+        }
+      }
+    },
+    {
+      "name": "Desk right only 75% of the time",
+      "tasks": 6000,
+      "structures": {
+        "written": {
+          "runs": 400,
+          "p50": 31.07,
+          "p80": 33.27
+        },
+        "desks": {
+          "runs": 400,
+          "p50": 25.52,
+          "p80": 27.17
+        },
+        "swarm": {
+          "runs": 400,
+          "p50": 35.99,
+          "p80": 38.19
+        }
+      }
+    },
+    {
+      "name": "Long chain, more blockers",
+      "tasks": 6000,
+      "structures": {
+        "written": {
+          "runs": 400,
+          "p50": 40.43,
+          "p80": 42.62
+        },
+        "desks": {
+          "runs": 400,
+          "p50": 32.61,
+          "p80": 34.46
+        },
+        "swarm": {
+          "runs": 400,
+          "p50": 46.16,
+          "p80": 48.49
+        }
+      }
+    },
+    {
+      "name": "One lane",
+      "tasks": 6000,
+      "structures": {
+        "written": {
+          "runs": 400,
+          "p50": 75.16,
+          "p80": 79.42
+        },
+        "desks": {
+          "runs": 400,
+          "p50": 61.58,
+          "p80": 65.32
+        },
+        "swarm": {
+          "runs": 400,
+          "p50": 87.05,
+          "p80": 92.09
+        }
+      }
+    }
+  ]
+}

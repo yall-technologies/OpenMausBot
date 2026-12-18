@@ -45,10 +45,29 @@ export function isAddedEndpoint(instanceId: string, entry: InstanceConfig | unde
   return entry?.driver === "openai-compat" && instanceId.startsWith(ADDED_ENDPOINT_PREFIX);
 }
 
-/** Ollama and LM Studio are added once per address: a second entry only shows the same engine twice. Returns why, or null. */
-export function localServerAlreadyAdded(instances: InstanceConfigMap, rawUrl: string): string | null {
+function savedEndpointKey(entry: InstanceConfig): string | undefined {
+  const key = (entry.config as { key?: unknown } | undefined)?.key;
+  return typeof key === "string" ? key : undefined;
+}
+
+function savedEndpointCatalog(entry: InstanceConfig): string | undefined {
+  const catalog = (entry.config as { catalog?: unknown } | undefined)?.catalog;
+  return typeof catalog === "string" ? catalog : undefined;
+}
+
+/** LM Studio is one engine per address. Ollama can be added again at the same address when the API key is different
+ * (Ollama Cloud uses one URL for every key). Returns why, or null. */
+export function localServerAlreadyAdded(
+  instances: InstanceConfigMap,
+  rawUrl: string,
+  options?: { catalog?: "lmstudio" | "ollama"; key?: string },
+): string | null {
   const url = endpointBaseUrl(rawUrl);
-  const existing = url ? Object.entries(instances).find(([instanceId, entry]) => isAddedEndpoint(instanceId, entry) && endpointDisplayUrl(entry.config) === url) : undefined;
+  if (!url) return null;
+  const atUrl = Object.entries(instances).filter(([instanceId, entry]) => isAddedEndpoint(instanceId, entry) && endpointDisplayUrl(entry.config) === url);
+  const existing = options?.catalog === "ollama"
+    ? atUrl.find(([, entry]) => savedEndpointCatalog(entry) === "ollama" && savedEndpointKey(entry) === options.key)
+    : atUrl[0];
   return existing ? `"${existing[1].displayName ?? existing[0]}" at ${url} is already an engine (${existing[0]}). Use that one; do not add it again.` : null;
 }
 
@@ -84,9 +103,10 @@ export function changeEndpointAddress(
   if (change.apiKey === undefined && config.key !== OLLAMA_PLACEHOLDER_KEY && originChanged) {
     return { status: 400, error: "Enter the API key again: a saved key is only sent to the server it was entered for." };
   }
-  if (config.catalog && url !== saved) {
+  if ((config.catalog === "ollama" || config.catalog === "lmstudio") && url !== saved) {
     const others = Object.fromEntries(Object.entries(instances).filter(([id]) => id !== instanceId));
-    const duplicate = localServerAlreadyAdded(others, url);
+    const key = change.apiKey ?? savedEndpointKey(entry);
+    const duplicate = localServerAlreadyAdded(others, url, { catalog: config.catalog, key });
     if (duplicate) return { status: 409, error: duplicate };
   }
   const { customHeaders: priorHeaders, ...restConfig } = config;

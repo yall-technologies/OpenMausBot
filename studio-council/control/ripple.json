@@ -1,0 +1,16 @@
+{
+  "a data field or table": ["architect", "engineering"],
+  "a screen or flow": ["product", "design"],
+  "a shared piece": ["design", "engineering"],
+  "a prompt, model or AI tool": ["ai-council"],
+  "a price, plan or limit": ["money"],
+  "a payout or commission rule": ["money", "growth"],
+  "a prize or contest": ["growth", "legal-safety"],
+  "a message": ["office", "growth"],
+  "a permission or role": ["engineering", "legal-safety"],
+  "anything minors can reach": ["legal-safety"],
+  "a public page": ["design", "growth"],
+  "an outside service": ["architect", "ops-support"],
+  "removing or renaming": ["product", "engineering"],
+  "the road to live": ["qa-release", "engineering"]
+}

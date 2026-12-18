@@ -193,7 +193,11 @@ export function createInstanceRoutes(deps: InstanceRouteDeps): RouteHandler {
       const address = asked ? endpointBaseUrl(asked) : null;
       if (asked && !address) return json(res, 400, { error: "Enter an http or https address, such as http://127.0.0.1:11434." });
       if (address && fromPairedDevice(req, auth) && !isLoopback(new URL(address).hostname)) return json(res, 403, { error: PAIRED_DEVICE_REFUSAL.ollama });
-      return json(res, 200, { status: address ? await probeOllama(address) : await findOllama() });
+      // Header, not a query: a key in the URL would land in access logs. The answer never repeats it.
+      const headerKey = req.headers["x-ollama-key"];
+      const key = (Array.isArray(headerKey) ? headerKey[0] : headerKey)?.trim();
+      const probe = key ? { key } : {};
+      return json(res, 200, { status: address ? await probeOllama(address, probe) : await findOllama([], probe) });
     }
     // How many engines could start a bot now, never which: the check an update makes that the new version still can
     // (deploy/update.sh), which a shared server lets a local caller without a session make (SERVICE_ALLOW).
@@ -266,7 +270,9 @@ export function createInstanceRoutes(deps: InstanceRouteDeps): RouteHandler {
       try {
         const instances = persistableInstanceConfigs(cfg);
         // Checked again here, inside the busy section, so two quick adds cannot both pass the settings check.
-        const duplicate = parsed.data.catalog ? localServerAlreadyAdded(instances, parsed.data.url) : null;
+        const duplicate = parsed.data.catalog === "ollama" || parsed.data.catalog === "lmstudio"
+          ? localServerAlreadyAdded(instances, parsed.data.url, { catalog: parsed.data.catalog, key: parsed.data.key })
+          : null;
         if (duplicate) return json(res, 409, { error: duplicate });
         try {
           const added = addEndpoint(instances, parsed.data);

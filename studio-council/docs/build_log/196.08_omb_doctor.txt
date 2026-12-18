@@ -1,0 +1,4 @@
+$ command -v omb; uname -s
+Linux
+exit:0
+MAC_ONLY: Linux has no bin/omb. team apply --check and the desktop doctor run on the Mac.

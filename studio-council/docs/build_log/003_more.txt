@@ -1,0 +1,13 @@
+003.10 and 003.27
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.013s
+
+OK
+test_skills_are_enabled_and_a_change_asks_for_apply_again (tests.test_run_side.RunSideTest.test_skills_are_enabled_and_a_change_asks_for_apply_again) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+exit:0

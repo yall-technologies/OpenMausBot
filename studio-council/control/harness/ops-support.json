@@ -1,0 +1,69 @@
+{
+  "id": "ops-support",
+  "role_cards": [
+    "Answers from the written source and quotes it."
+  ],
+  "context": [
+    "account state",
+    "help pages",
+    "key registry",
+    "open incidents"
+  ],
+  "instruments": [
+    "support inbox",
+    "help pages",
+    "key registry",
+    "backups",
+    "upstream copy"
+  ],
+  "checks": [
+    {
+      "id": "OPS-1",
+      "at": "desk",
+      "command": "python3 checks/OPS-1.py",
+      "blind_spot": "an upset customer",
+      "covered_by": "Andy answers"
+    },
+    {
+      "id": "OPS-2",
+      "at": "desk",
+      "command": "python3 checks/OPS-2.py",
+      "blind_spot": "an upset customer",
+      "covered_by": "Andy answers"
+    },
+    {
+      "id": "OPS-3",
+      "at": "desk",
+      "command": "python3 checks/OPS-3.py",
+      "blind_spot": "an upset customer",
+      "covered_by": "Andy answers"
+    },
+    {
+      "id": "OPS-4",
+      "at": "desk",
+      "command": "python3 checks/OPS-4.py",
+      "blind_spot": "an upset customer",
+      "covered_by": "Andy answers"
+    },
+    {
+      "id": "OPS-5",
+      "at": "desk",
+      "command": "python3 checks/OPS-5.py",
+      "blind_spot": "an upset customer",
+      "covered_by": "Andy answers"
+    },
+    {
+      "id": "OPS-6",
+      "at": "desk",
+      "command": "python3 checks/OPS-6.py",
+      "blind_spot": "an upset customer",
+      "covered_by": "Andy answers"
+    }
+  ],
+  "done": [
+    "reply",
+    "source"
+  ],
+  "stuck": "same customer writing twice about the same thing",
+  "specialists": []
+}

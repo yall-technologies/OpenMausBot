@@ -1,0 +1,10 @@
+{
+  "cards": [
+    {"name": "Payment account with identity check", "lead_days": 10, "needed_by": "2027-04-19", "stage": "later"},
+    {"name": "Business bank account, if not already open", "lead_days": 14, "needed_by": "2027-04-19", "stage": "later"},
+    {"name": "Mail domain records, then gradual sending", "lead_days": 21, "needed_by": "2027-04-19", "stage": "later"},
+    {"name": "Support address and where it forwards", "lead_days": 2, "needed_by": "2027-04-19", "stage": "later"},
+    {"name": "Accounting software and an accountant", "lead_days": 14, "needed_by": "2027-04-19", "stage": "later"},
+    {"name": "Family list confirmed", "lead_days": 1, "needed_by": "2027-04-19", "stage": "later"}
+  ]
+}

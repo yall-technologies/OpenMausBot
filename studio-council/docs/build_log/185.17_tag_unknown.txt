@@ -1,0 +1,6 @@
+$ python3 -m pytest tests/test_root_cause_tags.py::RootCauseTagTest::test_unknown_escalates_to_andy -q --tb=line
+start: 2026-12-18T11:42:44Z
+.                                                                        [100%]
+1 passed in 0.20s
+exit:0
+end: 2026-12-18T11:42:45Z
