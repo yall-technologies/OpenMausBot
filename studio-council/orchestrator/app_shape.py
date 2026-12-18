@@ -104,11 +104,18 @@ def _files(root: Path, slugs: set[str], problems: list[str]) -> None:
         unit = next((root / "unit").glob(f"{slug}-*.test.mjs"), None) if (root / "unit").is_dir() else None
         if unit is None or any(phrase not in unit.read_text() for phrase in BAD_INPUT):
             problems.append(f"{slug}: bad-input test missing")
+    problems.extend(missing_run_files(root))
+
+
+def missing_run_files(root: Path) -> list[str]:
+    missing = []
     for name in ("alerts.json", "runbook.md", "release.md"):
         if not (root / "run" / name).is_file():
-            problems.append(f"run/{name} missing")
-    if not list((root / "run" / "help").glob("*.md")) if (root / "run" / "help").is_dir() else True:
-        problems.append("run/help article missing")
+            missing.append(f"run/{name} missing")
+    help_dir = root / "run" / "help"
+    if not help_dir.is_dir() or not list(help_dir.glob("*.md")):
+        missing.append("run/help article missing")
+    return missing
 
 
 def _sql(root: Path, slugs: set[str], problems: list[str]) -> None:

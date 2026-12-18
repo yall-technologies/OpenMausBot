@@ -31,3 +31,10 @@ Wave 6 HorseGPT boundary. HorseGPT untouched per owner boundary.
 138.32 the slug route on today's live hosting.
 138.34 the Vercel release job adding a domain.
 142 and 142.02 a test subdomain served over HTTPS by HorseGPT.
+
+Wave 7 HorseGPT boundary. HorseGPT untouched per owner boundary.
+
+145, 145.08 the catalog page and axe on the HorseGPT web app.
+145.02, 145.03, 145.12, 145.13 files under HorseGPT web/.
+145.32 visual_run inside the auditor jail. bwrap is not on this machine.
+148 and 148.01 the starter kit inside the HorseGPT repo that builds, tests, and signs in.

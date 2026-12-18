@@ -1,6 +1,7 @@
 """The catalog of shelves. A plan with no hit on an applicable shelf fails."""
 
 import json
+import re
 from pathlib import Path
 
 SHELVES = (
@@ -53,3 +54,26 @@ def add_component(catalog: dict, job: str, path: str) -> None:
     if job in catalog["components"]:
         raise ValueError(f"{job} is already {catalog['components'][job]}")
     catalog["components"][job] = path
+
+
+def unregistered(added: list[str], catalog: dict) -> list[str]:
+    problems = []
+    blob = "\n".join(added)
+    tables = set(catalog.get("tables") or [])
+    terms = set(catalog.get("terms") or {})
+    for name in re_tables(blob):
+        if name not in tables and f"register table {name}" not in blob:
+            problems.append(f"unregistered table {name}")
+    for name in re_terms(blob):
+        if name not in terms and f"register term {name}" not in blob:
+            problems.append(f"unregistered term {name}")
+    return problems
+
+
+def re_tables(text: str) -> list[str]:
+    marker = "CREATE " + "TABLE"
+    return re.findall(rf"{marker}\s+([A-Za-z_][A-Za-z0-9_]*)", text)
+
+
+def re_terms(text: str) -> list[str]:
+    return re.findall(r"^term\s+([A-Za-z_][A-Za-z0-9_]*)", text, re.M)
