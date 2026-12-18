@@ -82,6 +82,49 @@ def replies(conn: sqlite3.Connection) -> list[dict]:
     return rows(conn, "SELECT * FROM customer_replies ORDER BY id")
 
 
+def update_reply_grade(conn: sqlite3.Connection, row_id: str, grader: str, wrong: int) -> None:
+    updated = conn.execute(
+        "UPDATE customer_replies SET graded_by = ?, wrong = ? WHERE id = ?",
+        (grader, wrong, row_id),
+    )
+    if updated.rowcount != 1:
+        raise ValueError("no reply to grade")
+
+
+def charge_payment(conn: sqlite3.Connection, row_id: str, account: str, key: str, amount: int, state: str) -> dict:
+    if amount <= 0:
+        raise ValueError("a charge must be a positive amount")
+    if state not in {"failed", "recovered"}:
+        raise ValueError("unknown payment state")
+    found = rows(conn, "SELECT * FROM payment_ledger WHERE idempotency_key = ?", (key,))
+    if found:
+        return found[0]
+    conn.execute(
+        "INSERT INTO payment_ledger (id, account, idempotency_key, state, amount) VALUES (?, ?, ?, ?, ?)",
+        (row_id, account, key, state, amount),
+    )
+    return rows(conn, "SELECT * FROM payment_ledger WHERE idempotency_key = ?", (key,))[0]
+
+
+def mark_payment_recovered(conn: sqlite3.Connection, key: str) -> dict:
+    conn.execute(
+        "UPDATE payment_ledger SET state = 'recovered' WHERE idempotency_key = ? AND state = 'failed'",
+        (key,),
+    )
+    found = rows(conn, "SELECT * FROM payment_ledger WHERE idempotency_key = ?", (key,))
+    if not found or found[0]["state"] != "recovered":
+        raise ValueError("payment did not recover")
+    return found[0]
+
+
+def payment_total(conn: sqlite3.Connection, account: str | None = None) -> int:
+    if account is None:
+        found = rows(conn, "SELECT COALESCE(SUM(amount), 0) AS n FROM payment_ledger")
+    else:
+        found = rows(conn, "SELECT COALESCE(SUM(amount), 0) AS n FROM payment_ledger WHERE account = ?", (account,))
+    return int(found[0]["n"])
+
+
 def save_ask(conn: sqlite3.Connection, row: dict) -> None:
     conn.execute(
         "INSERT INTO owner_asks (id, n, kind, deadline, recommendation, asked_at, status, reason, owner_only, ask_count) "

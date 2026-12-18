@@ -9,6 +9,8 @@
     <string>python3</string>
     <string>-m</string>
     <string>orchestrator.sync_batch</string>
+    <string>--db</string>
+    <string>tracker.db</string>
   </array>
   <key>StartInterval</key>
   <integer>60</integer>

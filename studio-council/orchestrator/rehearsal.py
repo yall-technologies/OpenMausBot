@@ -4,7 +4,8 @@ import shutil
 import time
 from pathlib import Path
 
-from orchestrator.db.part2_store import save_time
+from orchestrator.db.ids import new_id
+from orchestrator.db.part2_store import charge_payment, mark_payment_recovered, save_time
 from orchestrator.launch_review import restore_backup
 
 
@@ -24,11 +25,20 @@ def drop_and_restore(conn, live: Path, backup: Path, copy: Path) -> float:
     return _timed("database", conn, work)
 
 
-def recover_payment(conn, ledger: list[str]) -> float:
+def recover_payment(conn, account: str) -> dict:
+    key = new_id()
+    amount = 20
+
     def work():
-        ledger.append("failed")
-        ledger.append("recovered")
-    return _timed("payment", conn, work)
+        first = charge_payment(conn, new_id(), account, key, amount, "failed")
+        again = charge_payment(conn, new_id(), account, key, amount, "failed")
+        if again["id"] != first["id"] or again["amount"] != amount or again["state"] != "failed":
+            raise ValueError("a retry must not create a second charge")
+        mark_payment_recovered(conn, key)
+
+    seconds = _timed("payment", conn, work)
+    row = mark_payment_recovered(conn, key)
+    return {"seconds": seconds, "state": row["state"], "amount": row["amount"], "key": key}
 
 
 def roll_back_deploy(conn, live: Path, previous: Path) -> float:

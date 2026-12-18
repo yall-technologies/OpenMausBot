@@ -9,6 +9,16 @@
     <string>python3</string>
     <string>-m</string>
     <string>orchestrator.nightly</string>
+    <string>--db</string>
+    <string>tracker.db</string>
+    <string>--dest</string>
+    <string>night</string>
+    <string>--forecast</string>
+    <string>0</string>
+    <string>--actual</string>
+    <string>0</string>
+    <string>--pair</string>
+    <string>idea=built</string>
   </array>
   <key>StartCalendarInterval</key>
   <dict>

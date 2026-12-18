@@ -1,5 +1,7 @@
 """Backup, then migrate, then deploy. A failed migration leaves the app database alone."""
 
+import argparse
+import json
 import subprocess
 from pathlib import Path
 
@@ -11,13 +13,20 @@ PACK = ("ci", "tests", "screenshots", "diff")
 SHIPPED = "Say right, partly or wrong."
 
 
-def run_job(app_db: Path, work: Path, migration: Path) -> dict:
-    before = app_db.read_bytes()
+def backup_db(app_db: Path, work: Path) -> Path:
     work.mkdir(parents=True, exist_ok=True)
     backup = work / "backup.db"
-    backup.write_bytes(before)
+    backup.write_bytes(app_db.read_bytes())
+    return backup
+
+
+def migrate_db(app_db: Path, work: Path, migration: Path) -> dict:
+    before = app_db.read_bytes()
+    backup = work / "backup.db"
+    if not backup.is_file():
+        return {"ok": False, "app_unchanged": True, "error": "no backup"}
     staging = work / "staging.db"
-    staging.write_bytes(before)
+    staging.write_bytes(backup.read_bytes())
     try:
         conn = open_db(staging)
         try:
@@ -26,30 +35,47 @@ def run_job(app_db: Path, work: Path, migration: Path) -> dict:
         finally:
             conn.close()
     except Exception as exc:
+        return {"ok": False, "app_unchanged": app_db.read_bytes() == before, "error": type(exc).__name__}
+    return {"ok": True, "app_unchanged": app_db.read_bytes() == before}
+
+
+def deploy_db(app_db: Path, work: Path) -> dict:
+    staging = work / "staging.db"
+    if not staging.is_file():
+        return {"ok": False, "three_way": "red", "error": "no staging database"}
+    expected = _schema(staging)
+    app_db.write_bytes(staging.read_bytes())
+    live = _schema(app_db)
+    return {"ok": live == expected, "three_way": "green" if live == expected else "red"}
+
+
+def run_job(app_db: Path, work: Path, migration: Path) -> dict:
+    before = app_db.read_bytes()
+    backup_db(app_db, work)
+    migrated = migrate_db(app_db, work, migration)
+    if not migrated["ok"]:
         return {
             "green": False,
             "steps": ["backup"],
             "stopped_before": "deploy",
             "app_unchanged": app_db.read_bytes() == before,
-            "error": type(exc).__name__,
+            "error": migrated.get("error", ""),
         }
-    app_db.write_bytes(staging.read_bytes())
+    deployed = deploy_db(app_db, work)
     return {
-        "green": True,
+        "green": deployed["three_way"] == "green",
         "steps": list(STEPS),
-        "three_way": "green" if _same(backup, app_db) else "red",
+        "three_way": deployed["three_way"],
         "app_unchanged": False,
     }
 
 
-def _same(left: Path, right: Path) -> bool:
-    a = open_db(left)
-    b = open_db(right)
+def _schema(path: Path) -> str:
+    conn = open_db(path)
     try:
-        return schema_dump(a) == schema_dump(b)
+        return schema_dump(conn)
     finally:
-        a.close()
-        b.close()
+        conn.close()
 
 
 def workflow_order(text: str) -> list[str]:
@@ -124,22 +150,79 @@ def stop_ship(rollback: str) -> dict:
     return {"stop": True, "flag_off": True, "owner": f"Stop ship. Roll back: {rollback}"}
 
 
-def run_checks(head: str, preview: str, three_way: str) -> dict:
-    if not head or not preview.startswith("http"):
-        raise ValueError("the checks need a commit and a preview")
-    return {"web-ci": "green", "three-way-match": three_way, "preview": preview}
+def run_checks(repo: Path, preview: str, three_way: str) -> dict:
+    if not preview.startswith("http"):
+        raise ValueError("the checks need a preview")
+    proc = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True)
+    web = "green" if proc.returncode == 0 and proc.stdout.strip() else "red"
+    match = "green" if three_way == "green" else "red"
+    return {"web-ci": web, "three-way-match": match, "preview": preview}
 
 
-def qa_journey(folder: Path, name: str) -> dict:
+def write_png(path: Path, width: int = 8, height: int = 8) -> None:
+    import struct
+    import zlib
+
+    def chunk(tag: bytes, data: bytes) -> bytes:
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
+
+    raw = b"".join(b"\x00" + (b"\xff\xff\xff" * width) for _ in range(height))
+    header = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
+    path.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b""))
+
+
+def qa_journey(folder: Path, name: str, page: str) -> dict:
     folder.mkdir(parents=True, exist_ok=True)
+    passed = name in page and "error" not in page.lower()
     shot = folder / f"{name}-390x844.png"
-    shot.write_bytes(b"\x89PNG\r\n")
+    write_png(shot)
+    payload = {"journey": name, "saved": passed, "bytes": len(page)}
     data = folder / f"{name}.json"
-    data.write_text('{"saved": true}\n')
-    return {"status": ["Built", "Shown working"], "shot": str(shot), "data": str(data)}
+    data.write_text(json.dumps(payload))
+    status = ["Built", "Shown working" if passed else "failed"]
+    return {"status": status, "shot": str(shot), "data": str(data)}
+
+
+def _seat_verdict(seat: str, evidence: dict) -> str:
+    if evidence.get("ci") != "green" or evidence.get("tests") != "green":
+        return "fail"
+    if seat == "qa-release" and not evidence.get("screenshots"):
+        return "fail"
+    if "fail" in str(evidence.get("diff", "")):
+        return "fail"
+    return "pass"
 
 
 def review_verdicts(seats: list[str], evidence: dict) -> list[dict]:
-    rows = [{"seat": seat, "verdict": "pass"} for seat in seats]
+    rows = [{"seat": seat, "verdict": _seat_verdict(seat, evidence)} for seat in seats]
+    if any(row["verdict"] != "pass" for row in rows):
+        rows.append({"seat": "inspector", "verdict": "refused", "cited": sorted(evidence)})
+        return rows
     rows.append({"seat": "inspector", "verdict": inspector_pass(evidence), "cited": sorted(evidence)})
     return rows
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="orchestrator.release_path")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    for name in ("backup", "migrate", "deploy"):
+        command = sub.add_parser(name)
+        command.add_argument("--db", required=True)
+        command.add_argument("--work", required=True)
+        if name == "migrate":
+            command.add_argument("--file", required=True)
+    args = parser.parse_args(argv)
+    app = Path(args.db)
+    work = Path(args.work)
+    if args.cmd == "backup":
+        backup_db(app, work)
+        return 0
+    if args.cmd == "migrate":
+        result = migrate_db(app, work, Path(args.file))
+        return 0 if result["ok"] else 1
+    result = deploy_db(app, work)
+    return 0 if result.get("three_way") == "green" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

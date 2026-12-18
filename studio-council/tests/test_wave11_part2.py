@@ -3,6 +3,7 @@
 import json
 import os
 import subprocess
+import sys
 from datetime import datetime
 from pathlib import Path
 
@@ -58,6 +59,12 @@ def test_release_job_stops_before_the_app_changes(tmp_path):
     good = run_job(app, tmp_path / "good", noop)
     assert good["green"] is True and good["steps"] == ["backup", "migrate", "deploy"]
     assert good["three_way"] == "green"
+    marker = tmp_path / "marker.sql"
+    marker.write_text("CREATE TABLE marker (id INTEGER PRIMARY KEY);\n")
+    changed = run_job(app, tmp_path / "changed", marker)
+    assert changed["green"] is True and changed["three_way"] == "green"
+    assert "marker" in schema_dump(open_db(app))
+    assert "marker" not in schema_dump(open_db(tmp_path / "changed" / "backup.db"))
     before = app.read_bytes()
     bad = tmp_path / "bad.sql"
     bad.write_text("CREATE TABLE (\n")
@@ -66,7 +73,22 @@ def test_release_job_stops_before_the_app_changes(tmp_path):
     assert app.read_bytes() == before
     workflow = (ROOT / ".github" / "workflows" / "release.yml").read_text()
     assert workflow_order(workflow) == ["backup", "migrate", "deploy"]
+    assert "backup --db" in workflow and "migrate --db" in workflow and "deploy --db" in workflow
     assert len(workflow.splitlines()) < 300
+    env = os.environ.copy()
+    env["PYTHONPATH"] = str(ROOT)
+    cli_app = tmp_path / "cli.db"
+    cli_conn = open_db(cli_app)
+    cli_conn.execute("CREATE TABLE kept (id INTEGER PRIMARY KEY)")
+    from orchestrator.db.unit import checkpoint
+    checkpoint(cli_conn)
+    cli_conn.close()
+    cli_work = tmp_path / "cli-work"
+    base_cmd = [sys.executable, "-m", "orchestrator.release_path"]
+    assert subprocess.run(base_cmd + ["backup", "--db", str(cli_app), "--work", str(cli_work)], cwd=ROOT, env=env).returncode == 0
+    assert subprocess.run(base_cmd + ["migrate", "--db", str(cli_app), "--work", str(cli_work), "--file", str(noop)], cwd=ROOT, env=env).returncode == 0
+    assert subprocess.run(base_cmd + ["deploy", "--db", str(cli_app), "--work", str(cli_work)], cwd=ROOT, env=env).returncode == 0
+    assert subprocess.run(base_cmd + ["migrate", "--db", str(cli_app), "--work", str(cli_work), "--file", str(bad)], cwd=ROOT, env=env).returncode != 0
 
 
 def test_pr_body_push_and_deploy_message(tmp_path):
@@ -123,20 +145,26 @@ def test_pr_body_push_and_deploy_message(tmp_path):
     stopped = stop_ship("http://127.0.0.1/rollback")
     assert stopped["stop"] is True and "rollback" in stopped["owner"]
     head = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
-    checks = run_checks(head, "http://127.0.0.1:8811/preview", "green")
+    checks = run_checks(repo, "http://127.0.0.1:8811/preview", "green")
     assert checks["web-ci"] == "green" and checks["three-way-match"] == "green" and checks["preview"].startswith("http")
-    journey = qa_journey(tmp_path / "shots", "pay")
-    assert journey["status"] == ["Built", "Shown working"] and Path(journey["shot"]).is_file()
+    assert run_checks(repo, "http://127.0.0.1:8811/preview", "red")["three-way-match"] == "red"
+    assert run_checks(tmp_path / "missing-repo", "http://127.0.0.1:8811/preview", "green")["web-ci"] == "red"
+    journey = qa_journey(tmp_path / "shots", "pay", "<main>pay journey saved</main>")
+    assert journey["status"] == ["Built", "Shown working"]
+    png = Path(journey["shot"]).read_bytes()
+    assert png.startswith(b"\x89PNG\r\n\x1a\n") and b"IHDR" in png and b"IEND" in png
+    assert json.loads(Path(journey["data"]).read_text())["saved"] is True
+    failed_journey = qa_journey(tmp_path / "shots", "pay", "<main>error</main>")
+    assert failed_journey["status"] == ["Built", "failed"]
+    assert json.loads(Path(failed_journey["data"]).read_text())["saved"] is False
     verdicts = review_verdicts(["qa-release", "kimi-k3.1-pro"], {"ci": "green", "tests": "green", "screenshots": "phone", "diff": "4"})
     assert verdicts[-1]["verdict"] == "Verified" and set(verdicts[-1]["cited"]) <= {"ci", "tests", "screenshots", "diff"}
+    refused = review_verdicts(["qa-release"], {"ci": "red", "tests": "red", "screenshots": "", "diff": "4"})
+    assert refused[0]["verdict"] == "fail" and refused[-1]["verdict"] == "refused"
 
 
 def test_readiness_rehearsal_and_reference(tmp_path):
-    failed = review({"billing_replay": "replayed", "abuse_path": "refused", "spend_alarm": "armed", "backup_restored": False})
-    assert failed["failed"] == ["backup_restored"] and len(failed["lines"]) == 4
     assert all(callable(check) for _name, check in CHECKS)
-    ready = review({"billing_replay": "replayed", "abuse_path": "refused", "spend_alarm": "armed", "backup_restored": True})
-    assert ready["ok"] is True
     live = tmp_path / "live.db"
     backup = tmp_path / "backup.db"
     conn = open_db(live)
@@ -154,9 +182,12 @@ def test_readiness_rehearsal_and_reference(tmp_path):
             assert "kept" in schema_dump(opened)
         finally:
             opened.close()
-        ledger = []
-        recover_payment(studio.unit.conn, ledger)
-        assert ledger == ["failed", "recovered"]
+        failed = review(studio.unit.conn, None, tmp_path / "missing.db")
+        assert failed["failed"] == ["backup_restored"] and len(failed["lines"]) == 4
+        ready = review(studio.unit.conn, backup, tmp_path / "restored-ready.db")
+        assert ready["ok"] is True
+        paid = recover_payment(studio.unit.conn, "hay")
+        assert paid["state"] == "recovered" and paid["amount"] == 20
         previous = tmp_path / "previous.txt"
         previous.write_text("good\n")
         deployed = tmp_path / "deployed.txt"
@@ -181,9 +212,24 @@ def test_readiness_rehearsal_and_reference(tmp_path):
     finally:
         fresh.close()
     cloud = (ROOT / ".github" / "workflows" / "cloud-db.yml").read_text()
-    assert workflow_order(cloud) == ["apply", "undo", "apply"] and len(cloud.splitlines()) < 300
-    outbox = (ROOT / "db" / "migrations" / "0007_outbox.sql").read_text()
-    assert "outbox" in outbox and len(outbox.splitlines()) < 300
+    assert workflow_order(cloud) == ["apply", "undo", "apply"]
+    assert "--action apply" in cloud and "--action undo" in cloud and len(cloud.splitlines()) < 300
+    env = os.environ.copy()
+    env["PYTHONPATH"] = str(ROOT)
+    cli_db = tmp_path / "cli-mirror.db"
+    open_db(cli_db).close()
+    migrate_cmd = [sys.executable, "-m", "orchestrator.db.migrate", "--db", str(cli_db), "--file", str(mirror)]
+    assert subprocess.run(migrate_cmd + ["--action", "apply"], cwd=ROOT, env=env).returncode == 0
+    assert subprocess.run(migrate_cmd + ["--action", "undo"], cwd=ROOT, env=env).returncode == 0
+    assert subprocess.run(migrate_cmd + ["--action", "apply"], cwd=ROOT, env=env).returncode == 0
+    checked = open_db(cli_db)
+    try:
+        assert "playbooks" in schema_dump(checked)
+    finally:
+        checked.close()
+    outbox = (ROOT / "db" / "migrations" / "0058_outbox.sql").read_text()
+    assert "outbox" in outbox and "0007_outbox.sql" not in str(list((ROOT / "db" / "migrations").glob("0007*")))
+    assert len(outbox.splitlines()) < 300
     reference = json.loads((ROOT / "control" / "reference_app.json").read_text())
     assert reference["paths"] and len(json.dumps(reference).splitlines()) < 300
 
@@ -195,6 +241,16 @@ def test_night_invites_loop_and_abstain(tmp_path):
     conn.close()
     night = run_night(db, tmp_path / "night", [{"prompt": "a barn list", "completion": "build the list"}], "3", "2")
     assert night["pairs"] == 1 and "9.3 forecast 3 actual 2" in night["note"] and night["restored"] is True
+    env = os.environ.copy()
+    env["PYTHONPATH"] = str(ROOT)
+    cli_night = subprocess.run(
+        [sys.executable, "-m", "orchestrator.nightly", "--db", str(db), "--dest", str(tmp_path / "cli-night"),
+         "--forecast", "3", "--actual", "2", "--pair", "a barn list=build the list"],
+        cwd=ROOT, env=env, capture_output=True, text=True,
+    )
+    assert cli_night.returncode == 0 and "9.3 forecast 3 actual 2" in cli_night.stdout
+    assert (tmp_path / "cli-night" / "pairs.jsonl").is_file()
+    assert subprocess.run([sys.executable, "-m", "orchestrator.nightly"], cwd=ROOT, env=env).returncode != 0
     assert write_pairs([{"prompt": "a", "completion": "b"}], tmp_path / "one.jsonl") == 1
     plist = (ROOT / "launchd" / "com.studio.nightly.plist").read_text()
     assert "com.studio.nightly" in plist and "orchestrator.nightly" in plist and len(plist.splitlines()) < 300
@@ -204,6 +260,8 @@ def test_night_invites_loop_and_abstain(tmp_path):
     try:
         sent = send_invites(studio.unit.conn, "haybarn")
         assert [row["account"] for row in sent][:3] == list(FAMILY) and len(sent) == 5
+        custom = send_invites(studio.unit.conn, "vet", family=("ann",), others=("bo",))
+        assert [row["account"] for row in custom] == ["ann", "bo"] and custom[0]["family"] == 1
         recorded = record_session(studio.unit.conn, "haybarn", ["buy"], "pay", "the total", tmp_path / "tests")
         assert recorded["requests"][0]["session_id"] == recorded["session"]
         assert Path(recorded["test"]).read_text().startswith("def test_pay_was_abandoned")
@@ -211,15 +269,19 @@ def test_night_invites_loop_and_abstain(tmp_path):
         item = intake_signal(studio, "failed_journey", True, False, "the pay journey failed")
         assert intake_signal(studio, "wrong_answer", True, False, "a wrong answer")
         assert intake_signal(studio, "promise_alert", False, True, "the promise alert")
-        fixed = repair(item)
+        fixed = repair(studio, item, NOW)
         assert fixed["shipped"] is True and any(part.startswith("B25") for part in fixed["path"])
         assert any(part.startswith("N-01") for part in fixed["path"])
+        assert next(row for row in studio.inbox.items() if row["id"] == item)["status"] == "done"
         assert "noticed 1 of 2" in correction_rates(1, 2, 1) and "fixed 1 of 2" in correction_rates(1, 2, 1)
         quiet = reply_gate(studio.unit.conn, "what is the total", None, "kimi-k3.1-pro")
         assert quiet["reply"] == "I do not know yet" and quiet["item"]
         reply_gate(studio.unit.conn, "what is two and two", "5", "kimi-k3.1-pro")
         graded = grade_night(studio.unit.conn, "deepseek-v4.1-flash:1214", "4")
         assert any(row["wrong"] == 1 for row in graded)
+        from orchestrator.db.part2_store import replies
+        stored = replies(studio.unit.conn)
+        assert any(row["graded_by"] == "deepseek-v4.1-flash:1214" and row["wrong"] == 1 for row in stored)
         assert abstain_rate(studio.unit.conn).startswith("abstain ")
         spoken = call(base, "POST", "/api/harness/speak", {"sentence": "Andy, turn on a harness for inspector", "now": NOW})[1]
         worse = call(base, "POST", "/api/harness/worse", {"id": spoken["id"]})[1]
@@ -297,16 +359,26 @@ def test_asks_report_and_sync(tmp_path):
         assert first["heard"] == 4 and first["shipped"] == 1
         assert "playbooks" in COPIED and "inbox" not in COPIED
         write_copied(conn, "playbooks", "p1", 1, {"name": "feed"})
-        waiting = sync_once(conn, False)
-        assert waiting["applied"] == 0 and waiting["waiting"] == [1]
-        applied = sync_once(conn, True)
+        env = os.environ.copy()
+        env["PYTHONPATH"] = str(ROOT)
+        offline = subprocess.run(
+            [sys.executable, "-m", "orchestrator.sync_batch", "--db", str(studio.db_path), "--offline"],
+            cwd=ROOT, env=env, capture_output=True, text=True,
+        )
+        assert offline.returncode == 0 and json.loads(offline.stdout)["applied"] == 0
+        def down(_rows):
+            raise ConnectionError("offline")
+
+        waiting = sync_once(conn, down)
+        assert waiting["applied"] == 0 and waiting["waiting"] == [1] and waiting["error"] == "ConnectionError"
+        applied = sync_once(conn)
         assert applied["order"] == [1] and applied["applied"] == 1
-        again = sync_once(conn, True)
+        again = sync_once(conn)
         assert again["applied"] == 0
         assert compare_digests(studio, "playbooks", "same", "same") is None
         item = compare_digests(studio, "playbooks", "aaa", "bbb")
         assert item and any("Broken playbooks" in row["text"] for row in studio.inbox.items())
-        replayed = sync_once(conn, True)
+        replayed = sync_once(conn)
         assert replayed["applied"] == 0 and replayed["order"] == [1]
         try:
             require_profile(None)

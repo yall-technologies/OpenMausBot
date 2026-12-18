@@ -1,7 +1,13 @@
 """A local write queues an outbox row. A replay ignores a version that is not newer."""
 
+import argparse
+import json
+from pathlib import Path
+
 from orchestrator.db.ids import new_id
-from orchestrator.db.sync_store import apply_batch, chatter_count, coverage, enqueue, line15, mark_sent, pending, reading, replay_from_start, save_chatter, save_day, save_digest, save_reading, save_split
+from orchestrator.db.sync_store import chatter_count, coverage, enqueue, line15, reading, replay_from_start, save_chatter, save_day, save_digest, save_reading, save_split
+from orchestrator.db.unit import open_db
+from orchestrator.supabase_sync import sync_once
 
 
 COPIED = (
@@ -14,14 +20,8 @@ def write_copied(conn, table: str, row_id: str, version: int, payload: dict) -> 
     enqueue(conn, table, row_id, version, payload)
 
 
-def replay(conn, network: bool) -> dict:
-    batch = pending(conn)
-    if not network:
-        return {"applied": 0, "waiting": [row["seq"] for row in batch]}
-    changed = apply_batch(conn, batch)
-    for row in batch:
-        mark_sent(conn, row["seq"])
-    return {"applied": changed, "order": [row["seq"] for row in batch]}
+def replay(conn, transport=None) -> dict:
+    return sync_once(conn, transport)
 
 
 def compare_digests(studio, table: str, local_digest: str, cloud_digest: str) -> str | None:
@@ -67,3 +67,24 @@ def seed_report(conn, day: dict, splits: list[tuple], readings: list[tuple], cha
         save_reading(conn, row_id, kind, wrong)
     for row_id, has_result in chatter_rows:
         save_chatter(conn, row_id, has_result)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="orchestrator.sync_batch")
+    parser.add_argument("--db", required=True)
+    parser.add_argument("--offline", action="store_true")
+    args = parser.parse_args(argv)
+    def offline(_rows):
+        raise ConnectionError("offline")
+
+    conn = open_db(Path(args.db))
+    try:
+        result = sync_once(conn, transport=offline if args.offline else None)
+    finally:
+        conn.close()
+    print(json.dumps(result))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

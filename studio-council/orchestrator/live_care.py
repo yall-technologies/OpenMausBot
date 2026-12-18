@@ -7,7 +7,7 @@ from orchestrator.cloud_seats import MODELS
 from orchestrator.db.ids import new_id
 from orchestrator.db.part2_store import (
     asks, invites, mark_ask, replies, requests_for, save_ask, save_default, save_invite,
-    save_reply, save_request, save_session,
+    save_reply, save_request, save_session, update_reply_grade,
 )
 
 FAMILY = ("ada", "ben", "cleo")
@@ -17,9 +17,11 @@ OWNER_ONLY = (
 )
 
 
-def send_invites(conn, app: str) -> list[dict]:
-    for seq, account in enumerate(FAMILY + OTHERS, start=1):
-        save_invite(conn, new_id(), app, account, int(account in FAMILY), seq)
+def send_invites(conn, app: str, family: tuple[str, ...] | None = None, others: tuple[str, ...] | None = None) -> list[dict]:
+    family_accounts = tuple(family) if family is not None else FAMILY
+    other_accounts = tuple(others) if others is not None else OTHERS
+    for seq, account in enumerate(family_accounts + other_accounts, start=1):
+        save_invite(conn, new_id(), app, account, int(account in family_accounts), seq)
     return invites(conn, app)
 
 
@@ -37,10 +39,6 @@ def record_session(conn, app: str, journeys: list[str], stuck: str | None, words
     return {"session": session_id, "test": str(test_path) if test_path else "", "requests": requests_for(conn, session_id)}
 
 
-class PathLike:
-    pass
-
-
 def intake_signal(studio, kind: str, reproduced: bool, fresh: bool, text: str) -> str | None:
     if kind not in {"complaint", "failed_journey", "wrong_answer", "promise_alert"}:
         raise ValueError("unknown signal")
@@ -55,12 +53,21 @@ def correction_rates(noticed: int, slipped: int, fixed: int) -> str:
     return f"noticed {noticed} of {slipped}; fixed {fixed} of {slipped}"
 
 
-def repair(item: str) -> dict:
-    triaged = f"N-01 {item}"
-    fixed = f"B25 {item}"
-    alerted = f"N-03 {item}"
-    requested = f"N-05 {item}"
-    return {"item": item, "path": [triaged, fixed, alerted, requested], "shipped": True}
+def repair(studio, item: str, now: str) -> dict:
+    found = [row for row in studio.inbox.items() if row["id"] == item]
+    if not found or found[0]["status"] != "pending":
+        return {"item": item, "path": [], "shipped": False}
+    path = []
+    studio.inbox.post(new_id(), "andy", f"N-01 triage {item}", "readback", now, None)
+    path.append(f"N-01 {item}")
+    save_request(studio.unit.conn, new_id(), item, "repair", f"N-05 request {item}")
+    path.append(f"N-05 {item}")
+    studio.inbox.post(new_id(), "owner", f"N-03 alert {item}", "readback", now, None)
+    path.append(f"N-03 {item}")
+    studio.inbox.complete(item, f"repair:{item}", "ada", "builder")
+    path.append(f"B25 {item}")
+    done = next(row for row in studio.inbox.items() if row["id"] == item)
+    return {"item": item, "path": path, "shipped": done["status"] == "done"}
 
 
 def reply_gate(conn, question: str, source: str | None, model: str) -> dict:
@@ -90,8 +97,7 @@ def grade_night(conn, grader: str, expected: str) -> list[dict]:
         if row["model"] == grader:
             raise ValueError("the nightly grade uses a different model")
         wrong = int(bool(row["reply"] != expected and row["source_row"]))
-        row["graded_by"] = grader
-        row["wrong"] = wrong
+        update_reply_grade(conn, row["id"], grader, wrong)
         graded.append({"id": row["id"], "wrong": wrong, "graded_by": grader})
     return graded
 
