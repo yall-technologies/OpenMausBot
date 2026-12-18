@@ -1,27 +1,7 @@
 """One job: read and write the night-mining tables."""
 
-
-def insert_turn(conn, row: dict) -> None:
-    conn.execute(
-        "INSERT INTO transcript_turns (id, thread_id, call_id, speaker, to_bot, text, text_corrected,"
-        " spoken, audio_path, said_at, source_id, delivered) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-        (
-            row["id"], row.get("thread_id"), row.get("call_id"), row["speaker"], row.get("to_bot"),
-            row["text"], row.get("text_corrected"), row.get("spoken", 0), row.get("audio_path"),
-            row["said_at"], row.get("source_id"), row.get("delivered", "yes"),
-        ),
-    )
-
-
-def turns(conn) -> list:
-    return list(conn.execute("SELECT * FROM transcript_turns ORDER BY said_at, id"))
-
-
-def insert_taxonomy(conn, cause: str, meaning: str, now: str, example: str) -> None:
-    conn.execute(
-        "INSERT OR IGNORE INTO failure_taxonomy (cause, meaning, added_at, first_example) VALUES (?, ?, ?, ?)",
-        (cause, meaning, now, example),
-    )
+from orchestrator.db.failure_taxonomy import insert_taxonomy
+from orchestrator.db.transcript_turns import insert_turn, turns
 
 
 def has_improvement(conn, case_id: str) -> bool:

@@ -75,3 +75,8 @@ Pass 33
 062.02 team apply --check is the Mac self-watch drift check
 062.03 team apply --check is the Mac self-watch drift check
 062.04 team apply --check is the Mac self-watch drift check
+
+Pass 34
+029 the remaining clause is a live ceo bot and the proxy log of its five stages on the Mac
+029.03 the live ceo bot that returns plan JSON runs on the Mac
+029.04 the proxy log of the five stages runs on the Mac

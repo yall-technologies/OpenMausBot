@@ -9,6 +9,8 @@ from pathlib import Path
 from plants import NOW, connect
 from test_improve import _studio
 from orchestrator.db import mining_io
+from orchestrator.db.failure_taxonomy import insert_taxonomy
+from orchestrator.db.transcript_turns import insert_turn
 from orchestrator.db.ids import new_id
 from orchestrator.improve import ProposalRefused, propose
 from orchestrator.ledger_audit import unlinked
@@ -112,10 +114,11 @@ class MinerTest(unittest.TestCase):
             ("rej1", "engineering", "rejected reply", "rejected", "msg"),
         ]
         for index, (turn_id, speaker, text, delivered, source) in enumerate(rows):
-            mining_io.insert_turn(conn, {
+            insert_turn(conn, {
                 "id": turn_id, "speaker": speaker, "text": text, "said_at": f"2026-12-18 01:00:{index:02d}",
                 "delivered": delivered, "source_id": source, "spoken": 0,
             })
+        insert_taxonomy(conn, "repeated", "the owner said it again", NOW, "ship the gate")
 
 
 if __name__ == "__main__":

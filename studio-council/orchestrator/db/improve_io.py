@@ -74,6 +74,13 @@ def set_status(conn, improvement_id: str, status: str, *, now: str, reason: str 
     )
 
 
+def has_target(conn, target_path: str) -> bool:
+    return conn.execute(
+        "SELECT 1 FROM improvements WHERE target_path = ?",
+        (target_path,),
+    ).fetchone() is not None
+
+
 def trial_on_path(conn, target_path: str) -> int:
     return conn.execute(
         "SELECT COUNT(*) FROM improvements WHERE target_path = ? AND status = 'trial'",

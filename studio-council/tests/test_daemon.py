@@ -49,6 +49,8 @@ class DaemonTest(unittest.TestCase):
         def runner(argv, timeout):
             calls.append(argv)
             self.assertIn("--send-id", argv)
+            self.assertIn("--timeout", argv)
+            self.assertIn("45m", argv)
             self.assertIn("e1", argv)
             self.assertIn("run", argv)
             return subprocess.CompletedProcess(argv, 0, json.dumps({"thread_id": "thread-1"}), "")

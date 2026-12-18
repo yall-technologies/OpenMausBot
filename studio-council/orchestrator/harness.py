@@ -35,16 +35,6 @@ def load_all() -> dict[str, dict]:
     return {name: load_plugin(HARNESS / f"{name}.json") for name in council_names()}
 
 
-def prepare_brief(plugin: dict, owner_card: str, conduct: str) -> dict:
-    return {
-        "context": list(plugin["context"]),
-        "role_cards": list(plugin["role_cards"]),
-        "specialists": list(plugin["specialists"]),
-        "owner_card": owner_card,
-        "conduct": conduct,
-    }
-
-
 def allow_instrument(bot: str, name: str, plugin: dict) -> bool:
     if bot in council_names():
         return False
@@ -88,3 +78,55 @@ def reviewer_ok(worker: str, reviewer: str, sample_from: str) -> bool:
     if worker.split("-", 1)[0] == reviewer.split("-", 1)[0]:
         return False
     return sample_from == "reviewer"
+
+
+BASE_CONTEXT = ("owner card", "conduct card", "situation view", "item brief", "fresh context")
+
+
+def prepare_brief(plugin: dict, owner_card: str, conduct: str) -> dict:
+    context = list(dict.fromkeys([*BASE_CONTEXT, *plugin["context"]]))
+    return {
+        "context": context,
+        "role_cards": list(plugin["role_cards"]),
+        "specialists": list(plugin["specialists"]),
+        "owner_card": owner_card,
+        "conduct": conduct,
+    }
+
+
+def require_base(brief: dict) -> None:
+    missing = [name for name in BASE_CONTEXT if name not in brief.get("context", [])]
+    if missing:
+        raise ValueError(f"a brief needs {missing[0]}")
+
+
+def accept_harness_change(conn, path: str) -> None:
+    from orchestrator.db.improve_io import has_target
+    if not path.startswith("control/harness/") or not path.endswith(".json"):
+        raise ValueError("a harness change is one file under control/harness")
+    if not has_target(conn, path):
+        raise ValueError("a harness change goes through the fix path")
+
+
+def tick_item(proof_id: str | None, worker: str, reviewer: str, verdict: str) -> None:
+    if not proof_id:
+        raise ValueError("an item cannot be ticked without proof")
+    if reviewer == worker or verdict != "pass":
+        raise ValueError("review by a role that is not the worker")
+
+
+def screen_reply(*, raw: str, schema: dict, owner_words: str, answered: list[str], failures: int, matches: list[str], looked: str, diff_files: list[str], allowed_files: list[str]) -> dict:
+    from orchestrator.conduct import PRINCIPLES
+    from orchestrator.council_call import _read
+    from orchestrator.reply_gate import check
+    schema_error = _read(raw, schema)
+    gate = check(raw, owner_words, answered, failures, matches, looked)
+    diff_ok = set(diff_files) <= set(allowed_files)
+    conduct_ok = len(PRINCIPLES) == 15
+    return {
+        "ok": schema_error is None and gate["ok"] and diff_ok and conduct_ok,
+        "schema": schema_error,
+        "gate": gate["ok"],
+        "diff": diff_ok,
+        "conduct": conduct_ok,
+    }
