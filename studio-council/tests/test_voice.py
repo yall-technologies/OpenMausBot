@@ -1,7 +1,7 @@
 """The phone line reads, passes words on unchanged, and confirms a near name."""
 
-import json
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -39,7 +39,9 @@ class VoiceTest(unittest.TestCase):
             conn = connect(directory)
             from orchestrator.db.insert_workspace import insert_workspace
             insert_workspace(conn, "barnws", "Barn", "the barn", str(studio / "barn"), "branch-barn", NOW)
+            began = time.monotonic()
             heard = handle(conn, studio, "status?", NOW)
+            self.assertLess(time.monotonic() - began, 5)
             self.assertIn("barnws", heard["spoken"])
             self.assertLessEqual(heard["spoken"].count("."), 3)
             passed = handle(conn, studio, "please ship the gate", NOW)

@@ -6,7 +6,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 from orchestrator.bot_route import COUNCILS
-from orchestrator.db import audit_io, conduct_io
+from orchestrator.db import audit_io, conduct_io, loop_io
 from orchestrator.db.ids import new_id
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -134,8 +134,21 @@ def write(conn, studio: Path, now: str, canary: dict | None = None, sentences: l
     loops = conduct_io.broken_loops(conn)
     caught = None if canary is None else bool(canary.get("caught"))
     late = now[11:16] > "06:30"
-    if caught is False or loops or late or any(state == "running" for state in states.values()):
-        verdict, rule = "RED", "a re-audit or the canary or a broken loop"
+    reasons = []
+    if caught is False:
+        reasons.append("canary missed")
+    if loop_io.tracker_silent(conn, now[:10]):
+        reasons.append("tracker wrote no rows")
+    if any(state == "running" for state in states.values()):
+        reasons.append("audit did not finish")
+    if loop_io.missed_two(conn, studio, now):
+        reasons.append("loop missed two runs")
+    if late:
+        reasons.append("report is late")
+    if loops:
+        reasons.append("broken loop")
+    if reasons:
+        verdict, rule = "RED", reasons[0]
     elif names:
         verdict, rule = "YELLOW", "a re-audit trigger was handled"
     else:
