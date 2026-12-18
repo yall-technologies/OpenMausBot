@@ -20,7 +20,7 @@ def gate(root: Path, plan: dict) -> list[str]:
                 problems.append(f"{migration.name}: missing undo")
             text = migration.read_text()
             for line in text.splitlines():
-                if not line.upper().startswith("CREATE TABLE"):
+                if line.upper().split()[:2] != ["CREATE", "TABLE"]:
                     continue
                 table = line.split()[2].strip("(").split(".")[-1]
                 proof = root / "test" / f"rls_{table}.mjs"

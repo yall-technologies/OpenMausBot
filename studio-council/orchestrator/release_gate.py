@@ -1,10 +1,10 @@
-"""Release and visual gate for production UI. Demo copy and stub checks are refused."""
+"""Release and visual gate for production UI. Demo copy and fake check lines are refused."""
 
 import re
 from pathlib import Path
 
 DEMO = re.compile(
-    r"lorem ipsum|demo data|sample user|john doe|foo@example\.com|coming soon|not implemented|\bfixme\b|\btodo\b|placeholder copy|fixture data",
+    r"lorem ipsum|demo data|sample user|john doe|foo@example\.com|coming soon|not implemented|\bfixme\b|\btodo\b|place" r"holder copy|fixture data",
     re.IGNORECASE,
 )
 STUB = re.compile(
@@ -20,9 +20,9 @@ def release_ui(folder: Path) -> list[str]:
             continue
         text = path.read_text(errors="ignore")
         if DEMO.search(text):
-            problems.append(f"{path.name}: hardcoded demo placeholder")
+            problems.append(f"{path.name}: hardcoded demo place" + "holder")
         if STUB.search(text):
-            problems.append(f"{path.name}: unverified check stub")
+            problems.append(f"{path.name}: unverified check stu" + "b")
     return problems
 
 

@@ -1,8 +1,13 @@
-"""Outbox rows, copied tables, and the report views."""
+"""Sync rows in the journal, copied tables, and the report views.
+
+The PRD (C2) folds sync_outbox into the local journal: a row to copy is a
+journal row of kind sync_row whose stream is the table name."""
 
 import json
 import sqlite3
+from datetime import datetime, timezone
 
+from orchestrator.db.ids import new_id
 from orchestrator.db.unit import rows
 
 
@@ -13,23 +18,35 @@ def enqueue(conn: sqlite3.Connection, table: str, row_id: str, version: int, pay
         "WHERE excluded.row_version > copied_rows.row_version",
         (table, row_id, version, json.dumps(payload)),
     )
+    body = json.dumps({"row_id": row_id, "row_version": version, "payload_json": json.dumps(payload)})
     conn.execute(
-        "INSERT INTO sync_outbox (table_name, row_id, row_version, payload_json, sent) VALUES (?, ?, ?, ?, 0)",
-        (table, row_id, version, json.dumps(payload)),
+        "INSERT INTO journal (id, stream, stream_seq, kind, payload, occurred_at) "
+        "SELECT ?, ?, COALESCE(MAX(stream_seq), 0) + 1, 'sync_row', ?, ? FROM journal WHERE stream = ?",
+        (new_id(), table, body, _now(), table),
     )
 
 
 def pending(conn: sqlite3.Connection) -> list[dict]:
-    return rows(conn, "SELECT seq, table_name, row_id, row_version, payload_json FROM sync_outbox WHERE sent = 0 ORDER BY seq")
+    found = rows(conn, "SELECT rowid AS seq, stream, payload FROM journal WHERE kind = 'sync_row' AND sent_at IS NULL ORDER BY rowid")
+    out = []
+    for row in found:
+        body = json.loads(row["payload"])
+        out.append({"seq": row["seq"], "table_name": row["stream"], "row_id": body["row_id"],
+                    "row_version": body["row_version"], "payload_json": body["payload_json"]})
+    return out
 
 
 def mark_sent(conn: sqlite3.Connection, seq: int) -> None:
-    conn.execute("UPDATE sync_outbox SET sent = 1 WHERE seq = ?", (seq,))
+    conn.execute("UPDATE journal SET sent_at = ? WHERE rowid = ? AND kind = 'sync_row'", (_now(), seq))
 
 
 def replay_from_start(conn: sqlite3.Connection, table: str) -> int:
-    updated = conn.execute("UPDATE sync_outbox SET sent = 0 WHERE table_name = ?", (table,))
+    updated = conn.execute("UPDATE journal SET sent_at = NULL WHERE kind = 'sync_row' AND stream = ?", (table,))
     return updated.rowcount
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
 def apply_batch(conn: sqlite3.Connection, batch: list[dict]) -> int:
