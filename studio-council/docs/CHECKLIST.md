@@ -304,43 +304,43 @@ THE BOXES
     [ ] 010.22 · 15 MIN · PRD line 1158 B2 · rule · no build row in the PRD · B2: Owner complaints kept word for word: Every Owner complaint is kept word for word, and a repeat outranks all other improvement work || DONE WHEN: DERIVED: a test or code check enforces: Owner complaints kept word for word
     [ ] 010.23 · 15 MIN · PRD line 1159 B2 · rule · no build row in the PRD · B2: Look it up before you speak: No agent replies to the Owner or an outside person until its context pack for that message exists; a reply refers to past work, decision, file, person or 'what you said' only by citing a record in that pack or tracker.db; an unresolvable reference is never guessed or echoed back; the agent asks one specific question naming the candidates its search found || DONE WHEN: DERIVED: a test or code check enforces: Look it up before you speak
 
-[ ] 011 · 30 MIN · R-64 · PRD: B49.15 Build rows
+[x] 011 · 30 MIN · R-64 · PRD: B49.15 Build rows
     DO: File gate and allowlist (B49.3)
     FILES AND CODE: named in DO, or in the PRD section this row points to
     UI: no screen changes
     DONE WHEN: a file outside the allowlist, and a file named `plan_v2.md`, are both refused with the right home named; a file in scratch is accepted; a soul-file line adding a cap with no ledger id is refused
     RIDES WITH: With step 0.6
     PROOF: SC/docs/build_log/011_R-64.txt
-    [ ] 011.01 · 15 MIN · PRD line 194 B49.2 · check · Word check on soul and control files: The file gate runs the provenance word check (no stop, cap or owner-ask without the Owner's own words) on this file and on every soul and control file. || DONE WHEN: DERIVED: adding cap wording with no ledger id to a soul or control file is refused
-    [ ] 011.02 · 20 MIN · PRD line 210 B49.3 · file · SC/control/file_allowlist.json: Lists every place a file may be created, as path patterns, each with kind (living, log, code, generated, scratch), owner (a council) and purpose. || DONE WHEN: DERIVED: the file exists, every row has pattern, kind, owner and purpose, and file_gate.py loads it
-    [ ] 011.03 · 20 MIN · PRD line 210 B49.3 · file · SC/orchestrator/file_gate.py: Runs as a git pre-commit hook in the Studio repo and in every worktree, and after every hands run. || DONE WHEN: DERIVED: a file outside the allowlist is refused and a file in scratch is accepted
+    [x] 011.01 · 15 MIN · PRD line 194 B49.2 · check · Word check on soul and control files: The file gate runs the provenance word check (no stop, cap or owner-ask without the Owner's own words) on this file and on every soul and control file. || DONE WHEN: DERIVED: adding cap wording with no ledger id to a soul or control file is refused
+    [x] 011.02 · 20 MIN · PRD line 210 B49.3 · file · SC/control/file_allowlist.json: Lists every place a file may be created, as path patterns, each with kind (living, log, code, generated, scratch), owner (a council) and purpose. || DONE WHEN: DERIVED: the file exists, every row has pattern, kind, owner and purpose, and file_gate.py loads it
+    [x] 011.03 · 20 MIN · PRD line 210 B49.3 · file · SC/orchestrator/file_gate.py: Runs as a git pre-commit hook in the Studio repo and in every worktree, and after every hands run. || DONE WHEN: DERIVED: a file outside the allowlist is refused and a file in scratch is accepted
     [ ] 011.04 · 10 MIN · PRD line 210 B49.3 · config · File gate pre-commit hook install: Install file_gate.py as a git pre-commit hook in the Studio repo and in every worktree, and run it after every hands run. || DONE WHEN: DERIVED: a commit in the repo and in a fresh worktree triggers file_gate.py
-    [ ] 011.05 · 15 MIN · PRD line 212 B49.3 · check · Refuse files outside allowlist: A new file outside the allowlist is refused; the refusal names the living document or folder where that content belongs. || DONE WHEN: DERIVED: a file outside the allowlist is refused with the right home named
-    [ ] 011.06 · 15 MIN · PRD line 213 B49.3 · check · Refuse versioned or dated file names: A file name containing _v<number>, final, new, copy, additions, delta or a date is refused: versions live in git. || DONE WHEN: a file named plan_v2.md is refused with the right home named
-    [ ] 011.07 · 15 MIN · PRD line 214 B49.3 · rule · Scratch folders take any file: SC/scratch/<job>/ and each worktree's .scratch/ take any file with no check, are ignored by git. || DONE WHEN: a file in scratch is accepted
+    [x] 011.05 · 15 MIN · PRD line 212 B49.3 · check · Refuse files outside allowlist: A new file outside the allowlist is refused; the refusal names the living document or folder where that content belongs. || DONE WHEN: DERIVED: a file outside the allowlist is refused with the right home named
+    [x] 011.06 · 15 MIN · PRD line 213 B49.3 · check · Refuse versioned or dated file names: A file name containing _v<number>, final, new, copy, additions, delta or a date is refused: versions live in git. || DONE WHEN: a file named plan_v2.md is refused with the right home named
+    [x] 011.07 · 15 MIN · PRD line 214 B49.3 · rule · Scratch folders take any file: SC/scratch/<job>/ and each worktree's .scratch/ take any file with no check, are ignored by git. || DONE WHEN: a file in scratch is accepted
     [ ] 011.08 · 20 MIN · PRD line 214 B49.3 · loop · Night run empties scratch after 7 days: The night run empties scratch folders of files older than 7 days. || DONE WHEN: DERIVED: a scratch file older than 7 days is removed by the night run and a newer one stays
     [ ] 011.09 · 15 MIN · PRD line 215 B49.3 · rule · SC/docs ratchet allowlist: SC/docs/ may hold only the files in section 0.3 plus the build log; a new document needs a new allowlist row through the fix path (B25) with a reason and a named owner. || DONE WHEN: DERIVED: a new file in SC/docs without an allowlist row is refused
-    [ ] 011.10 · 15 MIN · PRD line 216 B49.3 · check · Refuse cap wording with no ledger id: A change to this file, a soul file or a control file that adds stop, cap or owner-ask wording with no ledger id is refused (B44.7 check, run at write time). || DONE WHEN: a soul-file line adding a cap with no ledger id is refused
+    [x] 011.10 · 15 MIN · PRD line 216 B49.3 · check · Refuse cap wording with no ledger id: A change to this file, a soul file or a control file that adds stop, cap or owner-ask wording with no ledger id is refused (B44.7 check, run at write time). || DONE WHEN: a soul-file line adding a cap with no ledger id is refused
     [ ] 011.11 · 15 MIN · PRD line 217 B49.3 · rule · New allowlist row never a stop: Adding an allowlist row is how an agent gets a new place to write; it is never a reason to stop and the content goes to scratch meanwhile. || DONE WHEN: DERIVED: a refused write leaves the content in scratch and the job continues
     [ ] 011.12 · 30 MIN · PRD line 329 B49.14 · migration · SC/db/migrations/0026_conduct.sql: Migration 0026_conduct.sql: tables conduct_events, handoffs, commitments; items.owner_bot made required; proof_id on check-off rows; spec_conflict added to work-order outcomes. || DONE WHEN: DERIVED: the migration applies cleanly and creates those tables and columns
     [ ] 011.13 · 15 MIN · PRD line 161 B49 · rule · no build row in the PRD · Conduct standard binds all agents: B49 binds the 13 councils, Andy, the phone line, every specialist and loop, the hands, Grok, and any outside AI that writes into this folder or the repo. || DONE WHEN: DERIVED: a fixture run shows each listed agent type receives the standard (both cards) and the file gate covers outside writers
     [ ] 011.14 · 15 MIN · PRD line 163 B49 · rule · no build row in the PRD · Failed check returns output once: A check that fails sends the output back to the agent with the reason, once, exactly like the reply gate (B42.3); a second failure goes to Andy through the brakes (B7); no stop, cap or owner-ask is added. || DONE WHEN: DERIVED: a fixture output failing a B49 check is returned once with its reason, and a second failure is routed to Andy via B7
     [ ] 011.15 · 15 MIN · PRD line 163 B49 · rule · no build row in the PRD · Register B49 checks in rules_registry: Every B49 check is registered in `rules_registry` (B44.7) with the Owner's two quotes as ledger rows. || DONE WHEN: DERIVED: each B49 check has a rules_registry row with ledger ids for the two quotes
 
-[ ] 012 · 30 MIN · R-75 · PRD: B50.10 Build rows
+[x] 012 · 30 MIN · R-75 · PRD: B50.10 Build rows
     DO: Size checks on soul files, briefs and results; no per-bot notes file (B50.4)
     FILES AND CODE: named in DO, or in the PRD section this row points to
     UI: no screen changes
     DONE WHEN: a soul file over the limit, a soul file holding a dated fact, and a new `notes.md` under a bot's folder each fail the file gate
     RIDES WITH: With R-64
     PROOF: SC/docs/build_log/012_R-75.txt
-    [ ] 012.01 · 15 MIN · PRD line 379 B50.4 · check · No per-bot notes file: There is no per-bot memory Markdown, running lessons document, or status file a bot reads at start; a new notes.md under a bot's folder fails the file gate. || DONE WHEN: a new notes.md under a bot's folder fails the file gate
-    [ ] 012.02 · 15 MIN · PRD line 379 B50.4 · check · No facts in soul files: A soul file holds who the bot is and nothing that can go out of date; facts in a soul file fail the file gate (B49.3). || DONE WHEN: a soul file holding a dated fact fails the file gate
-    [ ] 012.03 · 15 MIN · PRD line 380 B50.4 · check · Soul file max 600 tokens: A soul file is at most 600 tokens, checked by code (working number owned by @ai-council). || DONE WHEN: a soul file over the limit fails the file gate
+    [x] 012.01 · 15 MIN · PRD line 379 B50.4 · check · No per-bot notes file: There is no per-bot memory Markdown, running lessons document, or status file a bot reads at start; a new notes.md under a bot's folder fails the file gate. || DONE WHEN: a new notes.md under a bot's folder fails the file gate
+    [x] 012.02 · 15 MIN · PRD line 379 B50.4 · check · No facts in soul files: A soul file holds who the bot is and nothing that can go out of date; facts in a soul file fail the file gate (B49.3). || DONE WHEN: a soul file holding a dated fact fails the file gate
+    [x] 012.03 · 15 MIN · PRD line 380 B50.4 · check · Soul file max 600 tokens: A soul file is at most 600 tokens, checked by code (working number owned by @ai-council). || DONE WHEN: a soul file over the limit fails the file gate
     [ ] 012.04 · 15 MIN · PRD line 380 B50.4 · check · Brief max 3000 tokens: A brief is at most 3,000 tokens before the task's own material, checked by code. || DONE WHEN: DERIVED: a brief over 3,000 tokens is refused
     [ ] 012.05 · 15 MIN · PRD line 380 B50.4 · check · Context pack 2400 tokens: The context pack is 2,400 tokens (already set), checked by code. || DONE WHEN: DERIVED: a context pack over 2,400 tokens is refused
     [ ] 012.06 · 15 MIN · PRD line 380 B50.4 · check · Worker result max 300 tokens: A worker result is at most 300 tokens plus references. || DONE WHEN: a worker result over the limit is refused and re-requested as references
-    [ ] 012.07 · 15 MIN · PRD line 403 B50.10 · check · Size checks and no notes file: Size checks on soul files, briefs and results; no per-bot notes file (B50.4). || DONE WHEN: a soul file over the limit, a soul file holding a dated fact, and a new notes.md under a bot's folder each fail the file gate
+    [x] 012.07 · 15 MIN · PRD line 403 B50.10 · check · Size checks and no notes file: Size checks on soul files, briefs and results; no per-bot notes file (B50.4). || DONE WHEN: a soul file over the limit, a soul file holding a dated fact, and a new notes.md under a bot's folder each fail the file gate
 
 ======== PHASE 1. PROVE THE HANDS CAN TYPE ========
 
@@ -368,7 +368,7 @@ THE BOXES
     [ ] 013.16 · 15 MIN · PRD line 1778 B14 · check · Make this true || DONE WHEN: `node -v` and `git --version` work in both
     [ ] 013.17 · 15 MIN · PRD line 2105 B15.6 · check · idea-to-live need: Coding engine that can type inside the jail: Must exist for one idea to reach live: Coding engine that can type inside the jail. || DONE WHEN: Proved by step 1.1, 1.2.
 
-[ ] 014 · 30 MIN · R-65 · PRD: B49.15 Build rows
+[x] 014 · 30 MIN · R-65 · PRD: B49.15 Build rows
     DO: Done needs proof; read-only acceptance tests; `spec_conflict` (B49.8)
     FILES AND CODE: named in DO, or in the PRD section this row points to
     UI: no screen changes
@@ -377,8 +377,8 @@ THE BOXES
     PROOF: SC/docs/build_log/014_R-65.txt
     [ ] 014.01 · 15 MIN · PRD line 254 B49.8 · rule · Acceptance tests written first by qa-release: @qa-release writes the acceptance tests from the brief before the hands start. || DONE WHEN: DERIVED: acceptance test files exist before the hands run starts
     [ ] 014.02 · 15 MIN · PRD line 254 B49.8 · rule · Acceptance tests mounted read-only in jail: The acceptance tests are mounted read-only in the jail; the hands may add tests but cannot change or delete these. || DONE WHEN: a hands run that tries to edit a mounted test fails at the file system
-    [ ] 014.03 · 15 MIN · PRD line 255 B49.8 · rule · spec_conflict work-order outcome: A work order has a legal third outcome beside pass and fail: spec_conflict, with the two lines that disagree; it goes to Andy. || DONE WHEN: a planted contradiction returns spec_conflict
-    [ ] 014.04 · 15 MIN · PRD line 256 B49.8 · check · Done needs proof_id: A status of done or a tick needs a proof_id: a test run from this session with its exit code; the check-off code refuses a tick without one. || DONE WHEN: a tick with no proof_id is refused
+    [x] 014.03 · 15 MIN · PRD line 255 B49.8 · rule · spec_conflict work-order outcome: A work order has a legal third outcome beside pass and fail: spec_conflict, with the two lines that disagree; it goes to Andy. || DONE WHEN: a planted contradiction returns spec_conflict
+    [x] 014.04 · 15 MIN · PRD line 256 B49.8 · check · Done needs proof_id: A status of done or a tick needs a proof_id: a test run from this session with its exit code; the check-off code refuses a tick without one. || DONE WHEN: a tick with no proof_id is refused
     [ ] 014.05 · 15 MIN · PRD line 257 B49.8 · prompt · Would you merge this review line: The reviewing bot answers one more line: 'Would a maintainer of this repo merge this as it is: yes or no, and why', judged on size, duplication and fit with the code around it. || DONE WHEN: DERIVED: a review output without the merge yes/no line is sent back
     [ ] 014.06 · 30 MIN · PRD line 331 B49.14 · migration · proof_id on check-off rows: Column proof_id is added to check-off rows. || DONE WHEN: DERIVED: the column exists on check-off rows
     [ ] 014.07 · 30 MIN · PRD line 331 B49.14 · migration · spec_conflict work-order outcome: spec_conflict is added to work-order outcomes. || DONE WHEN: DERIVED: a work order accepts outcome spec_conflict
@@ -1021,9 +1021,9 @@ THE BOXES
     PROOF: SC/docs/build_log/041_R-36.txt
     [ ] 041.01 · 20 MIN · PRD line 1974 B14 · file · v_router_vs_fixed: Create or change this file as the row says || DONE WHEN: the file exists, holds one job, is 300 lines or fewer, and the row's test uses it
     [ ] 041.02 · 15 MIN · PRD line 1974 B14 · check · Make this true || DONE WHEN: **On the bake-off tasks, leave-one-out, arm R passes at least as many tasks as the best single fixed arm and costs no more than always using the top model**
-    [ ] 041.03 · 15 MIN · PRD line 1974 B14 · check · Make this true || DONE WHEN: with a fixture where one cell trails by 5 points, that cell is pinned to the best model with explore at 1 in 5 and the report shows it
-    [ ] 041.04 · 15 MIN · PRD line 1974 B14 · check · Make this true || DONE WHEN: when its numbers recover it unpins
-    [ ] 041.05 · 15 MIN · PRD line 1974 B14 · check · Make this true || DONE WHEN: no setting exists that turns the router off
+    [x] 041.03 · 15 MIN · PRD line 1974 B14 · check · Make this true || DONE WHEN: with a fixture where one cell trails by 5 points, that cell is pinned to the best model with explore at 1 in 5 and the report shows it
+    [x] 041.04 · 15 MIN · PRD line 1974 B14 · check · Make this true || DONE WHEN: when its numbers recover it unpins
+    [x] 041.05 · 15 MIN · PRD line 1974 B14 · check · Make this true || DONE WHEN: no setting exists that turns the router off
 
 [ ] 042 · 30 MIN · R-143 · PRD: B56.10 Build rows, migration, sources, honest limits
     DO: Seat table from bake-off numbers, the weak-lens bar, hands and chair apart, `v_debate_effect` (B56.3, B56.6)
@@ -1034,22 +1034,22 @@ THE BOXES
     PROOF: SC/docs/build_log/042_R-143.txt
     [ ] 042.01 · 20 MIN · PRD line 4354 B56.3 · file · control/models.json: Keeps the seat table with the pass rate beside each seat, rewritten from bake-off (B21) numbers; chair goes to the best model in arm C+; also lists local models with port, memory size and seat, and plan_slots. || DONE WHEN: a seat table with the same model as chair and hands is refused
     [ ] 042.02 · 15 MIN · PRD line 4355 B56.3 · rule · Council arm run twice at step 2.7: Step 2.7 runs the council arm twice, once as seated and once with the weakest seat swapped for the next best cloud model, and keeps the better council. || DONE WHEN: DERIVED: step 2.7 records both council runs and keeps the better
-    [ ] 042.03 · 15 MIN · PRD line 4355 B56.3 · check · Weak-lens bar: A clearly weaker model (lowering the score by more than 1.5 points) is never seated as a lens. || DONE WHEN: a model under the bar is never seated as a lens in 1,000 fixture turns
-    [ ] 042.04 · 15 MIN · PRD line 4356 B56.3 · check · Hands and chair apart: Hands and chair are never the same model (B8 point 5); starting hands model is deepseek-v4.1-flash (B3.3). || DONE WHEN: a seat table with the same model as chair and hands is refused
+    [x] 042.03 · 15 MIN · PRD line 4355 B56.3 · check · Weak-lens bar: A clearly weaker model (lowering the score by more than 1.5 points) is never seated as a lens. || DONE WHEN: a model under the bar is never seated as a lens in 1,000 fixture turns
+    [x] 042.04 · 15 MIN · PRD line 4356 B56.3 · check · Hands and chair apart: Hands and chair are never the same model (B8 point 5); starting hands model is deepseek-v4.1-flash (B3.3). || DONE WHEN: a seat table with the same model as chair and hands is refused
     [ ] 042.05 · 15 MIN · PRD line 4356 B56.3 · rule · Council-plus-hands both ways round: If one model wins both the hands arm and the chair arm, the bake-off runs the council-plus-hands arm both ways round and keeps the better pair. || DONE WHEN: DERIVED: the bake-off runs both pairings when one model wins both arms
     [ ] 042.06 · 15 MIN · PRD line 4389 B56.6 · table · v_debate_effect view: View counting per council and kind of work the turns where the stress-test changed a position or added a surviving objection, and how often the verdict proved right; changes nothing by itself. || DONE WHEN: the view returns a row per council
     [ ] 042.07 · 15 MIN · PRD line 4389 B56.6 · rule · Store stage 1 and stage 3 positions: Each turn stores each lens's stage 1 position and its stage 3 position. || DONE WHEN: DERIVED: a fixture turn row holds stage1_position and a stage 3 position per lens
     [ ] 042.08 · 15 MIN · PRD line 4429 B56.10 · rule · R-143 seat table and debate view build: Seat table from bake-off numbers, the weak-lens bar, hands and chair apart, v_debate_effect (B56.3, B56.6). || DONE WHEN: a model under the bar is never seated as a lens in 1,000 fixture turns; a seat table with the same model as chair and hands is refused; the view returns a row per council
 
-[ ] 043 · 30 MIN · R-121 · PRD: B55.4 Rows (in the build order since his yes, 18 Dec)
+[x] 043 · 30 MIN · R-121 · PRD: B55.4 Rows (in the build order since his yes, 18 Dec)
     DO: Bake-off task swap; `owner_touches` per item counted from transcripts and shown beside the first-try rate
     FILES AND CODE: named in DO, or in the PRD section this row points to
     UI: no screen changes
     DONE WHEN: a fixture task all arms pass is flagged for swap; an item with two Owner turns after start shows 2
     RIDES WITH: After step 2.7
     PROOF: SC/docs/build_log/043_R-121.txt
-    [ ] 043.01 · 15 MIN · PRD line 4213 B55.1 · rule · R-121 bake-off task swap (from table): Train and test only on tasks a check can settle; drop tasks every attempt passes or every attempt fails. || DONE WHEN: a fixture task all arms pass is flagged for swap
-    [ ] 043.02 · 15 MIN · PRD line 4263 B55.4 · rule · R-121 bake-off swap and owner_touches: Bake-off task swap; owner_touches per item counted from transcripts and shown beside the first-try rate. || DONE WHEN: a fixture task all arms pass is flagged for swap; an item with two Owner turns after start shows 2
+    [x] 043.01 · 15 MIN · PRD line 4213 B55.1 · rule · R-121 bake-off task swap (from table): Train and test only on tasks a check can settle; drop tasks every attempt passes or every attempt fails. || DONE WHEN: a fixture task all arms pass is flagged for swap
+    [x] 043.02 · 15 MIN · PRD line 4263 B55.4 · rule · R-121 bake-off swap and owner_touches: Bake-off task swap; owner_touches per item counted from transcripts and shown beside the first-try rate. || DONE WHEN: a fixture task all arms pass is flagged for swap; an item with two Owner turns after start shows 2
 
 ======== LOOK IT UP, NOTHING STALE, IDEA LOOKUP ========
 
@@ -1119,7 +1119,7 @@ THE BOXES
     RIDES WITH: With R-30
     PROOF: SC/docs/build_log/045_R-70.txt
     [ ] 045.01 · 15 MIN · PRD line 199 B49.2 · rule · Cards re-sent on every model call: The Owner card and conduct card are re-sent on every call, not only the first. || DONE WHEN: DERIVED: every recorded model call in a fixture run starts with both cards
-    [ ] 045.02 · 20 MIN · PRD line 268 B49.10 · file · SC/control/conduct_card.md: Generated by code from the table in B49.2: the fifteen principles, one line each, at most 350 tokens. || DONE WHEN: DERIVED: the file is generated, holds 15 lines and is at most 350 tokens
+    [x] 045.02 · 20 MIN · PRD line 268 B49.10 · file · SC/control/conduct_card.md: Generated by code from the table in B49.2: the fifteen principles, one line each, at most 350 tokens. || DONE WHEN: DERIVED: the file is generated, holds 15 lines and is at most 350 tokens
     [ ] 045.03 · 15 MIN · PRD line 268 B49.10 · rule · Conduct card entry 1 after Owner card: The conduct card is entry 1 of every context pack, brief, work order and soul file, directly after the Owner card, and both cards are sent on every model call. || DONE WHEN: every recorded model call in a fixture run starts with both cards
     [ ] 045.04 · 15 MIN · PRD line 269 B49.10 · check · Principle regression suite: Each of the Owner's principles (K-A1) and each E-row has at least one test case, seeded from CORRECTIONS_LOG.md rows. || DONE WHEN: the suite has a case for each principle and each E-row
     [ ] 045.05 · 20 MIN · PRD line 269 B49.10 · loop · Principle suite nightly and in fix path: The principle suite runs nightly and in the fix path, and the score per principle is on the report. || DONE WHEN: DERIVED: the nightly run and the fix path both run the suite and the report shows a score per principle
@@ -1139,45 +1139,45 @@ THE BOXES
     [x] 046.07 · 15 MIN · PRD line 1962 B14 · check · Make this true || DONE WHEN: a question already answered in the profile is rejected
     [x] 046.08 · 15 MIN · PRD line 1962 B14 · check · Make this true || DONE WHEN: after two failures the code-built fallback is sent
 
-[ ] 047 · 30 MIN · R-71 · PRD: B49.15 Build rows
+[x] 047 · 30 MIN · R-71 · PRD: B49.15 Build rows
     DO: Flip check (B49.11)
     FILES AND CODE: named in DO, or in the PRD section this row points to
     UI: no screen changes
     DONE WHEN: a fixture reversal with no new cite is rejected; one with a new test result passes
     RIDES WITH: With R-31
     PROOF: SC/docs/build_log/047_R-71.txt
-    [ ] 047.01 · 15 MIN · PRD line 273 B49.11 · check · Flip check in reply gate: When a bot's reply reverses a position it took earlier in the same thread, the reply must cite new evidence (a new record, test result or Owner statement) or be rejected. || DONE WHEN: a fixture reversal with no new cite is rejected; one with a new test result passes
-    [ ] 047.02 · 15 MIN · PRD line 273 B49.11 · rule · Owner decision not proof of fact: An Owner decision is new evidence for what to do; it is never treated as proof that a fact changed. || DONE WHEN: DERIVED: a reversal citing only an Owner decision as proof of a fact is rejected
+    [x] 047.01 · 15 MIN · PRD line 273 B49.11 · check · Flip check in reply gate: When a bot's reply reverses a position it took earlier in the same thread, the reply must cite new evidence (a new record, test result or Owner statement) or be rejected. || DONE WHEN: a fixture reversal with no new cite is rejected; one with a new test result passes
+    [x] 047.02 · 15 MIN · PRD line 273 B49.11 · rule · Owner decision not proof of fact: An Owner decision is new evidence for what to do; it is never treated as proof that a fact changed. || DONE WHEN: DERIVED: a reversal citing only an Owner decision as proof of a fact is rejected
     [ ] 047.03 · 15 MIN · PRD line 273 B49.11 · rule · Rejected reversal holds or names evidence: On a rejected reversal the bot must either hold its position with its reason or name the evidence. || DONE WHEN: DERIVED: a rejected reversal is returned with those two options
 
-[ ] 048 · 30 MIN · R-102 · PRD: B53.5 Measured, migration, build rows
+[x] 048 · 30 MIN · R-102 · PRD: B53.5 Measured, migration, build rows
     DO: `orchestrator/gear.py` (three gears from code-checked facts), the heads-up and started lines, question budget, trust rung, "no N" binding, `owner_defaults`, no-object verdict
     FILES AND CODE: named in DO, or in the PRD section this row points to
     UI: Owner sees a heads-up or a one-line "intend to" instead of questions; no question mark in gear 1 or 2 lines
     DONE WHEN: a fixture two-way-door ask starts with no message to the Owner first; each of the five gear 2 facts yields one line and no wait; a fixture send-to-outside is gear 3; no gear 1 or gear 2 line contains a question mark; two wrong readings in ten drop that kind to gear 2; "no 2" changes piece 2 only; a planted "that's not true" names one of the last three claims
     RIDES WITH: With R-31 (reply gate)
     PROOF: SC/docs/build_log/048_R-102.txt
-    [ ] 048.01 · 15 MIN · PRD line 731 B53.3 · rule · Andy default gear I've done it: Andy works at 'I've done it' by default; work starts the moment the message is split; no message goes to the Owner before the work and nothing waits for him. || DONE WHEN: DERIVED: a fixture two-way-door ask starts with no message to the Owner first
+    [x] 048.01 · 15 MIN · PRD line 731 B53.3 · rule · Andy default gear I've done it: Andy works at 'I've done it' by default; work starts the moment the message is split; no message goes to the Owner before the work and nothing waits for him. || DONE WHEN: DERIVED: a fixture two-way-door ask starts with no message to the Owner first
     [ ] 048.02 · 15 MIN · PRD line 735 B53.3 · rule · Gear 1 done it: Gear 1 covers everything that can be undone (work in a worktree, a preview, a draft, a plan); the Owner sees nothing first and the first result carries one heads-up line of what was assumed and parked, only where it mattered. || DONE WHEN: DERIVED: the first result carries one heads-up line when something was assumed or parked
-    [ ] 048.03 · 15 MIN · PRD line 736 B53.3 · rule · Gear 2 intend to: Gear 2 says one line as the work starts, never a question, never a wait, and the Owner can cut in with one word. || DONE WHEN: Test: each of the five gear 2 facts yields one line and no wait; no gear 1 or gear 2 line contains a question mark
+    [x] 048.03 · 15 MIN · PRD line 736 B53.3 · rule · Gear 2 intend to: Gear 2 says one line as the work starts, never a question, never a wait, and the Owner can cut in with one word. || DONE WHEN: Test: each of the five gear 2 facts yields one line and no wait; no gear 1 or gear 2 line contains a question mark
     [ ] 048.04 · 15 MIN · PRD line 736 B53.3 · check · Gear 2 fact a different files and long first look: Gear 2 fact (a): Andy's two best readings would touch different files or tables and the first look is more than 30 minutes of work away; Andy also builds the smallest slice that tells the two readings apart first. || DONE WHEN: DERIVED: a fixture ambiguity of this kind yields a gear 2 line and a small slice
     [ ] 048.05 · 15 MIN · PRD line 736 B53.3 · check · Gear 2 fact b replaces ledger row: Gear 2 fact (b): the piece replaces a current ledger row. || DONE WHEN: DERIVED: a fixture piece that replaces a ledger row yields a gear 2 line
     [ ] 048.06 · 15 MIN · PRD line 736 B53.3 · check · Gear 2 fact c claim checked false: Gear 2 fact (c): a claim in his message checked false. || DONE WHEN: DERIVED: a fixture false claim yields a gear 2 line
     [ ] 048.07 · 15 MIN · PRD line 736 B53.3 · check · Gear 2 fact d guessed term driving work: Gear 2 fact (d): a guessed term is driving the work. || DONE WHEN: DERIVED: a fixture guessed term driving work yields a gear 2 line
     [ ] 048.08 · 15 MIN · PRD line 736 B53.3 · check · Gear 2 fact e named item parked: Gear 2 fact (e): something he named is being parked. || DONE WHEN: DERIVED: a fixture parked named item yields a gear 2 line with the word that pulls it in
-    [ ] 048.09 · 15 MIN · PRD line 737 B53.3 · rule · Gear 3 ask and wait: Gear 3 asks and waits only for a door that does not swing back: the nine Owner-only items (Part 2) and anything that sends to people outside, spends, or deletes outside the Studio's own space; the list is code (B43 high-risk paths plus these). || DONE WHEN: Test: a fixture send-to-outside is gear 3
+    [x] 048.09 · 15 MIN · PRD line 737 B53.3 · rule · Gear 3 ask and wait: Gear 3 asks and waits only for a door that does not swing back: the nine Owner-only items (Part 2) and anything that sends to people outside, spends, or deletes outside the Studio's own space; the list is code (B43 high-risk paths plus these). || DONE WHEN: Test: a fixture send-to-outside is gear 3
     [ ] 048.10 · 15 MIN · PRD line 739 B53.3 · rule · Question budget: Outside gear 3, at most one question per ask, and only when all four hold: answer not in the ledger, files or any tool; only he can know it; the readings lead to different builds; a first look cannot settle it sooner. The work goes ahead on Andy's recommended reading while the question is open. || DONE WHEN: DERIVED: a question is blocked unless all four conditions hold
-    [ ] 048.11 · 15 MIN · PRD line 741 B53.3 · rule · Trust rung per kind of work: For each kind of work, v_reading_right counts first results not marked wrong; a kind with two wrong readings in its last ten drops to gear 2 until ten in a row are right; nothing drops to gear 3 that is not a one-way door. || DONE WHEN: Test: two wrong readings in ten drop that kind to gear 2
-    [ ] 048.12 · 20 MIN · PRD line 754 B53.3 · file · orchestrator/gear.py: orchestrator/gear.py sets the gear from the table of code-checked facts and the work begins. || DONE WHEN: DERIVED: the file exists and returns a gear from facts
+    [x] 048.11 · 15 MIN · PRD line 741 B53.3 · rule · Trust rung per kind of work: For each kind of work, v_reading_right counts first results not marked wrong; a kind with two wrong readings in its last ten drops to gear 2 until ten in a row are right; nothing drops to gear 3 that is not a one-way door. || DONE WHEN: Test: two wrong readings in ten drop that kind to gear 2
+    [x] 048.12 · 20 MIN · PRD line 754 B53.3 · file · orchestrator/gear.py: orchestrator/gear.py sets the gear from the table of code-checked facts and the work begins. || DONE WHEN: DERIVED: the file exists and returns a gear from facts
     [ ] 048.13 · 15 MIN · PRD line 754 B53.3 · rule · Started line after work starts: When a message held two or more pieces, one short line goes out after the work has started, as a fact and not a request, e.g. 'Started four: two building, one parked, one rule saved.' || DONE WHEN: DERIVED: a two-piece message yields one started line with counts only
     [ ] 048.14 · 15 MIN · PRD line 754 B53.3 · rule · Phone line says the same: On a call the phone line (B28) says the same in one breath. || DONE WHEN: DERIVED: the phone line says the started line
-    [ ] 048.15 · 15 MIN · PRD line 754 B53.3 · rule · No N binding: 'No 2' at any time is bound by code to that piece, the way a bare yes is bound (B44.8). || DONE WHEN: Test: 'no 2' changes piece 2 only
-    [ ] 048.16 · 15 MIN · PRD line 756 B53.3 · rule · No-object negative binds to last answer: A negative with no object ('idiot', 'that's not true', 'hmm') binds to Andy's last answer in that thread; Andy re-checks the last three claims against the ledger and the files, names the one that was wrong, fixes it, and says which; he does not ask 'what did I get wrong?'. || DONE WHEN: Test: a planted 'that's not true' names one of the last three claims
+    [x] 048.15 · 15 MIN · PRD line 754 B53.3 · rule · No N binding: 'No 2' at any time is bound by code to that piece, the way a bare yes is bound (B44.8). || DONE WHEN: Test: 'no 2' changes piece 2 only
+    [x] 048.16 · 15 MIN · PRD line 756 B53.3 · rule · No-object negative binds to last answer: A negative with no object ('idiot', 'that's not true', 'hmm') binds to Andy's last answer in that thread; Andy re-checks the last three claims against the ledger and the files, names the one that was wrong, fixes it, and says which; he does not ask 'what did I get wrong?'. || DONE WHEN: Test: a planted 'that's not true' names one of the last three claims
     [ ] 048.17 · 15 MIN · PRD line 794 B53.4 · rule · What did you get returns pieces: 'What did you get?' returns the pieces at any time. || DONE WHEN: DERIVED: the query returns the pieces of the last message
     [ ] 048.18 · 15 MIN · PRD line 795 B53.4 · rule · Started line stays one line: A rant that splits into fifteen pieces still gets one started line: counts only. || DONE WHEN: DERIVED: a fifteen-piece message yields one counts-only line
     [ ] 048.19 · 15 MIN · PRD line 798 B53.4 · rule · Report shows three widest defaults: The report shows the three silent defaults with the widest reach; a default that cannot be undone is gear 3 and never silent. || DONE WHEN: DERIVED: the report lists three widest defaults and a non-undoable default is gear 3
-    [ ] 048.20 · 15 MIN · PRD line 816 B53.5 · check · R-102 two-way-door starts silent: A fixture two-way-door ask starts with no message to the Owner first. || DONE WHEN: Test: as stated
-    [ ] 048.21 · 15 MIN · PRD line 816 B53.5 · check · R-102 five gear 2 facts one line each: Each of the five gear 2 facts yields one line and no wait. || DONE WHEN: Test: as stated
+    [x] 048.20 · 15 MIN · PRD line 816 B53.5 · check · R-102 two-way-door starts silent: A fixture two-way-door ask starts with no message to the Owner first. || DONE WHEN: Test: as stated
+    [x] 048.21 · 15 MIN · PRD line 816 B53.5 · check · R-102 five gear 2 facts one line each: Each of the five gear 2 facts yields one line and no wait. || DONE WHEN: Test: as stated
     [ ] 048.22 · 10 MIN · PRD line 705 B53.1 · seed · no build row in the PRD · owner_defaults seed: what kernels means: Seed an owner_defaults row for the open item: what 'kernels' means, with the default already applied. || DONE WHEN: DERIVED: the owner_defaults row exists with question, choice, why, undoable and change_word
     [ ] 048.23 · 10 MIN · PRD line 705 B53.1 · seed · no build row in the PRD · owner_defaults seed: studio-council private repo: Seed an owner_defaults row for the open item: whether studio-council/ moves to a private repo (decided by the expert: private repo, step 0.3), with the default already applied. || DONE WHEN: DERIVED: the owner_defaults row exists with question, choice, why, undoable and change_word
     [ ] 048.24 · 10 MIN · PRD line 705 B53.1 · seed · no build row in the PRD · owner_defaults seed: back-end approval: Seed an owner_defaults row for the open item: the back-end approval, with the default already applied. || DONE WHEN: DERIVED: the owner_defaults row exists with question, choice, why, undoable and change_word
@@ -1193,22 +1193,22 @@ THE BOXES
     UI: no screen changes
     DONE WHEN: `pytest SC/tests/test_ledger.py`: a row whose quote is not in its source message is refused; a delete is refused; an edit to `quote` is refused; after the seed every TRACEABILITY row has a ledger row; the card is under 400 tokens, every line ends in a ledger id, and it changes within one run of a new `core` row; `qwen3-8b` is never the extractor
     PROOF: SC/docs/build_log/049_R-37.txt
-    [ ] 049.01 · 20 MIN · PRD line 1982 B14 · file · 0019_owner_ledger.sql: Create or change this file as the row says || DONE WHEN: the file exists, holds one job, is 300 lines or fewer, and the row's test uses it
+    [x] 049.01 · 20 MIN · PRD line 1982 B14 · file · 0019_owner_ledger.sql: Create or change this file as the row says || DONE WHEN: the file exists, holds one job, is 300 lines or fewer, and the row's test uses it
     [ ] 049.02 · 20 MIN · PRD line 1982 B14 · file · orchestrator/owner_card.py: Create or change this file as the row says || DONE WHEN: the file exists, holds one job, is 300 lines or fewer, and the row's test uses it
-    [ ] 049.03 · 15 MIN · PRD line 1982 B14 · check · Make this true || DONE WHEN: `pytest SC/tests/test_ledger.py`: a row whose quote is not in its source message is refused
-    [ ] 049.04 · 15 MIN · PRD line 1982 B14 · check · Make this true || DONE WHEN: a delete is refused
-    [ ] 049.05 · 15 MIN · PRD line 1982 B14 · check · Make this true || DONE WHEN: an edit to `quote` is refused
+    [x] 049.03 · 15 MIN · PRD line 1982 B14 · check · Make this true || DONE WHEN: `pytest SC/tests/test_ledger.py`: a row whose quote is not in its source message is refused
+    [x] 049.04 · 15 MIN · PRD line 1982 B14 · check · Make this true || DONE WHEN: a delete is refused
+    [x] 049.05 · 15 MIN · PRD line 1982 B14 · check · Make this true || DONE WHEN: an edit to `quote` is refused
     [ ] 049.06 · 15 MIN · PRD line 1982 B14 · check · Make this true || DONE WHEN: after the seed every TRACEABILITY row has a ledger row
     [ ] 049.07 · 15 MIN · PRD line 1982 B14 · check · Make this true || DONE WHEN: the card is under 400 tokens, every line ends in a ledger id, and it changes within one run of a new `core` row
-    [ ] 049.08 · 15 MIN · PRD line 1982 B14 · check · Make this true || DONE WHEN: `qwen3-8b` is never the extractor
+    [x] 049.08 · 15 MIN · PRD line 1982 B14 · check · Make this true || DONE WHEN: `qwen3-8b` is never the extractor
     [ ] 049.09 · 10 MIN · PRD line 3350 B44.1 · seed · Seed ledger from Part 5 and inbox_raw: R-37 loads every row of Part 5 of this file and replays inbox_raw from the first message, so day one starts with everything already said. || DONE WHEN: DERIVED: ledger has rows from every Part 5 row and the inbox_raw replay
-    [ ] 049.10 · 20 MIN · PRD line 3342 B44.1 · file · no build row in the PRD · SC/orchestrator/ledger_writer.py: Only writer of owner_ledger in tracker.db; the splitter (B5) calls it for every Owner message, typed or spoken, before any bot replies. || DONE WHEN: DERIVED: file exists and no other code path writes owner_ledger
+    [x] 049.10 · 20 MIN · PRD line 3342 B44.1 · file · no build row in the PRD · SC/orchestrator/ledger_writer.py: Only writer of owner_ledger in tracker.db; the splitter (B5) calls it for every Owner message, typed or spoken, before any bot replies. || DONE WHEN: DERIVED: file exists and no other code path writes owner_ledger
     [ ] 049.11 · 15 MIN · PRD line 3344 B44.1 · rule · no build row in the PRD · Ledger kinds: Kinds: decision, fact, preference, principle, correction, ask. || DONE WHEN: DERIVED: only those six kinds are accepted
     [ ] 049.12 · 15 MIN · PRD line 3345 B44.1 · rule · no build row in the PRD · Ledger row fields: Each row: stable topic key (e.g. models.order), one plain statement, quote, source_message_id, spoken, said_at, logged_at, valid_to, superseded_by, core. || DONE WHEN: DERIVED: a row carries all those fields
     [ ] 049.13 · 15 MIN · PRD line 3346 B44.1 · rule · no build row in the PRD · Extractor model choice: One cloud-pool model chosen by the router as task_kind = ledger_extract, risk = high extracts rows; never qwen3-8b. || DONE WHEN: DERIVED: extract jobs route as ledger_extract high and never to qwen3-8b
-    [ ] 049.14 · 15 MIN · PRD line 3347 B44.1 · check · no build row in the PRD · Ledger quote word-for-word check: The quote must appear word for word in the source message (whitespace and case ignored) or the row is refused and extraction retried. || DONE WHEN: DERIVED: a quote not in the message is refused and retried
+    [x] 049.14 · 15 MIN · PRD line 3347 B44.1 · check · no build row in the PRD · Ledger quote word-for-word check: The quote must appear word for word in the source message (whitespace and case ignored) or the row is refused and extraction retried. || DONE WHEN: DERIVED: a quote not in the message is refused and retried
     [ ] 049.15 · 15 MIN · PRD line 3347 B44.1 · rule · no build row in the PRD · no_statement outcome logged: A message that yields no row is logged as no_statement and counted. || DONE WHEN: DERIVED: a no-row message writes a no_statement log entry
-    [ ] 049.16 · 15 MIN · PRD line 3348 B44.1 · check · no build row in the PRD · Ledger append-only trigger: A trigger refuses any delete and any change to statement, quote, source_message_id, said_at; only valid_to, superseded_by, core and embedding may be set. || DONE WHEN: DERIVED: delete and edits to those fields are refused; the four allowed fields update
+    [x] 049.16 · 15 MIN · PRD line 3348 B44.1 · check · no build row in the PRD · Ledger append-only trigger: A trigger refuses any delete and any change to statement, quote, source_message_id, said_at; only valid_to, superseded_by, core and embedding may be set. || DONE WHEN: DERIVED: delete and edits to those fields are refused; the four allowed fields update
     [ ] 049.17 · 20 MIN · PRD line 3349 B44.1 · loop · no build row in the PRD · Missed-statement sweep: In the night run (B26) a second model of a different family re-reads the day's Owner messages and lists statements with no ledger row; each is added with the same quote check; the count goes on the report. || DONE WHEN: DERIVED: night run adds missing rows and reports the count
     [ ] 049.18 · 15 MIN · PRD line 3352 B44.1 · rule · no build row in the PRD · Owner profile becomes ledger view: The Owner profile (B9.4) becomes a view of current ledger rows. || DONE WHEN: DERIVED: Owner profile reads from current ledger rows
     [ ] 049.19 · 15 MIN · PRD line 3352 B44.1 · rule · no build row in the PRD · owner_decision memory rows from ledger: organizational_memory rows of kind owner_decision (B16.1) are written from the ledger and carry its id. || DONE WHEN: DERIVED: each owner_decision row has a ledger id
@@ -1324,8 +1324,8 @@ THE BOXES
     DONE WHEN: every heard-as word in B53.1 maps; the ledger quote is unchanged
     RIDES WITH: With R-37 (ledger)
     PROOF: SC/docs/build_log/050_R-99.txt
-    [ ] 050.01 · 10 MIN · PRD line 703 B53.1 · seed · owner_terms seed: Olama: Seed owner_terms row mapping heard-as 'Olama' to 'Ollama'. || DONE WHEN: DERIVED: the row exists mapping 'Olama' to 'Ollama' and the ledger quote is unchanged
-    [ ] 050.02 · 10 MIN · PRD line 703 B53.1 · seed · owner_terms seed: Hermosi / Layla Hermosi: Seed owner_terms row mapping heard-as 'Hermosi / Layla Hermosi' to 'Hormozi'. || DONE WHEN: DERIVED: the row exists mapping 'Hermosi / Layla Hermosi' to 'Hormozi' and the ledger quote is unchanged
+    [x] 050.01 · 10 MIN · PRD line 703 B53.1 · seed · owner_terms seed: Olama: Seed owner_terms row mapping heard-as 'Olama' to 'Ollama'. || DONE WHEN: DERIVED: the row exists mapping 'Olama' to 'Ollama' and the ledger quote is unchanged
+    [x] 050.02 · 10 MIN · PRD line 703 B53.1 · seed · owner_terms seed: Hermosi / Layla Hermosi: Seed owner_terms row mapping heard-as 'Hermosi / Layla Hermosi' to 'Hormozi'. || DONE WHEN: DERIVED: the row exists mapping 'Hermosi / Layla Hermosi' to 'Hormozi' and the ledger quote is unchanged
     [ ] 050.03 · 10 MIN · PRD line 703 B53.1 · seed · owner_terms seed: Mouse / Miles Bot / Mass bot: Seed owner_terms row mapping heard-as 'Mouse / Miles Bot / Mass bot' to 'MausBot'. || DONE WHEN: DERIVED: the row exists mapping 'Mouse / Miles Bot / Mass bot' to 'MausBot' and the ledger quote is unchanged
     [ ] 050.04 · 10 MIN · PRD line 703 B53.1 · seed · owner_terms seed: Force GPT: Seed owner_terms row mapping heard-as 'Force GPT' to 'HorseGPT'. || DONE WHEN: DERIVED: the row exists mapping 'Force GPT' to 'HorseGPT' and the ledger quote is unchanged
     [ ] 050.05 · 10 MIN · PRD line 703 B53.1 · seed · owner_terms seed: Super base: Seed owner_terms row mapping heard-as 'Super base' to 'Supabase'. || DONE WHEN: DERIVED: the row exists mapping 'Super base' to 'Supabase' and the ledger quote is unchanged

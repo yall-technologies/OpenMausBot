@@ -1,0 +1,6 @@
+[
+  {"pattern": "studio-council/control/*", "kind": "living", "owner": "ai-council", "purpose": "rules the Studio reads"},
+  {"pattern": "studio-council/orchestrator/*", "kind": "code", "owner": "engineering", "purpose": "one job per file"},
+  {"pattern": "studio-council/docs/build_log/*", "kind": "log", "owner": "qa-release", "purpose": "proof"},
+  {"pattern": "studio-council/scratch/*", "kind": "scratch", "owner": "engineering", "purpose": "junk that git ignores"}
+]
