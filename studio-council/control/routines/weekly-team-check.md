@@ -1,0 +1,1 @@
+Check that the sixteen Studio bots still match the team file: thirteen councils on ask with the computer off, and the three hands on full access inside their jails. Report any drift. Do not change a bot from this routine.

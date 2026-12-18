@@ -13,7 +13,7 @@ def skill_entries(text: str) -> list[dict]:
             if current:
                 entries.append(current)
             current = {"file": line.split(":", 1)[1].strip()}
-        elif current and line.startswith("enabled:"):
+        elif current is not None and "enabled" not in current and line.startswith("enabled:"):
             current["enabled"] = line.split(":", 1)[1].strip() == "true"
     if current:
         entries.append(current)

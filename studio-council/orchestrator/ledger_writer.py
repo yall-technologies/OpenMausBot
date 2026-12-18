@@ -3,6 +3,7 @@
 import sqlite3
 
 from orchestrator.db.ids import new_id
+from orchestrator.db.insert_ledger import insert_ledger
 
 
 def extract(model: str) -> None:
@@ -11,11 +12,10 @@ def extract(model: str) -> None:
 
 
 def add(conn: sqlite3.Connection, topic: str, statement: str, quote: str, source: str, kind: str, said_at: str) -> str:
-    if quote.lower() not in source.lower():
+    folded_quote = " ".join(quote.lower().split())
+    folded_source = " ".join(source.lower().split())
+    if not folded_quote or folded_quote not in folded_source:
         raise ValueError("quote is not in the source message")
     row_id = new_id()
-    conn.execute(
-        "INSERT INTO owner_ledger (id, topic, statement, quote, source_message, kind, said_at, logged_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-        (row_id, topic, statement, quote, source, kind, said_at, said_at),
-    )
+    insert_ledger(conn, row_id, topic, statement, quote, source, kind, said_at)
     return row_id

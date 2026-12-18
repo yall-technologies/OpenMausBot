@@ -77,7 +77,7 @@ class RunSideTest(unittest.TestCase):
         offenders = []
         for folder in (ROOT / "orchestrator", ROOT / "bin"):
             for path in folder.rglob("*"):
-                if not path.is_file() or "/db/" in str(path):
+                if not path.is_file() or "/db/" in str(path) or "__pycache__" in path.parts:
                     continue
                 text = path.read_text(errors="ignore")
                 if any(marker in text for marker in SQL_MARKERS):

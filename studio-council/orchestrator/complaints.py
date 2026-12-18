@@ -4,6 +4,9 @@ import sqlite3
 from collections import Counter
 
 from orchestrator.db.ids import new_id
+from orchestrator.db.insert_complaint import insert_complaint
+from orchestrator.db.list_complaints import list_complaints
+from orchestrator.db.update_complaint import update_complaint
 
 
 def cosine(left: str, right: str) -> float:
@@ -19,23 +22,17 @@ def cosine(left: str, right: str) -> float:
 
 
 def file_complaint(conn: sqlite3.Connection, words: str, said_at: str) -> str:
-    rows = conn.execute("SELECT id, words, status, times_said FROM complaints").fetchall()
     best = None
     score = 0.0
-    for row in rows:
-        current = cosine(words, row[1])
+    for row_id, said, status, times_said in list_complaints(conn):
+        current = cosine(words, said)
         if current > score:
-            best, score = row, current
+            best = (row_id, status, times_said)
+            score = current
     if best and score >= 0.85:
-        status = "recurred" if best[2] == "fixed" else best[2]
-        conn.execute(
-            "UPDATE complaints SET times_said = ?, status = ?, last_said_at = ? WHERE id = ?",
-            (best[3] + 1, status, said_at, best[0]),
-        )
-        return best[0]
+        row_id, status, times_said = best
+        update_complaint(conn, row_id, times_said + 1, "recurred" if status == "fixed" else status, said_at)
+        return row_id
     row_id = new_id()
-    conn.execute(
-        "INSERT INTO complaints (id, words, times_said, last_said_at, status) VALUES (?, ?, 1, ?, 'open')",
-        (row_id, words, said_at),
-    )
+    insert_complaint(conn, row_id, words, said_at)
     return row_id

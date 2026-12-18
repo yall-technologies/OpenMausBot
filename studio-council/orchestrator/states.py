@@ -1,28 +1,12 @@
-"""Claim one queued event. A paused board claims nothing. A dead lease returns to the queue."""
+"""Claim one queued event, and return a dead lease to the queue."""
 
-import sqlite3
-
-
-def claim(conn: sqlite3.Connection, me: str, now: str, lease_until: str) -> str | None:
-    paused = conn.execute("SELECT value FROM system_controls WHERE key = 'paused'").fetchone()
-    if paused and paused[0] == "1":
-        return None
-    row = conn.execute(
-        "SELECT id FROM events WHERE state = 'queued' ORDER BY created_at LIMIT 1"
-    ).fetchone()
-    if not row:
-        return None
-    conn.execute(
-        "UPDATE events SET state = 'claimed', claimed_by = ?, lease_until = ? WHERE id = ? AND state = 'queued'",
-        (me, lease_until, row[0]),
-    )
-    return row[0]
+from orchestrator.db.claim_event import claim_event
+from orchestrator.db.reclaim_events import reclaim_events
 
 
-def reclaim(conn: sqlite3.Connection, now: str) -> int:
-    before = conn.total_changes
-    conn.execute(
-        "UPDATE events SET state = 'queued', claimed_by = NULL, lease_until = NULL WHERE state = 'claimed' AND lease_until < ?",
-        (now,),
-    )
-    return conn.total_changes - before
+def claim(conn, me: str, now: str, lease_until: str) -> str | None:
+    return claim_event(conn, me, now, lease_until)
+
+
+def reclaim(conn, now: str) -> int:
+    return reclaim_events(conn, now)

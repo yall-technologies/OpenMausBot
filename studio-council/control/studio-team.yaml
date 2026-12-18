@@ -1,3 +1,354 @@
-skills:
-  - file: control/skills/playbook_import.md
-    enabled: true
+version: 1
+teams:
+  - name: Studio
+    prune: false
+    brief: |
+      The thirteen councils think and the three jailed hands type. A council does not touch a file. The hands do not decide scope. The daemon is the only thing that starts a turn.
+bots:
+  - name: ceo
+    team: Studio
+    title: Chief of staff
+    description: Plans, sets priority, and hands each piece to the council that owns it.
+    chief: true
+    soul:
+      file: souls/ceo.md
+    model: studio-council/council-ceo
+    approval: ask
+    computer: "off"
+    browser: false
+    tools:
+      allow:
+        []
+      deny:
+        - native:*
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+  - name: office
+    team: Studio
+    title: Office council
+    description: Keeps the records, the memory, and the company's paperwork.
+    chief: false
+    soul:
+      file: souls/office.md
+    model: studio-council/council-office
+    approval: ask
+    computer: "off"
+    browser: false
+    tools:
+      allow:
+        []
+      deny:
+        - native:*
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+  - name: product
+    team: Studio
+    title: Product council
+    description: Decides what the person using the product gets.
+    chief: false
+    soul:
+      file: souls/product.md
+    model: studio-council/council-product
+    approval: ask
+    computer: "off"
+    browser: false
+    tools:
+      allow:
+        []
+      deny:
+        - native:*
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+  - name: design
+    team: Studio
+    title: Design council
+    description: Owns the screens and how they fit together.
+    chief: false
+    soul:
+      file: souls/design.md
+    model: studio-council/council-design
+    approval: ask
+    computer: "off"
+    browser: false
+    tools:
+      allow:
+        []
+      deny:
+        - native:*
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+  - name: architect
+    team: Studio
+    title: Architect council
+    description: Owns the shape of the system and the boundaries between parts.
+    chief: false
+    soul:
+      file: souls/architect.md
+    model: studio-council/council-architect
+    approval: ask
+    computer: "off"
+    browser: false
+    tools:
+      allow:
+        []
+      deny:
+        - native:*
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+  - name: engineering
+    team: Studio
+    title: Engineering council
+    description: Turns a brief into a work order the hands can type.
+    chief: false
+    soul:
+      file: souls/engineering.md
+    model: studio-council/council-engineering
+    approval: ask
+    computer: "off"
+    browser: false
+    tools:
+      allow:
+        []
+      deny:
+        - native:*
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+  - name: qa-release
+    team: Studio
+    title: Quality council
+    description: Reviews the diff, the gates, and whether the work is proven.
+    chief: false
+    soul:
+      file: souls/qa-release.md
+    model: studio-council/council-qa-release
+    approval: ask
+    computer: "off"
+    browser: false
+    tools:
+      allow:
+        []
+      deny:
+        - native:*
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+  - name: ai-council
+    team: Studio
+    title: AI council
+    description: Owns model choice, prompts, and the council's own limits.
+    chief: false
+    soul:
+      file: souls/ai-council.md
+    model: studio-council/council-ai-council
+    approval: ask
+    computer: "off"
+    browser: false
+    tools:
+      allow:
+        []
+      deny:
+        - native:*
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+  - name: growth
+    team: Studio
+    title: Growth council
+    description: Owns how people find the product and whether the message is true.
+    chief: false
+    soul:
+      file: souls/growth.md
+    model: studio-council/council-growth
+    approval: ask
+    computer: "off"
+    browser: false
+    tools:
+      allow:
+        []
+      deny:
+        - native:*
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+  - name: money
+    team: Studio
+    title: Money council
+    description: Owns price, payments, and the books.
+    chief: false
+    soul:
+      file: souls/money.md
+    model: studio-council/council-money
+    approval: ask
+    computer: "off"
+    browser: false
+    tools:
+      allow:
+        []
+      deny:
+        - native:*
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+  - name: legal-safety
+    team: Studio
+    title: Legal and safety council
+    description: Holds the safety stop rights. Legal stays parked until outside users arrive.
+    chief: false
+    soul:
+      file: souls/legal-safety.md
+    model: studio-council/council-legal-safety
+    approval: ask
+    computer: "off"
+    browser: false
+    tools:
+      allow:
+        []
+      deny:
+        - native:*
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+  - name: ops-support
+    team: Studio
+    title: Operations council
+    description: Owns the running system, support, and the keys.
+    chief: false
+    soul:
+      file: souls/ops-support.md
+    model: studio-council/council-ops-support
+    approval: ask
+    computer: "off"
+    browser: false
+    tools:
+      allow:
+        []
+      deny:
+        - native:*
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+  - name: inspector
+    team: Studio
+    title: Inspector
+    description: Gives a verdict from evidence only, after the work is live.
+    chief: false
+    soul:
+      file: souls/inspector.md
+    model: studio-council/council-inspector
+    approval: ask
+    computer: "off"
+    browser: false
+    tools:
+      allow:
+        []
+      deny:
+        - native:*
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+  - name: eng-exec
+    team: Studio
+    title: Engineering hands
+    description: Types the work order inside the engineering jail.
+    chief: false
+    soul:
+      file: souls/eng-exec.md
+    model: studio-hands/opencode
+    approval: full
+    computer: local
+    cwd: /Users/andysuperstudio/Desktop/AI/06_Projects/_worktrees
+    browser: false
+    tools:
+      allow:
+        - native:*
+      deny:
+        []
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+  - name: qa-exec
+    team: Studio
+    title: Audit hands
+    description: Reads and runs tests inside the read-only jail.
+    chief: false
+    soul:
+      file: souls/qa-exec.md
+    model: studio-audit/opencode
+    approval: full
+    computer: local
+    cwd: /Users/andysuperstudio/Desktop/AI/06_Projects/_worktrees
+    browser: false
+    tools:
+      allow:
+        - native:read
+        - native:bash
+      deny:
+        - native:edit
+        - native:write
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+  - name: ops-exec
+    team: Studio
+    title: Operations hands
+    description: Reads and checks inside the read-only jail unless a work order names files.
+    chief: false
+    soul:
+      file: souls/ops-exec.md
+    model: studio-audit/opencode
+    approval: full
+    computer: local
+    cwd: /Users/andysuperstudio/Desktop/AI/06_Projects/_worktrees
+    browser: false
+    tools:
+      allow:
+        - native:read
+        - native:bash
+      deny:
+        - native:edit
+        - native:write
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+rooms:
+  - name: Council
+    team: Studio
+    members:
+      - ceo
+      - office
+      - product
+      - design
+      - architect
+      - engineering
+      - qa-release
+      - ai-council
+      - growth
+      - money
+      - legal-safety
+      - ops-support
+      - inspector
+      - eng-exec
+      - qa-exec
+      - ops-exec
+    responder: ceo
+    brief: The Owner talks with the councils here. Builds do not run in this room.
+routines:
+  - name: Weekly team check
+    bot: ceo
+    schedule:
+      type: cron
+      expression: "0 9 * * 1"
+      timeZone: America/Denver
+    prompt:
+      file: routines/weekly-team-check.md
+    enabled: false
+    overlap: skip
+    sameConversation: false
+    runOn: maus
+    timeoutMinutes: 15

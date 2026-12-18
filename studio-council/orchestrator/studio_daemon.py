@@ -1,15 +1,19 @@
-"""Claim one event and send it once."""
+"""Claim one event and record the thread id from a single send."""
 
+from orchestrator.db.finish_event import finish_event
+from orchestrator.db.read_event import read_event
 from orchestrator.states import claim
-from orchestrator.transport import send
 
 
 def run_once(conn, me: str, now: str, lease_until: str, omb) -> str | None:
     event_id = claim(conn, me, now, lease_until)
     if not event_id:
         return None
-    row = conn.execute("SELECT id, thread_id FROM events WHERE id = ?", (event_id,)).fetchone()
-    event = {"id": row[0], "thread_id": row[1]}
-    thread_id = send(event, omb)
-    conn.execute("UPDATE events SET thread_id = ? WHERE id = ?", (thread_id, event_id))
+    event = read_event(conn, event_id)
+    if event["thread_id"]:
+        return event_id
+    thread_id = omb(event_id)
+    if not thread_id:
+        raise RuntimeError("the send did not return a thread id")
+    finish_event(conn, event_id, "done", thread_id, 0, now)
     return event_id

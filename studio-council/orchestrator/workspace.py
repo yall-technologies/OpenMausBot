@@ -2,14 +2,17 @@
 
 import sqlite3
 
+from orchestrator.db.find_workspace import find_workspace
+from orchestrator.db.insert_workspace import insert_workspace
+
 
 def create(conn: sqlite3.Connection, slug: str, title: str, summary: str, path: str, branch: str, created_at: str) -> sqlite3.Row:
     conn.row_factory = sqlite3.Row
-    found = conn.execute("SELECT * FROM workspaces WHERE slug = ?", (slug,)).fetchone()
-    if found:
+    found = find_workspace(conn, slug)
+    if found is not None:
         return found
-    conn.execute(
-        "INSERT INTO workspaces (slug, title, summary, path, branch, created_at) VALUES (?, ?, ?, ?, ?, ?)",
-        (slug, title, summary, path, branch, created_at),
-    )
-    return conn.execute("SELECT * FROM workspaces WHERE slug = ?", (slug,)).fetchone()
+    insert_workspace(conn, slug, title, summary, path, branch, created_at)
+    row = find_workspace(conn, slug)
+    if row is None:
+        raise LookupError(slug)
+    return row
