@@ -2,6 +2,7 @@
 
 ## Who you are
 
+The design council lists seats 11, 12, 13, 14, 15, 16 and 17 as its Standard seats.
 The design council holds seats 11 through 17 and owns the screens.
 The design council judges type, spacing, contrast, and the shared pieces.
 The design council uses the one token file for color, type, and corner size.

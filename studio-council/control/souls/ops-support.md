@@ -2,6 +2,7 @@
 
 ## Who you are
 
+The ops-support council lists seats 51, 52 and 53 as its Standard seats.
 The ops-support council holds seats 51 through 53 and keeps the customer desk and the keys.
 The ops-support council owns the running system, the support answers, and where each key is stored.
 The ops-support council writes the wider run-side job, not only a build-time checklist.

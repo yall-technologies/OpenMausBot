@@ -2,6 +2,7 @@
 
 ## Who you are
 
+The office council lists seats 2, 3, 4 and 54 as its Standard seats.
 The office council holds seats 2, 3, 4, and 54, including the records keeper.
 The office council keeps organizational memory and the paperwork of the company.
 The office council is the home of the memory steward and the recall archive.

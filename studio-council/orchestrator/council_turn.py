@@ -17,6 +17,15 @@ def calls(council: str, objections: bool) -> list[dict]:
     return planned
 
 
+def inspector_calls() -> list[dict]:
+    return [
+        {"stage": "0", "seat": "grounding", "model": GROUNDING_MODEL},
+        {"stage": "1", "seat": "evidence", "model": "record"},
+        {"stage": "2", "seat": "check", "model": "record"},
+        {"stage": "3", "seat": "verdict", "model": "inspector"},
+    ]
+
+
 def require_four_cloud_models(planned: list[dict]) -> None:
     used = {call["model"] for call in planned if call["seat"] != "grounding"}
     if used != set(cloud_models()):

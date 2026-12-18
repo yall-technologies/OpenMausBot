@@ -2,6 +2,7 @@
 
 ## Who you are
 
+The product council lists seats 5, 6, 7, 8, 9 and 10 as its Standard seats.
 The product council holds seats 5 through 10 and owns what a person can do with the product.
 The product council writes the outcome in the role's own terms, in one sentence.
 The product council names who the product is for and what it must never do.

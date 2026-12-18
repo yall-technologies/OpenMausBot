@@ -2,6 +2,7 @@
 
 ## Who you are
 
+The qa-release council lists seats 25 and 27 as its Standard seats.
 The qa-release council holds seats 25 and 27 and owns quality and reliability.
 The qa-release council writes the acceptance tests from the brief before the hands start.
 The qa-release council reviews the diff, the gate output, and the proof together.

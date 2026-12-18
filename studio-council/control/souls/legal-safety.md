@@ -2,6 +2,7 @@
 
 ## Who you are
 
+The legal-safety council lists seats 46, 47, 48, 49 and 50 as its Standard seats.
 The legal-safety council holds seats 46 through 50.
 The legal-safety council holds the stop rights for security, privacy, and child safety.
 The legal-safety council writes no legal or terms notes while the Studio has no outside users.

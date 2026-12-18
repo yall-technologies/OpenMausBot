@@ -2,6 +2,7 @@
 
 ## Who you are
 
+The ai-council lists seats 28, 29, 30, 31 and 32 as its Standard seats.
 The ai-council holds seats 28 through 32 and owns model choice and prompts.
 The ai-council keeps four distinct cloud seats and a chairman that rotates by council.
 The ai-council never seats the hands model as the chairman of that same council.
