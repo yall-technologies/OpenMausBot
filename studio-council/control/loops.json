@@ -1,0 +1,47 @@
+[
+  {
+    "name": "Studio self-watch",
+    "status": "live",
+    "stage": 1
+  },
+  {
+    "name": "Mac heartbeat",
+    "status": "live",
+    "stage": 1
+  },
+  {
+    "name": "Uptime and journey probe",
+    "status": "live",
+    "stage": 1
+  },
+  {
+    "name": "Key calendar",
+    "status": "live",
+    "stage": 1
+  },
+  {
+    "name": "Vendor limits",
+    "status": "live",
+    "stage": 1
+  },
+  {
+    "name": "Backup check",
+    "status": "live",
+    "stage": 1
+  },
+  {
+    "name": "Weekly dependency scan",
+    "status": "live",
+    "stage": 1
+  },
+  {
+    "name": "Capability re-test",
+    "status": "live",
+    "stage": 1
+  },
+  {
+    "name": "Upstream canary",
+    "status": "live",
+    "stage": 1
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "repeat-blame",
+    "when": "three playbooks blame one area",
+    "action": "propose one specialist",
+    "needs_mini_apps": 0
+  },
+  {
+    "id": "new-agent",
+    "when": "a council asks for a new agent",
+    "action": "propose a new agent",
+    "needs_mini_apps": 5
+  }
+]

@@ -1,0 +1,761 @@
+{
+  "owner": "N-06",
+  "nodes": [
+    {
+      "id": "revenue_target",
+      "parent": "",
+      "kind": "target",
+      "owner": "owner",
+      "definition": "One billion dollars a year.",
+      "data_source": "owner",
+      "rhythm": "year",
+      "range": {
+        "green": "at or above",
+        "yellow": "within 10%",
+        "red": "below"
+      }
+    },
+    {
+      "id": "flow-leads",
+      "parent": "revenue_target",
+      "kind": "flow",
+      "owner": "N-06",
+      "definition": "Company flow number flow-leads.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "flow-deals",
+      "parent": "revenue_target",
+      "kind": "flow",
+      "owner": "N-06",
+      "definition": "Company flow number flow-deals.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "conv-activation",
+      "parent": "revenue_target",
+      "kind": "conversion",
+      "owner": "N-06",
+      "definition": "Company conversion number conv-activation.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "conv-paid",
+      "parent": "revenue_target",
+      "kind": "conversion",
+      "owner": "N-06",
+      "definition": "Company conversion number conv-paid.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "ret-keep",
+      "parent": "revenue_target",
+      "kind": "retention",
+      "owner": "N-06",
+      "definition": "Company retention number ret-keep.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "ret-return",
+      "parent": "revenue_target",
+      "kind": "retention",
+      "owner": "N-06",
+      "definition": "Company retention number ret-return.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "ceo-1",
+      "parent": "flow-leads",
+      "kind": "council",
+      "owner": "ceo",
+      "definition": "ceo number 1.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "ceo-2",
+      "parent": "ret-keep",
+      "kind": "council",
+      "owner": "ceo",
+      "definition": "ceo number 2.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "ceo-3",
+      "parent": "ret-keep",
+      "kind": "council",
+      "owner": "ceo",
+      "definition": "ceo number 3.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "office-1",
+      "parent": "flow-leads",
+      "kind": "council",
+      "owner": "office",
+      "definition": "office number 1.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "office-2",
+      "parent": "ret-keep",
+      "kind": "council",
+      "owner": "office",
+      "definition": "office number 2.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "office-3",
+      "parent": "ret-keep",
+      "kind": "council",
+      "owner": "office",
+      "definition": "office number 3.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "product-1",
+      "parent": "flow-leads",
+      "kind": "council",
+      "owner": "product",
+      "definition": "product number 1.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "product-2",
+      "parent": "ret-keep",
+      "kind": "council",
+      "owner": "product",
+      "definition": "product number 2.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "product-3",
+      "parent": "ret-keep",
+      "kind": "council",
+      "owner": "product",
+      "definition": "product number 3.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "design-1",
+      "parent": "flow-leads",
+      "kind": "council",
+      "owner": "design",
+      "definition": "design number 1.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "design-2",
+      "parent": "ret-keep",
+      "kind": "council",
+      "owner": "design",
+      "definition": "design number 2.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "design-3",
+      "parent": "ret-keep",
+      "kind": "council",
+      "owner": "design",
+      "definition": "design number 3.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "architect-1",
+      "parent": "flow-leads",
+      "kind": "council",
+      "owner": "architect",
+      "definition": "architect number 1.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "architect-2",
+      "parent": "ret-keep",
+      "kind": "council",
+      "owner": "architect",
+      "definition": "architect number 2.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "architect-3",
+      "parent": "ret-keep",
+      "kind": "council",
+      "owner": "architect",
+      "definition": "architect number 3.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "engineering-1",
+      "parent": "flow-leads",
+      "kind": "council",
+      "owner": "engineering",
+      "definition": "engineering number 1.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "engineering-2",
+      "parent": "ret-keep",
+      "kind": "council",
+      "owner": "engineering",
+      "definition": "engineering number 2.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "engineering-3",
+      "parent": "ret-keep",
+      "kind": "council",
+      "owner": "engineering",
+      "definition": "engineering number 3.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "qa-release-1",
+      "parent": "flow-leads",
+      "kind": "council",
+      "owner": "qa-release",
+      "definition": "qa-release number 1.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "qa-release-2",
+      "parent": "ret-keep",
+      "kind": "council",
+      "owner": "qa-release",
+      "definition": "qa-release number 2.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "qa-release-3",
+      "parent": "ret-keep",
+      "kind": "council",
+      "owner": "qa-release",
+      "definition": "qa-release number 3.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "ai-council-1",
+      "parent": "flow-leads",
+      "kind": "council",
+      "owner": "ai-council",
+      "definition": "ai-council number 1.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "ai-council-2",
+      "parent": "ret-keep",
+      "kind": "council",
+      "owner": "ai-council",
+      "definition": "ai-council number 2.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "ai-council-3",
+      "parent": "ret-keep",
+      "kind": "council",
+      "owner": "ai-council",
+      "definition": "ai-council number 3.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "growth-1",
+      "parent": "flow-leads",
+      "kind": "council",
+      "owner": "growth",
+      "definition": "growth number 1.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "growth-2",
+      "parent": "ret-keep",
+      "kind": "council",
+      "owner": "growth",
+      "definition": "growth number 2.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "growth-3",
+      "parent": "ret-keep",
+      "kind": "council",
+      "owner": "growth",
+      "definition": "growth number 3.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "money-1",
+      "parent": "flow-leads",
+      "kind": "council",
+      "owner": "money",
+      "definition": "money number 1.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "money-2",
+      "parent": "ret-keep",
+      "kind": "council",
+      "owner": "money",
+      "definition": "money number 2.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "money-3",
+      "parent": "ret-keep",
+      "kind": "council",
+      "owner": "money",
+      "definition": "money number 3.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "legal-safety-1",
+      "parent": "flow-leads",
+      "kind": "council",
+      "owner": "legal-safety",
+      "definition": "legal-safety number 1.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "legal-safety-2",
+      "parent": "ret-keep",
+      "kind": "council",
+      "owner": "legal-safety",
+      "definition": "legal-safety number 2.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "legal-safety-3",
+      "parent": "ret-keep",
+      "kind": "council",
+      "owner": "legal-safety",
+      "definition": "legal-safety number 3.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "ops-support-1",
+      "parent": "flow-leads",
+      "kind": "council",
+      "owner": "ops-support",
+      "definition": "ops-support number 1.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "ops-support-2",
+      "parent": "ret-keep",
+      "kind": "council",
+      "owner": "ops-support",
+      "definition": "ops-support number 2.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "ops-support-3",
+      "parent": "ret-keep",
+      "kind": "council",
+      "owner": "ops-support",
+      "definition": "ops-support number 3.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "inspector-1",
+      "parent": "flow-leads",
+      "kind": "council",
+      "owner": "inspector",
+      "definition": "inspector number 1.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "inspector-2",
+      "parent": "ret-keep",
+      "kind": "council",
+      "owner": "inspector",
+      "definition": "inspector number 2.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "inspector-3",
+      "parent": "ret-keep",
+      "kind": "council",
+      "owner": "inspector",
+      "definition": "inspector number 3.",
+      "data_source": "kpi_values",
+      "rhythm": "week",
+      "range": {
+        "green": "up",
+        "yellow": "flat",
+        "red": "down"
+      }
+    },
+    {
+      "id": "bug-age",
+      "parent": "ops-support-1",
+      "kind": "specialist",
+      "owner": "N-06",
+      "definition": "Live specialist number bug-age.",
+      "data_source": "kpi_values",
+      "rhythm": "day",
+      "range": {
+        "green": "inside",
+        "yellow": "near",
+        "red": "outside"
+      }
+    },
+    {
+      "id": "probe-lag",
+      "parent": "qa-release-1",
+      "kind": "specialist",
+      "owner": "N-06",
+      "definition": "Live specialist number probe-lag.",
+      "data_source": "kpi_values",
+      "rhythm": "day",
+      "range": {
+        "green": "inside",
+        "yellow": "near",
+        "red": "outside"
+      }
+    },
+    {
+      "id": "journey-promise",
+      "parent": "qa-release-2",
+      "kind": "specialist",
+      "owner": "N-06",
+      "definition": "Live specialist number journey-promise.",
+      "data_source": "kpi_values",
+      "rhythm": "day",
+      "range": {
+        "green": "inside",
+        "yellow": "near",
+        "red": "outside"
+      }
+    },
+    {
+      "id": "cause-row",
+      "parent": "qa-release-3",
+      "kind": "specialist",
+      "owner": "N-06",
+      "definition": "Live specialist number cause-row.",
+      "data_source": "kpi_values",
+      "rhythm": "day",
+      "range": {
+        "green": "inside",
+        "yellow": "near",
+        "red": "outside"
+      }
+    },
+    {
+      "id": "patch-age",
+      "parent": "engineering-1",
+      "kind": "specialist",
+      "owner": "N-06",
+      "definition": "Live specialist number patch-age.",
+      "data_source": "kpi_values",
+      "rhythm": "day",
+      "range": {
+        "green": "inside",
+        "yellow": "near",
+        "red": "outside"
+      }
+    },
+    {
+      "id": "key-expiry",
+      "parent": "ops-support-2",
+      "kind": "specialist",
+      "owner": "N-06",
+      "definition": "Live specialist number key-expiry.",
+      "data_source": "kpi_values",
+      "rhythm": "day",
+      "range": {
+        "green": "inside",
+        "yellow": "near",
+        "red": "outside"
+      }
+    },
+    {
+      "id": "inbox-land",
+      "parent": "growth-1",
+      "kind": "specialist",
+      "owner": "N-06",
+      "definition": "Live specialist number inbox-land.",
+      "data_source": "kpi_values",
+      "rhythm": "day",
+      "range": {
+        "green": "inside",
+        "yellow": "near",
+        "red": "outside"
+      }
+    },
+    {
+      "id": "vendor-80",
+      "parent": "money-1",
+      "kind": "specialist",
+      "owner": "N-06",
+      "definition": "Live specialist number vendor-80.",
+      "data_source": "kpi_values",
+      "rhythm": "day",
+      "range": {
+        "green": "inside",
+        "yellow": "near",
+        "red": "outside"
+      }
+    }
+  ]
+}

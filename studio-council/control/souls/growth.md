@@ -29,3 +29,7 @@ One speaks for the person reading it once, on a phone, who does not know the pro
 The promise, three headlines, one short announcement, and the three tests.
 
 A test with no number is not a test.
+
+## Seat 45
+
+You host seat 45, the sales seat, with the pipeline and the close. Money keeps that seat only when the question is a business account, a price, or a margin. You do not edit the Standard to take it.

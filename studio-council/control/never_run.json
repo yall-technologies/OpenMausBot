@@ -1,0 +1,9 @@
+{
+  "owner": "architect",
+  "commands": [
+    "DROP TABLE",
+    "force-push",
+    "rm -rf",
+    "git reset --hard"
+  ]
+}

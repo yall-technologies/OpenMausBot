@@ -1,0 +1,5 @@
+COMMAND: load principle P-01 focus areas
+START: 2026-12-18T12:24:33Z
+REASON: the 43 focus-area names from principle P-01 are not in this checkout, so they were not invented.
+EXIT:1
+END: 2026-12-18T12:24:33Z

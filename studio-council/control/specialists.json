@@ -1,8 +1,2071 @@
 {
   "required_artifacts": {
-    "architect": ["ai_boundary", "threat_model"],
-    "ops-support": ["data_map"],
-    "product": ["alternatives", "launch"],
-    "money": ["billing", "unit_cost"]
-  }
+    "architect": [
+      "ai_boundary",
+      "threat_model"
+    ],
+    "ops-support": [
+      "data_map"
+    ],
+    "product": [
+      "alternatives",
+      "launch"
+    ],
+    "money": [
+      "billing",
+      "unit_cost"
+    ]
+  },
+  "rows": [
+    {
+      "id": "S-01",
+      "name": "Decision log",
+      "council": "ceo",
+      "triggers": [
+        "decision",
+        "ledger"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Decision log checks the ceo job before it signs."
+    },
+    {
+      "id": "S-02",
+      "name": "Owner card",
+      "council": "ceo",
+      "triggers": [
+        "owner card"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Owner card checks the ceo job before it signs."
+    },
+    {
+      "id": "S-03",
+      "name": "Priority call",
+      "council": "ceo",
+      "triggers": [
+        "priority"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Priority call checks the ceo job before it signs."
+    },
+    {
+      "id": "S-04",
+      "name": "Daily report",
+      "council": "ceo",
+      "triggers": [
+        "daily report"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Daily report checks the ceo job before it signs."
+    },
+    {
+      "id": "S-05",
+      "name": "Scope cut",
+      "council": "ceo",
+      "triggers": [
+        "scope cut"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Scope cut checks the ceo job before it signs."
+    },
+    {
+      "id": "S-06",
+      "name": "Plan B call",
+      "council": "ceo",
+      "triggers": [
+        "plan b"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Plan B call checks the ceo job before it signs."
+    },
+    {
+      "id": "S-07",
+      "name": "Stage gate",
+      "council": "ceo",
+      "triggers": [
+        "stage gate"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Stage gate checks the ceo job before it signs."
+    },
+    {
+      "id": "S-08",
+      "name": "Calendar",
+      "council": "office",
+      "triggers": [
+        "calendar"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Calendar checks the office job before it signs."
+    },
+    {
+      "id": "S-09",
+      "name": "Inbox desk",
+      "council": "office",
+      "triggers": [
+        "inbox"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Inbox desk checks the office job before it signs."
+    },
+    {
+      "id": "S-10",
+      "name": "Handoff note",
+      "council": "office",
+      "triggers": [
+        "handoff"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Handoff note checks the office job before it signs."
+    },
+    {
+      "id": "S-11",
+      "name": "Status answer",
+      "council": "office",
+      "triggers": [
+        "status?"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Status answer checks the office job before it signs."
+    },
+    {
+      "id": "S-12",
+      "name": "Family list",
+      "council": "office",
+      "triggers": [
+        "family list"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Family list checks the office job before it signs."
+    },
+    {
+      "id": "S-13",
+      "name": "Session close",
+      "council": "office",
+      "triggers": [
+        "session close"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Session close checks the office job before it signs."
+    },
+    {
+      "id": "S-14",
+      "name": "Commitment watch",
+      "council": "office",
+      "triggers": [
+        "commitment"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Commitment watch checks the office job before it signs."
+    },
+    {
+      "id": "S-15",
+      "name": "Jobs to be done",
+      "council": "product",
+      "triggers": [
+        "jobs"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Jobs to be done checks the product job before it signs."
+    },
+    {
+      "id": "S-16",
+      "name": "Bet card",
+      "council": "product",
+      "triggers": [
+        "bet"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Bet card checks the product job before it signs."
+    },
+    {
+      "id": "S-17",
+      "name": "Voice themes",
+      "council": "product",
+      "triggers": [
+        "themes"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Voice themes checks the product job before it signs."
+    },
+    {
+      "id": "S-18",
+      "name": "Experiment plan",
+      "council": "product",
+      "triggers": [
+        "experiment"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Experiment plan checks the product job before it signs."
+    },
+    {
+      "id": "S-19",
+      "name": "Ask step",
+      "council": "product",
+      "triggers": [
+        "ask step"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Ask step checks the product job before it signs."
+    },
+    {
+      "id": "S-20",
+      "name": "Map step",
+      "council": "product",
+      "triggers": [
+        "map step"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Map step checks the product job before it signs."
+    },
+    {
+      "id": "S-21",
+      "name": "Idea index",
+      "council": "product",
+      "triggers": [
+        "idea index"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Idea index checks the product job before it signs."
+    },
+    {
+      "id": "S-22",
+      "name": "Screen hierarchy",
+      "council": "design",
+      "triggers": [
+        "hierarchy"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Screen hierarchy checks the design job before it signs."
+    },
+    {
+      "id": "S-23",
+      "name": "Empty state",
+      "council": "design",
+      "triggers": [
+        "empty state"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Empty state checks the design job before it signs."
+    },
+    {
+      "id": "S-24",
+      "name": "Type scale",
+      "council": "design",
+      "triggers": [
+        "type scale"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Type scale checks the design job before it signs."
+    },
+    {
+      "id": "S-25",
+      "name": "Contrast",
+      "council": "design",
+      "triggers": [
+        "contrast"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Contrast checks the design job before it signs."
+    },
+    {
+      "id": "S-26",
+      "name": "Motion",
+      "council": "design",
+      "triggers": [
+        "motion"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Motion checks the design job before it signs."
+    },
+    {
+      "id": "S-27",
+      "name": "Component",
+      "council": "design",
+      "triggers": [
+        "component"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Component checks the design job before it signs."
+    },
+    {
+      "id": "S-28",
+      "name": "Visual audit",
+      "council": "design",
+      "triggers": [
+        "visual audit"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Visual audit checks the design job before it signs."
+    },
+    {
+      "id": "S-29",
+      "name": "Boundaries",
+      "council": "architect",
+      "triggers": [
+        "boundary"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Boundaries checks the architect job before it signs."
+    },
+    {
+      "id": "S-30",
+      "name": "Threats",
+      "council": "architect",
+      "triggers": [
+        "threat"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Threats checks the architect job before it signs."
+    },
+    {
+      "id": "S-31",
+      "name": "Data ownership",
+      "council": "architect",
+      "triggers": [
+        "ownership"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Data ownership checks the architect job before it signs."
+    },
+    {
+      "id": "S-32",
+      "name": "Never-run list",
+      "council": "architect",
+      "triggers": [
+        "never-run"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Never-run list checks the architect job before it signs."
+    },
+    {
+      "id": "S-33",
+      "name": "Reuse first",
+      "council": "architect",
+      "triggers": [
+        "reuse"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Reuse first checks the architect job before it signs."
+    },
+    {
+      "id": "S-34",
+      "name": "Interfaces",
+      "council": "architect",
+      "triggers": [
+        "interface"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Interfaces checks the architect job before it signs."
+    },
+    {
+      "id": "S-35",
+      "name": "Capacity plan",
+      "council": "architect",
+      "triggers": [
+        "capacity"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Capacity plan checks the architect job before it signs."
+    },
+    {
+      "id": "S-36",
+      "name": "Migrations",
+      "council": "engineering",
+      "triggers": [
+        "migration"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Migrations checks the engineering job before it signs."
+    },
+    {
+      "id": "S-37",
+      "name": "API contracts",
+      "council": "engineering",
+      "triggers": [
+        "api contract"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "API contracts checks the engineering job before it signs."
+    },
+    {
+      "id": "S-38",
+      "name": "Error paths",
+      "council": "engineering",
+      "triggers": [
+        "error path"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Error paths checks the engineering job before it signs."
+    },
+    {
+      "id": "S-39",
+      "name": "Test commands",
+      "council": "engineering",
+      "triggers": [
+        "pytest"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Test commands checks the engineering job before it signs."
+    },
+    {
+      "id": "S-40",
+      "name": "Line limits",
+      "council": "engineering",
+      "triggers": [
+        "300 lines"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Line limits checks the engineering job before it signs."
+    },
+    {
+      "id": "S-41",
+      "name": "Work orders",
+      "council": "engineering",
+      "triggers": [
+        "work order"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Work orders checks the engineering job before it signs."
+    },
+    {
+      "id": "S-42",
+      "name": "Dependency pins",
+      "council": "engineering",
+      "triggers": [
+        "pin"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Dependency pins checks the engineering job before it signs."
+    },
+    {
+      "id": "S-43",
+      "name": "Acceptance",
+      "council": "qa-release",
+      "triggers": [
+        "acceptance"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Acceptance checks the qa-release job before it signs."
+    },
+    {
+      "id": "S-44",
+      "name": "Regression",
+      "council": "qa-release",
+      "triggers": [
+        "regression"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Regression checks the qa-release job before it signs."
+    },
+    {
+      "id": "S-45",
+      "name": "Release note",
+      "council": "qa-release",
+      "triggers": [
+        "release note"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Release note checks the qa-release job before it signs."
+    },
+    {
+      "id": "S-46",
+      "name": "Probe",
+      "council": "qa-release",
+      "triggers": [
+        "probe"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Probe checks the qa-release job before it signs."
+    },
+    {
+      "id": "S-47",
+      "name": "Promise figure",
+      "council": "qa-release",
+      "triggers": [
+        "promise"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Promise figure checks the qa-release job before it signs."
+    },
+    {
+      "id": "S-48",
+      "name": "Mutation",
+      "council": "qa-release",
+      "triggers": [
+        "mutation"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Mutation checks the qa-release job before it signs."
+    },
+    {
+      "id": "S-49",
+      "name": "Preview gate",
+      "council": "qa-release",
+      "triggers": [
+        "preview"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Preview gate checks the qa-release job before it signs."
+    },
+    {
+      "id": "S-50",
+      "name": "Prompt shape",
+      "council": "ai-council",
+      "triggers": [
+        "prompt"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Prompt shape checks the ai-council job before it signs."
+    },
+    {
+      "id": "S-51",
+      "name": "Model route",
+      "council": "ai-council",
+      "triggers": [
+        "model route"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Model route checks the ai-council job before it signs."
+    },
+    {
+      "id": "S-52",
+      "name": "Eval set",
+      "council": "ai-council",
+      "triggers": [
+        "eval"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Eval set checks the ai-council job before it signs."
+    },
+    {
+      "id": "S-53",
+      "name": "Shadow run",
+      "council": "ai-council",
+      "triggers": [
+        "shadow"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Shadow run checks the ai-council job before it signs."
+    },
+    {
+      "id": "S-54",
+      "name": "Seat models",
+      "council": "ai-council",
+      "triggers": [
+        "seat"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Seat models checks the ai-council job before it signs."
+    },
+    {
+      "id": "S-55",
+      "name": "Context window",
+      "council": "ai-council",
+      "triggers": [
+        "context window"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Context window checks the ai-council job before it signs."
+    },
+    {
+      "id": "S-56",
+      "name": "Refusal rule",
+      "council": "ai-council",
+      "triggers": [
+        "refusal"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Refusal rule checks the ai-council job before it signs."
+    },
+    {
+      "id": "S-57",
+      "name": "First ten",
+      "council": "growth",
+      "triggers": [
+        "first ten"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "First ten checks the growth job before it signs."
+    },
+    {
+      "id": "S-58",
+      "name": "Activation",
+      "council": "growth",
+      "triggers": [
+        "activation"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Activation checks the growth job before it signs."
+    },
+    {
+      "id": "S-59",
+      "name": "Channel test",
+      "council": "growth",
+      "triggers": [
+        "channel"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Channel test checks the growth job before it signs."
+    },
+    {
+      "id": "S-60",
+      "name": "Claim source",
+      "council": "growth",
+      "triggers": [
+        "claim source"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Claim source checks the growth job before it signs."
+    },
+    {
+      "id": "S-61",
+      "name": "Email seed",
+      "council": "growth",
+      "triggers": [
+        "seed inbox"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Email seed checks the growth job before it signs."
+    },
+    {
+      "id": "S-62",
+      "name": "Follow-up date",
+      "council": "growth",
+      "triggers": [
+        "follow-up"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Follow-up date checks the growth job before it signs."
+    },
+    {
+      "id": "S-63",
+      "name": "Offer bet",
+      "council": "growth",
+      "triggers": [
+        "offer bet"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Offer bet checks the growth job before it signs."
+    },
+    {
+      "id": "S-64",
+      "name": "Payments desk",
+      "council": "money",
+      "triggers": [
+        "payments",
+        "charge"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Payments desk checks the money job before it signs."
+    },
+    {
+      "id": "S-65",
+      "name": "Margin",
+      "council": "money",
+      "triggers": [
+        "margin"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Margin checks the money job before it signs."
+    },
+    {
+      "id": "S-66",
+      "name": "Runway",
+      "council": "money",
+      "triggers": [
+        "runway"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Runway checks the money job before it signs."
+    },
+    {
+      "id": "S-67",
+      "name": "Bills",
+      "council": "money",
+      "triggers": [
+        "bill"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Bills checks the money job before it signs."
+    },
+    {
+      "id": "S-68",
+      "name": "Books close",
+      "council": "money",
+      "triggers": [
+        "books"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Books close checks the money job before it signs."
+    },
+    {
+      "id": "S-69",
+      "name": "Unit cost",
+      "council": "money",
+      "triggers": [
+        "unit cost"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Unit cost checks the money job before it signs."
+    },
+    {
+      "id": "S-70",
+      "name": "Invoices",
+      "council": "money",
+      "triggers": [
+        "invoice"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Invoices checks the money job before it signs."
+    },
+    {
+      "id": "S-71",
+      "name": "Cash received",
+      "council": "money",
+      "triggers": [
+        "cash"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Cash received checks the money job before it signs."
+    },
+    {
+      "id": "S-72",
+      "name": "Privacy export",
+      "council": "legal-safety",
+      "triggers": [
+        "privacy"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Privacy export checks the legal-safety job before it signs."
+    },
+    {
+      "id": "S-73",
+      "name": "Notice steps",
+      "council": "legal-safety",
+      "triggers": [
+        "notice"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Notice steps checks the legal-safety job before it signs."
+    },
+    {
+      "id": "S-74",
+      "name": "Written policy",
+      "council": "legal-safety",
+      "triggers": [
+        "policy"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Written policy checks the legal-safety job before it signs."
+    },
+    {
+      "id": "S-75",
+      "name": "Appeal path",
+      "council": "legal-safety",
+      "triggers": [
+        "appeal"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Appeal path checks the legal-safety job before it signs."
+    },
+    {
+      "id": "S-76",
+      "name": "Breach drill",
+      "council": "legal-safety",
+      "triggers": [
+        "breach"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Breach drill checks the legal-safety job before it signs."
+    },
+    {
+      "id": "S-77",
+      "name": "Terms",
+      "council": "legal-safety",
+      "triggers": [
+        "terms"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Terms checks the legal-safety job before it signs."
+    },
+    {
+      "id": "S-78",
+      "name": "Consent",
+      "council": "legal-safety",
+      "triggers": [
+        "consent"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Consent checks the legal-safety job before it signs."
+    },
+    {
+      "id": "S-79",
+      "name": "Key calendar",
+      "council": "ops-support",
+      "triggers": [
+        "key calendar"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Key calendar checks the ops-support job before it signs."
+    },
+    {
+      "id": "S-80",
+      "name": "Incident row",
+      "council": "ops-support",
+      "triggers": [
+        "incident"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Incident row checks the ops-support job before it signs."
+    },
+    {
+      "id": "S-81",
+      "name": "Backup restore",
+      "council": "ops-support",
+      "triggers": [
+        "backup"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Backup restore checks the ops-support job before it signs."
+    },
+    {
+      "id": "S-82",
+      "name": "Help article",
+      "council": "ops-support",
+      "triggers": [
+        "help article"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Help article checks the ops-support job before it signs."
+    },
+    {
+      "id": "S-83",
+      "name": "Onboarding",
+      "council": "ops-support",
+      "triggers": [
+        "onboarding"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Onboarding checks the ops-support job before it signs."
+    },
+    {
+      "id": "S-84",
+      "name": "Support queue",
+      "council": "ops-support",
+      "triggers": [
+        "queue"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Support queue checks the ops-support job before it signs."
+    },
+    {
+      "id": "S-85",
+      "name": "Vendor limit",
+      "council": "ops-support",
+      "triggers": [
+        "vendor"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Vendor limit checks the ops-support job before it signs."
+    },
+    {
+      "id": "S-86",
+      "name": "Sample",
+      "council": "inspector",
+      "triggers": [
+        "sample"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Sample checks the inspector job before it signs."
+    },
+    {
+      "id": "S-87",
+      "name": "Audit step",
+      "council": "inspector",
+      "triggers": [
+        "audit"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Audit step checks the inspector job before it signs."
+    },
+    {
+      "id": "S-88",
+      "name": "Step eleven",
+      "council": "inspector",
+      "triggers": [
+        "step 11"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Step eleven checks the inspector job before it signs."
+    },
+    {
+      "id": "S-89",
+      "name": "Locked tests",
+      "council": "inspector",
+      "triggers": [
+        "locked test"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Locked tests checks the inspector job before it signs."
+    },
+    {
+      "id": "S-90",
+      "name": "Evidence pack",
+      "council": "inspector",
+      "triggers": [
+        "evidence"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Evidence pack checks the inspector job before it signs."
+    },
+    {
+      "id": "S-91",
+      "name": "Verdict",
+      "council": "inspector",
+      "triggers": [
+        "verdict"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Verdict checks the inspector job before it signs."
+    },
+    {
+      "id": "S-92",
+      "name": "Report page",
+      "council": "inspector",
+      "triggers": [
+        "report page"
+      ],
+      "stage": 1,
+      "status": "later",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Report page checks the inspector job before it signs."
+    },
+    {
+      "id": "N-01",
+      "name": "Bug triage",
+      "council": "ops-support",
+      "triggers": [
+        "bug",
+        "report"
+      ],
+      "stage": 1,
+      "status": "live",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [
+        "bug-age"
+      ],
+      "elite": "Bug triage does the ops-support check before it signs."
+    },
+    {
+      "id": "N-02",
+      "name": "Outages",
+      "council": "qa-release",
+      "triggers": [
+        "outage"
+      ],
+      "stage": 1,
+      "status": "live",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [
+        "probe-lag"
+      ],
+      "elite": "Outages does the qa-release check before it signs."
+    },
+    {
+      "id": "N-03",
+      "name": "Watching live",
+      "council": "qa-release",
+      "triggers": [
+        "journey"
+      ],
+      "stage": 1,
+      "status": "live",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [
+        "journey-promise"
+      ],
+      "elite": "Watching live does the qa-release check before it signs."
+    },
+    {
+      "id": "N-04",
+      "name": "Write-ups",
+      "council": "qa-release",
+      "triggers": [
+        "write-up"
+      ],
+      "stage": 1,
+      "status": "live",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [
+        "cause-row"
+      ],
+      "elite": "Write-ups does the qa-release check before it signs."
+    },
+    {
+      "id": "N-05",
+      "name": "Voice of the customer",
+      "council": "product",
+      "triggers": [
+        "feedback"
+      ],
+      "stage": 2,
+      "status": "later",
+      "form": "full",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Voice of the customer does the product check before it signs."
+    },
+    {
+      "id": "N-06",
+      "name": "Metric definitions",
+      "council": "product",
+      "triggers": [
+        "metric"
+      ],
+      "stage": 2,
+      "status": "later",
+      "form": "full",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Metric definitions does the product check before it signs."
+    },
+    {
+      "id": "N-07",
+      "name": "Dependency upkeep",
+      "council": "engineering",
+      "triggers": [
+        "dependency",
+        "weakness"
+      ],
+      "stage": 1,
+      "status": "live",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [
+        "patch-age"
+      ],
+      "elite": "Dependency upkeep does the engineering check before it signs."
+    },
+    {
+      "id": "N-08",
+      "name": "Continuity drills",
+      "council": "ops-support",
+      "triggers": [
+        "restore"
+      ],
+      "stage": 2,
+      "status": "later",
+      "form": "full",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Continuity drills does the ops-support check before it signs."
+    },
+    {
+      "id": "N-09",
+      "name": "Attack detection",
+      "council": "legal-safety",
+      "triggers": [
+        "sign-in burst"
+      ],
+      "stage": 2,
+      "status": "later",
+      "form": "full",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Attack detection does the legal-safety check before it signs."
+    },
+    {
+      "id": "N-10",
+      "name": "Keys and access",
+      "council": "ops-support",
+      "triggers": [
+        "key"
+      ],
+      "stage": 1,
+      "status": "live",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [
+        "key-expiry"
+      ],
+      "elite": "Keys and access does the ops-support check before it signs."
+    },
+    {
+      "id": "N-11",
+      "name": "Privacy requests",
+      "council": "legal-safety",
+      "triggers": [
+        "export",
+        "delete request"
+      ],
+      "stage": 2,
+      "status": "later",
+      "form": "full",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Privacy requests does the legal-safety check before it signs."
+    },
+    {
+      "id": "N-12",
+      "name": "Public voice",
+      "council": "growth",
+      "triggers": [
+        "review"
+      ],
+      "stage": 2,
+      "status": "later",
+      "form": "full",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Public voice does the growth check before it signs."
+    },
+    {
+      "id": "N-13",
+      "name": "Moderation",
+      "council": "legal-safety",
+      "triggers": [
+        "moderation"
+      ],
+      "stage": 3,
+      "status": "armed",
+      "form": "full",
+      "arm": "first_outside_signup",
+      "armed_state": "armed",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Moderation does the legal-safety check before it signs."
+    },
+    {
+      "id": "N-14",
+      "name": "Copyright takedowns",
+      "council": "legal-safety",
+      "triggers": [
+        "takedown"
+      ],
+      "stage": 3,
+      "status": "armed",
+      "form": "full",
+      "arm": "first_outside_signup",
+      "armed_state": "armed",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Copyright takedowns does the legal-safety check before it signs."
+    },
+    {
+      "id": "N-15",
+      "name": "Email delivery",
+      "council": "growth",
+      "triggers": [
+        "email",
+        "dns"
+      ],
+      "stage": 1,
+      "status": "live",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [
+        "inbox-land"
+      ],
+      "elite": "Email delivery does the growth check before it signs."
+    },
+    {
+      "id": "N-16",
+      "name": "Paid ads",
+      "council": "growth",
+      "triggers": [
+        "campaign"
+      ],
+      "stage": 2,
+      "status": "later",
+      "form": "full",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Paid ads does the growth check before it signs."
+    },
+    {
+      "id": "N-17",
+      "name": "Pricing and offers",
+      "council": "money",
+      "triggers": [
+        "price",
+        "offer"
+      ],
+      "stage": 2,
+      "status": "later",
+      "form": "full",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [
+        "growth"
+      ],
+      "metrics": [],
+      "elite": "Pricing and offers does the money check before it signs."
+    },
+    {
+      "id": "N-18",
+      "name": "Bills and capacity",
+      "council": "money",
+      "triggers": [
+        "vendor limit"
+      ],
+      "stage": 1,
+      "status": "live",
+      "form": "thin",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [
+        "vendor-80"
+      ],
+      "elite": "Bills and capacity does the money check before it signs."
+    },
+    {
+      "id": "N-19",
+      "name": "Pipeline and follow-up",
+      "council": "growth",
+      "triggers": [
+        "lead"
+      ],
+      "stage": 2,
+      "status": "later",
+      "form": "full",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": 45,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Pipeline and follow-up does the growth check before it signs."
+    },
+    {
+      "id": "N-20",
+      "name": "Demos and closing",
+      "council": "growth",
+      "triggers": [
+        "demo"
+      ],
+      "stage": 3,
+      "status": "later",
+      "form": "full",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": 45,
+      "ripple": [
+        "money"
+      ],
+      "metrics": [],
+      "elite": "Demos and closing does the growth check before it signs."
+    },
+    {
+      "id": "N-21",
+      "name": "Onboarding and renewals",
+      "council": "ops-support",
+      "triggers": [
+        "renewal"
+      ],
+      "stage": 2,
+      "status": "later",
+      "form": "full",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Onboarding and renewals does the ops-support check before it signs."
+    },
+    {
+      "id": "N-22",
+      "name": "Help pages and release notes",
+      "council": "ops-support",
+      "triggers": [
+        "help"
+      ],
+      "stage": 3,
+      "status": "armed",
+      "form": "full",
+      "arm": "first_outside_signup",
+      "armed_state": "armed",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Help pages and release notes does the ops-support check before it signs."
+    },
+    {
+      "id": "N-23",
+      "name": "Support desk",
+      "council": "ops-support",
+      "triggers": [
+        "support"
+      ],
+      "stage": 2,
+      "status": "later",
+      "form": "full",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Support desk does the ops-support check before it signs."
+    },
+    {
+      "id": "N-24",
+      "name": "Payment recovery",
+      "council": "money",
+      "triggers": [
+        "refund"
+      ],
+      "stage": 3,
+      "status": "later",
+      "form": "full",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Payment recovery does the money check before it signs."
+    },
+    {
+      "id": "N-25",
+      "name": "Books and runway",
+      "council": "money",
+      "triggers": [
+        "runway close"
+      ],
+      "stage": 2,
+      "status": "later",
+      "form": "full",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Books and runway does the money check before it signs."
+    },
+    {
+      "id": "N-26",
+      "name": "Developer platform",
+      "council": "growth",
+      "triggers": [
+        "docs sample"
+      ],
+      "stage": 2,
+      "status": "later",
+      "form": "full",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "Developer platform does the growth check before it signs."
+    },
+    {
+      "id": "N-27",
+      "name": "App and partner review",
+      "council": "qa-release",
+      "triggers": [
+        "submission"
+      ],
+      "stage": 2,
+      "status": "later",
+      "form": "full",
+      "arm": "",
+      "armed_state": "",
+      "lead_seat": null,
+      "ripple": [],
+      "metrics": [],
+      "elite": "App and partner review does the qa-release check before it signs."
+    }
+  ]
 }

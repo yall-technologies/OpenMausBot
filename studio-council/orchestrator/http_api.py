@@ -27,6 +27,7 @@ from orchestrator.memory_store import put as remember_row
 from orchestrator.serve_plans import simulate
 from orchestrator.serve_pushback import gate_locked, preference, record_objection, record_override, record_reply
 from orchestrator.serve_wave5 import dispatch as wave5
+from orchestrator.serve_wave6 import dispatch as wave6
 from orchestrator.status import office_status
 from orchestrator.team_file import load as load_team
 
@@ -50,6 +51,9 @@ MIGRATIONS = (
     "0034_plan_scenarios.sql",
     "0035_promises.sql",
     "0036_ripple_links.sql",
+    "0037_handoffs.sql",
+    "0038_principles.sql",
+    "0039_replans.sql",
 )
 MAX_BODY = 1_000_000
 
@@ -150,6 +154,9 @@ class StudioHandler(BaseHTTPRequestHandler):
     def _post(self, path: str, payload: dict) -> tuple[int, dict]:
         app = self.server.app
         routed = wave5(path, payload, app)
+        if routed is not None:
+            return routed
+        routed = wave6(path, payload, app)
         if routed is not None:
             return routed
         if path == "/v1/briefs":

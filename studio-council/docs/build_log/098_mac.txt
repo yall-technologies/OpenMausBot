@@ -1,0 +1,5 @@
+COMMAND: load every Part G row
+START: 2026-12-18T12:24:33Z
+REASON: ARCHIVE_LATER.json / the full Part G list is not in this checkout. The parked rows named in STUDIO_PRD B40.4 are in archive.json.
+EXIT:1
+END: 2026-12-18T12:24:33Z
