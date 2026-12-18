@@ -1,50 +1,58 @@
-"""Four cloud seats, each with its own API key. One shared key is not a seat key."""
+"""Four cloud models, each with its own API key. The chairman is not the same model for every bot."""
 
-SEATS = {
-    "A": "deepseek-v4.1-flash",
-    "B": "glm-5.4",
-    "C": "minimax-m3.1-flash",
-    "chair": "kimi-k3.1-pro",
+from orchestrator.bot_route import COUNCILS
+
+MODELS = (
+    "deepseek-v4.1-flash",
+    "glm-5.4",
+    "minimax-m3.1-flash",
+    "kimi-k3.1-pro",
+)
+
+KEY_ENV = {
+    "deepseek-v4.1-flash": "OLLAMA_KEY_DEEPSEEK",
+    "glm-5.4": "OLLAMA_KEY_GLM",
+    "minimax-m3.1-flash": "OLLAMA_KEY_MINIMAX",
+    "kimi-k3.1-pro": "OLLAMA_KEY_KIMI",
 }
 
-SEAT_KEY_ENV = {
-    "A": "OLLAMA_KEY_DEEPSEEK",
-    "B": "OLLAMA_KEY_GLM",
-    "C": "OLLAMA_KEY_MINIMAX",
-    "chair": "OLLAMA_KEY_KIMI",
+URL_ENV = {
+    "deepseek-v4.1-flash": "OLLAMA_URL_DEEPSEEK",
+    "glm-5.4": "OLLAMA_URL_GLM",
+    "minimax-m3.1-flash": "OLLAMA_URL_MINIMAX",
+    "kimi-k3.1-pro": "OLLAMA_URL_KIMI",
 }
 
-SEAT_URL_ENV = {
-    "A": "OLLAMA_URL_DEEPSEEK",
-    "B": "OLLAMA_URL_GLM",
-    "C": "OLLAMA_URL_MINIMAX",
-    "chair": "OLLAMA_URL_KIMI",
-}
-
-HANDS_MODEL = "deepseek-v4.1-flash"
 HANDS_KEY_ENV = "OLLAMA_KEY_HANDS"
 GROUNDING_MODEL = "qwen3-8b"
 DEFAULT_CHAT_URL = "https://ollama.com/v1/chat/completions"
 
 
 def cloud_models() -> list[str]:
-    return [SEATS[seat] for seat in ("A", "B", "C", "chair")]
+    return list(MODELS)
 
 
-def hands_differs_from_chair() -> None:
-    if HANDS_MODEL == SEATS["chair"]:
-        raise ValueError("hands model and chairman model must be different")
+def chair_model(council: str) -> str:
+    if council not in COUNCILS:
+        raise ValueError(f"unknown council {council}")
+    return MODELS[COUNCILS.index(council) % len(MODELS)]
 
 
-def seat_of(model: str) -> str:
-    for seat, name in SEATS.items():
-        if name == model:
-            return seat
-    raise ValueError(f"unknown cloud model {model}")
+def lens_models(council: str) -> list[str]:
+    chair = chair_model(council)
+    return [model for model in MODELS if model != chair]
 
 
-def missing_seat_keys(env: dict[str, str]) -> list[str]:
-    return [SEAT_KEY_ENV[seat] for seat in ("A", "B", "C", "chair") if not env.get(SEAT_KEY_ENV[seat], "").strip()]
+def hands_model(council: str) -> str:
+    chair = chair_model(council)
+    for model in MODELS:
+        if model != chair:
+            return model
+    raise ValueError("no hands model")
+
+
+def missing_model_keys(env: dict[str, str]) -> list[str]:
+    return [KEY_ENV[model] for model in MODELS if not env.get(KEY_ENV[model], "").strip()]
 
 
 def key_for_model(model: str, env: dict[str, str], *, hands: bool = False) -> str:
@@ -52,8 +60,8 @@ def key_for_model(model: str, env: dict[str, str], *, hands: bool = False) -> st
         own = env.get(HANDS_KEY_ENV, "").strip()
         if own:
             return own
-    return env.get(SEAT_KEY_ENV[seat_of(model)], "").strip()
+    return env.get(KEY_ENV[model], "").strip()
 
 
 def url_for_model(model: str, env: dict[str, str]) -> str:
-    return env.get(SEAT_URL_ENV[seat_of(model)], "").strip() or DEFAULT_CHAT_URL
+    return env.get(URL_ENV[model], "").strip() or DEFAULT_CHAT_URL

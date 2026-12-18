@@ -1,17 +1,18 @@
-"""One council reply is four separate model calls, then the chairman's combined verdict."""
+"""One council reply is four separate model calls. The chairman model depends on the bot."""
 
-from orchestrator.cloud_seats import GROUNDING_MODEL, SEATS, cloud_models
+from orchestrator.cloud_seats import GROUNDING_MODEL, chair_model, cloud_models, lens_models
 
 
-def calls(objections: bool) -> list[dict]:
+def calls(council: str, objections: bool) -> list[dict]:
+    lenses = lens_models(council)
     planned = [{"stage": "0", "seat": "grounding", "model": GROUNDING_MODEL}]
     for stage in ("1", "2"):
-        for seat in ("A", "B", "C"):
-            planned.append({"stage": stage, "seat": seat, "model": SEATS[seat]})
+        for seat, model in zip(("A", "B", "C"), lenses):
+            planned.append({"stage": stage, "seat": seat, "model": model})
     if objections:
-        for seat in ("A", "B", "C"):
-            planned.append({"stage": "3", "seat": seat, "model": SEATS[seat]})
-    planned.append({"stage": "4", "seat": "chair", "model": SEATS["chair"]})
+        for seat, model in zip(("A", "B", "C"), lenses):
+            planned.append({"stage": "3", "seat": seat, "model": model})
+    planned.append({"stage": "4", "seat": "chair", "model": chair_model(council)})
     require_four_cloud_models(planned)
     return planned
 
@@ -19,7 +20,7 @@ def calls(objections: bool) -> list[dict]:
 def require_four_cloud_models(planned: list[dict]) -> None:
     used = {call["model"] for call in planned if call["seat"] != "grounding"}
     if used != set(cloud_models()):
-        raise ValueError("a council turn needs the four cloud seats")
+        raise ValueError("a council turn needs the four cloud models")
 
 
 def execute(planned: list[dict], complete) -> tuple[str, list[dict]]:

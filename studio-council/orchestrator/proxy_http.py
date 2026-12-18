@@ -2,13 +2,7 @@
 
 import json
 from orchestrator.bot_route import council_models
-from orchestrator.cloud_seats import (
-    HANDS_MODEL,
-    cloud_models,
-    key_for_model,
-    missing_seat_keys,
-    url_for_model,
-)
+from orchestrator.cloud_seats import KEY_ENV, cloud_models, key_for_model, missing_model_keys, url_for_model
 from orchestrator.council_turn import calls, execute
 
 MISSING_KEYS = "each cloud seat needs its own API key"
@@ -16,7 +10,7 @@ MISSING_KEYS = "each cloud seat needs its own API key"
 
 def models_payload() -> dict:
     ids = []
-    for model_id in council_models() + cloud_models() + [HANDS_MODEL]:
+    for model_id in council_models() + cloud_models():
         if model_id not in ids:
             ids.append(model_id)
     return {"object": "list", "data": [{"id": model_id, "object": "model"} for model_id in ids]}
@@ -27,14 +21,15 @@ def chat_completion(body: dict, *, env: dict[str, str], complete) -> tuple[int, 
     if model.startswith("council-"):
         if model not in council_models():
             return 404, {"error": f"unknown council model {model}"}
-        missing = missing_seat_keys(env)
+        council = model.removeprefix("council-")
+        missing = missing_model_keys(env)
         if missing:
             return 503, {"error": MISSING_KEYS, "missing": missing}
-        verdict, records = execute(calls(False), lambda call: _complete_call(call, env, complete, hands=False))
+        verdict, records = execute(calls(council, False), lambda call: _complete_call(call, env, complete, hands=False))
         return 200, _message(model, verdict, records)
     if model in cloud_models():
-        if not key_for_model(model, env, hands=model == HANDS_MODEL):
-            return 503, {"error": MISSING_KEYS, "missing": [model]}
+        if not key_for_model(model, env, hands=True):
+            return 503, {"error": MISSING_KEYS, "missing": [KEY_ENV[model]]}
         text = complete({"stage": "hands", "seat": "hands", "model": model}, env, True)
         if not str(text).strip():
             return 502, {"error": "empty cloud reply"}
