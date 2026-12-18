@@ -310,3 +310,57 @@ box_id	status	proof_file	test_cmd	commit_sha
 138.34	MAC_ONLY	studio-council/docs/build_log/mac_only_track3.txt	skipped: HorseGPT untouched per owner boundary	5dd389d423a838e745d5b1a8b6ae38f19797276a
 142	MAC_ONLY	studio-council/docs/build_log/mac_only_track3.txt	skipped: HorseGPT untouched per owner boundary	5dd389d423a838e745d5b1a8b6ae38f19797276a
 142.02	MAC_ONLY	studio-council/docs/build_log/mac_only_track3.txt	skipped: HorseGPT untouched per owner boundary	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.51	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+144.21	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+145.01	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+145.04	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+145.05	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+145.07	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+145.11	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+145.14	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+145.16	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+145.17	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+145.19	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+145.20	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+145.22	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+145.23	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+145.24	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+145.25	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+145.27	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+145.28	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+145.29	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+145.30	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+145.31	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+145.33	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+145.34	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+145.35	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+145.36	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+146.15	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+147	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+147.01	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+147.02	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+148.02	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+148.03	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+148.04	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+148.05	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+149	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+149.01	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+149.02	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+151	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+151.01	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+151.02	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+151.03	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+151.04	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+152.01	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+152.02	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+152.03	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+152.04	DONE	studio-council/docs/build_log/wave7.txt	python3 -m pytest tests/test_wave7.py --tb=short	97f8ad7f24e0569e6c89867ab82015d5548a1625
+145	MAC_ONLY	studio-council/docs/build_log/mac_only_track3.txt	skipped: HorseGPT untouched per owner boundary	97f8ad7f24e0569e6c89867ab82015d5548a1625
+145.02	MAC_ONLY	studio-council/docs/build_log/mac_only_track3.txt	skipped: HorseGPT untouched per owner boundary	97f8ad7f24e0569e6c89867ab82015d5548a1625
+145.03	MAC_ONLY	studio-council/docs/build_log/mac_only_track3.txt	skipped: HorseGPT untouched per owner boundary	97f8ad7f24e0569e6c89867ab82015d5548a1625
+145.08	MAC_ONLY	studio-council/docs/build_log/mac_only_track3.txt	skipped: HorseGPT untouched per owner boundary	97f8ad7f24e0569e6c89867ab82015d5548a1625
+145.12	MAC_ONLY	studio-council/docs/build_log/mac_only_track3.txt	skipped: HorseGPT untouched per owner boundary	97f8ad7f24e0569e6c89867ab82015d5548a1625
+145.13	MAC_ONLY	studio-council/docs/build_log/mac_only_track3.txt	skipped: HorseGPT untouched per owner boundary	97f8ad7f24e0569e6c89867ab82015d5548a1625
+145.32	MAC_ONLY	studio-council/docs/build_log/mac_only_track3.txt	skipped: HorseGPT untouched per owner boundary	97f8ad7f24e0569e6c89867ab82015d5548a1625
+148	MAC_ONLY	studio-council/docs/build_log/mac_only_track3.txt	skipped: HorseGPT untouched per owner boundary	97f8ad7f24e0569e6c89867ab82015d5548a1625
+148.01	MAC_ONLY	studio-council/docs/build_log/mac_only_track3.txt	skipped: HorseGPT untouched per owner boundary	97f8ad7f24e0569e6c89867ab82015d5548a1625
