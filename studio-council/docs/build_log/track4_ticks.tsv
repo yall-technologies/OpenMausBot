@@ -190,3 +190,34 @@ box_id	status	proof_file	test_cmd	commit_sha
 199.01	DONE	studio-council/docs/build_log/199.01_nine.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
 199.02	DONE	studio-council/docs/build_log/199.02_button.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
 199.03	DONE	studio-council/docs/build_log/199.03_readonly.txt	python3 -m pytest tests/test_daily.py -q --tb=line	e1902fd26ae2edde9bc8c80fb28cc5f8bdfa98d0
+190.01	DONE	studio-council/docs/build_log/190.01_shadow_runs.txt	python3 -m pytest tests/test_shadow.py::ShadowTest::test_fifty_messages_leave_the_live_file_and_a_loss_never_reaches_trial -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+191.07	DONE	studio-council/docs/build_log/191.07_buttons.txt	python3 -m pytest tests/test_daily.py::DailyTest::test_the_page_matches_the_views_and_rejects_a_wrong_number -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+191.08	DONE	studio-council/docs/build_log/191.08_one_row.txt	python3 -m pytest tests/test_daily.py::DailyTest::test_the_page_matches_the_views_and_rejects_a_wrong_number -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+196.07	MAC_ONLY	studio-council/docs/build_log/196.07_take_turns.txt	uname -s	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+196.10	DONE	studio-council/docs/build_log/196.10_voice_json.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+196.11	MAC_ONLY	studio-council/docs/build_log/196.11_launchd.txt	uname -s	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+196.13	DONE	studio-council/docs/build_log/196.13_local_default.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+196.15	DONE	studio-council/docs/build_log/196.15_five_actions.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+196.16	DONE	studio-council/docs/build_log/196.16_pass_ceo.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+196.17	DONE	studio-council/docs/build_log/196.17_deploy.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+196.18	DONE	studio-council/docs/build_log/196.18_confirm_name.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+196.19	DONE	studio-council/docs/build_log/196.19_tools.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+196.20	DONE	studio-council/docs/build_log/196.20_status.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+196.21	DONE	studio-council/docs/build_log/196.21_report.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+196.22	DONE	studio-council/docs/build_log/196.22_audit_report.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+196.23	DONE	studio-council/docs/build_log/196.23_start_audit.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+196.24	DONE	studio-council/docs/build_log/196.24_pass.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+196.25	DONE	studio-council/docs/build_log/196.25_call_target.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+197	DONE	studio-council/docs/build_log/197_R-32.txt	tests/e2e/test_voice_grounding.sh	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+197.01	DONE	studio-council/docs/build_log/197.01_near_name.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+197.02	DONE	studio-council/docs/build_log/197.02_exact_name.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+197.03	DONE	studio-council/docs/build_log/197.03_pack_log.txt	python3 -m pytest tests/test_voice.py -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+197.04	DONE	studio-council/docs/build_log/197.04_line11.txt	python3 -m pytest tests/test_daily.py::DailyTest::test_each_re_audit_trigger_starts_an_audit -q --tb=line	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+198	DONE	studio-council/docs/build_log/198_R-41.txt	tests/e2e/test_one_answer.sh	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+198.01	DONE	studio-council/docs/build_log/198.01_reply_claims.txt	tests/e2e/test_one_answer.sh	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+198.02	DONE	studio-council/docs/build_log/198.02_one_delivered.txt	tests/e2e/test_one_answer.sh	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+198.03	DONE	studio-council/docs/build_log/198.03_addition.txt	tests/e2e/test_one_answer.sh	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+198.04	DONE	studio-council/docs/build_log/198.04_holding.txt	tests/e2e/test_one_answer.sh	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+198.05	DONE	studio-council/docs/build_log/198.05_combined.txt	tests/e2e/test_one_answer.sh	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+198.06	DONE	studio-council/docs/build_log/198.06_three_questions.txt	tests/e2e/test_one_answer.sh	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
+198.07	DONE	studio-council/docs/build_log/198.07_supported_path.txt	tests/e2e/test_one_answer.sh	68b57f45e4e17fd40bac2f532ecb7ffcda569b96
