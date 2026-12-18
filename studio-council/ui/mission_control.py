@@ -26,6 +26,10 @@ def render(studio: Path, now: str, conn=None) -> str:
     lines = ["<section id=\"health\">"]
     for key, value in nine.items():
         lines.append(f"<span data-number=\"{key}\">{value}</span>")
+    lines.append(
+        "<p id=\"screen-score\">PostHog numbers are thin until outside users arrive. "
+        "The browser run and the Owner's words carry the loop.</p>"
+    )
     lines.append("</section>")
     return "\n".join(lines) + "\n" + buttons
 
