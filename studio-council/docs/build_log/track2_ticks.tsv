@@ -310,3 +310,98 @@ box_id	status	proof_file	test_cmd	commit_sha
 093.06	MAC_ONLY	studio-council/docs/build_log/093_mac.txt	this VM cannot send a test text to the Owner	f4cbdc26037bb95bd50cf3a331621c319604215a
 117	MAC_ONLY	studio-council/docs/build_log/117_mac.txt	the 60,000-task timing check needs the Owner database	f4cbdc26037bb95bd50cf3a331621c319604215a
 117.11	MAC_ONLY	studio-council/docs/build_log/117_mac.txt	the 60,000-task alt-group timing needs the Owner database	f4cbdc26037bb95bd50cf3a331621c319604215a
+095	DONE	studio-council/docs/build_log/095_4.6.txt	python3 -m pytest studio-council/tests/test_specialists.py -q	f111139e2649f489938f42526da7e35361c3f80b
+095.01	DONE	studio-council/docs/build_log/095_4.6.txt	python3 -m pytest studio-council/tests/test_specialists.py -q	f111139e2649f489938f42526da7e35361c3f80b
+095.02	DONE	studio-council/docs/build_log/095_4.6.txt	python3 -m pytest studio-council/tests/test_specialists.py -q	f111139e2649f489938f42526da7e35361c3f80b
+095.03	DONE	studio-council/docs/build_log/095_4.6.txt	python3 -m pytest studio-council/tests/test_specialists.py -q	f111139e2649f489938f42526da7e35361c3f80b
+095.04	DONE	studio-council/docs/build_log/095_4.6.txt	python3 -m pytest studio-council/tests/test_specialists.py -q	f111139e2649f489938f42526da7e35361c3f80b
+095.05	DONE	studio-council/docs/build_log/095_4.6.txt	python3 -m pytest studio-council/tests/test_specialists.py -q	f111139e2649f489938f42526da7e35361c3f80b
+096	DONE	studio-council/docs/build_log/095_4.6.txt	python3 -m pytest studio-council/tests/test_specialists.py -q	f111139e2649f489938f42526da7e35361c3f80b
+096.01	DONE	studio-council/docs/build_log/095_4.6.txt	python3 -m pytest studio-council/tests/test_specialists.py -q	f111139e2649f489938f42526da7e35361c3f80b
+096.02	DONE	studio-council/docs/build_log/095_4.6.txt	python3 -m pytest studio-council/tests/test_specialists.py -q	f111139e2649f489938f42526da7e35361c3f80b
+096.03	DONE	studio-council/docs/build_log/095_4.6.txt	python3 -m pytest studio-council/tests/test_specialists.py -q	f111139e2649f489938f42526da7e35361c3f80b
+097	DONE	studio-council/docs/build_log/095_4.6.txt	python3 -m pytest studio-council/tests/test_specialists.py -q	f111139e2649f489938f42526da7e35361c3f80b
+097.01	DONE	studio-council/docs/build_log/095_4.6.txt	python3 -m pytest studio-council/tests/test_specialists.py -q	f111139e2649f489938f42526da7e35361c3f80b
+097.02	DONE	studio-council/docs/build_log/095_4.6.txt	python3 -m pytest studio-council/tests/test_specialists.py -q	f111139e2649f489938f42526da7e35361c3f80b
+097.03	DONE	studio-council/docs/build_log/095_4.6.txt	python3 -m pytest studio-council/tests/test_specialists.py -q	f111139e2649f489938f42526da7e35361c3f80b
+097.04	DONE	studio-council/docs/build_log/095_4.6.txt	python3 -m pytest studio-council/tests/test_specialists.py -q	f111139e2649f489938f42526da7e35361c3f80b
+097.05	DONE	studio-council/docs/build_log/095_4.6.txt	python3 -m pytest studio-council/tests/test_specialists.py -q	f111139e2649f489938f42526da7e35361c3f80b
+097.25	DONE	studio-council/docs/build_log/095_4.6.txt	python3 -m pytest studio-council/tests/test_specialists.py -q	f111139e2649f489938f42526da7e35361c3f80b
+097.26	DONE	studio-council/docs/build_log/095_4.6.txt	python3 -m pytest studio-council/tests/test_specialists.py -q	f111139e2649f489938f42526da7e35361c3f80b
+097.27	DONE	studio-council/docs/build_log/095_4.6.txt	python3 -m pytest studio-council/tests/test_specialists.py -q	f111139e2649f489938f42526da7e35361c3f80b
+097.28	DONE	studio-council/docs/build_log/095_4.6.txt	python3 -m pytest studio-council/tests/test_specialists.py -q	f111139e2649f489938f42526da7e35361c3f80b
+097.29	DONE	studio-council/docs/build_log/095_4.6.txt	python3 -m pytest studio-council/tests/test_specialists.py -q	f111139e2649f489938f42526da7e35361c3f80b
+097.30	DONE	studio-council/docs/build_log/095_4.6.txt	python3 -m pytest studio-council/tests/test_specialists.py -q	f111139e2649f489938f42526da7e35361c3f80b
+097.31	DONE	studio-council/docs/build_log/095_4.6.txt	python3 -m pytest studio-council/tests/test_specialists.py -q	f111139e2649f489938f42526da7e35361c3f80b
+097.32	DONE	studio-council/docs/build_log/095_4.6.txt	python3 -m pytest studio-council/tests/test_specialists.py -q	f111139e2649f489938f42526da7e35361c3f80b
+097.33	DONE	studio-council/docs/build_log/095_4.6.txt	python3 -m pytest studio-council/tests/test_specialists.py -q	f111139e2649f489938f42526da7e35361c3f80b
+098.01	DONE	studio-council/docs/build_log/095_4.6.txt	python3 -m pytest studio-council/tests/test_specialists.py -q	f111139e2649f489938f42526da7e35361c3f80b
+098.02	DONE	studio-council/docs/build_log/095_4.6.txt	python3 -m pytest studio-council/tests/test_specialists.py -q	f111139e2649f489938f42526da7e35361c3f80b
+098.03	DONE	studio-council/docs/build_log/095_4.6.txt	python3 -m pytest studio-council/tests/test_specialists.py -q	f111139e2649f489938f42526da7e35361c3f80b
+099.01	DONE	studio-council/docs/build_log/095_4.6.txt	python3 -m pytest studio-council/tests/test_specialists.py -q	f111139e2649f489938f42526da7e35361c3f80b
+099.03	DONE	studio-council/docs/build_log/095_4.6.txt	python3 -m pytest studio-council/tests/test_specialists.py -q	f111139e2649f489938f42526da7e35361c3f80b
+099.04	DONE	studio-council/docs/build_log/095_4.6.txt	python3 -m pytest studio-council/tests/test_specialists.py -q	f111139e2649f489938f42526da7e35361c3f80b
+100	DONE	studio-council/docs/build_log/100_R-15.txt	python3 -m pytest studio-council/tests/test_autonomy.py -q	f111139e2649f489938f42526da7e35361c3f80b
+100.01	DONE	studio-council/docs/build_log/100_R-15.txt	python3 -m pytest studio-council/tests/test_autonomy.py -q	f111139e2649f489938f42526da7e35361c3f80b
+100.02	DONE	studio-council/docs/build_log/100_R-15.txt	python3 -m pytest studio-council/tests/test_autonomy.py -q	f111139e2649f489938f42526da7e35361c3f80b
+100.03	DONE	studio-council/docs/build_log/100_R-15.txt	python3 -m pytest studio-council/tests/test_autonomy.py -q	f111139e2649f489938f42526da7e35361c3f80b
+100.04	DONE	studio-council/docs/build_log/100_R-15.txt	python3 -m pytest studio-council/tests/test_autonomy.py -q	f111139e2649f489938f42526da7e35361c3f80b
+100.05	DONE	studio-council/docs/build_log/100_R-15.txt	python3 -m pytest studio-council/tests/test_autonomy.py -q	f111139e2649f489938f42526da7e35361c3f80b
+101	DONE	studio-council/docs/build_log/101_R-67.txt	python3 -m pytest studio-council/tests/test_handoff.py -q	f111139e2649f489938f42526da7e35361c3f80b
+101.03	DONE	studio-council/docs/build_log/101_R-67.txt	python3 -m pytest studio-council/tests/test_handoff.py -q	f111139e2649f489938f42526da7e35361c3f80b
+101.04	DONE	studio-council/docs/build_log/101_R-67.txt	python3 -m pytest studio-council/tests/test_handoff.py -q	f111139e2649f489938f42526da7e35361c3f80b
+101.07	DONE	studio-council/docs/build_log/101_R-67.txt	python3 -m pytest studio-council/tests/test_handoff.py -q	f111139e2649f489938f42526da7e35361c3f80b
+101.08	DONE	studio-council/docs/build_log/101_R-67.txt	python3 -m pytest studio-council/tests/test_handoff.py -q	f111139e2649f489938f42526da7e35361c3f80b
+102	DONE	studio-council/docs/build_log/102_R-69.txt	python3 -m pytest studio-council/tests/test_diff_gate.py -q	f111139e2649f489938f42526da7e35361c3f80b
+102.03	DONE	studio-council/docs/build_log/102_R-69.txt	python3 -m pytest studio-council/tests/test_diff_gate.py -q	f111139e2649f489938f42526da7e35361c3f80b
+102.04	DONE	studio-council/docs/build_log/102_R-69.txt	python3 -m pytest studio-council/tests/test_diff_gate.py -q	f111139e2649f489938f42526da7e35361c3f80b
+102.07	DONE	studio-council/docs/build_log/102_R-69.txt	python3 -m pytest studio-council/tests/test_diff_gate.py -q	f111139e2649f489938f42526da7e35361c3f80b
+102.08	DONE	studio-council/docs/build_log/102_R-69.txt	python3 -m pytest studio-council/tests/test_diff_gate.py -q	f111139e2649f489938f42526da7e35361c3f80b
+103	DONE	studio-council/docs/build_log/103_R-76.txt	python3 -m pytest studio-council/tests/test_shrink.py -q	f111139e2649f489938f42526da7e35361c3f80b
+103.01	DONE	studio-council/docs/build_log/103_R-76.txt	python3 -m pytest studio-council/tests/test_shrink.py -q	f111139e2649f489938f42526da7e35361c3f80b
+104	DONE	studio-council/docs/build_log/104_R-80.txt	python3 -m pytest studio-council/tests/test_org_evolve.py -q	f111139e2649f489938f42526da7e35361c3f80b
+104.01	DONE	studio-council/docs/build_log/104_R-80.txt	python3 -m pytest studio-council/tests/test_org_evolve.py -q	f111139e2649f489938f42526da7e35361c3f80b
+104.02	DONE	studio-council/docs/build_log/104_R-80.txt	python3 -m pytest studio-council/tests/test_org_evolve.py -q	f111139e2649f489938f42526da7e35361c3f80b
+104.03	DONE	studio-council/docs/build_log/104_R-80.txt	python3 -m pytest studio-council/tests/test_org_evolve.py -q	f111139e2649f489938f42526da7e35361c3f80b
+104.04	DONE	studio-council/docs/build_log/104_R-80.txt	python3 -m pytest studio-council/tests/test_org_evolve.py -q	f111139e2649f489938f42526da7e35361c3f80b
+104.05	DONE	studio-council/docs/build_log/104_R-80.txt	python3 -m pytest studio-council/tests/test_org_evolve.py -q	f111139e2649f489938f42526da7e35361c3f80b
+104.06	DONE	studio-council/docs/build_log/104_R-80.txt	python3 -m pytest studio-council/tests/test_org_evolve.py -q	f111139e2649f489938f42526da7e35361c3f80b
+104.07	DONE	studio-council/docs/build_log/104_R-80.txt	python3 -m pytest studio-council/tests/test_org_evolve.py -q	f111139e2649f489938f42526da7e35361c3f80b
+104.08	DONE	studio-council/docs/build_log/104_R-80.txt	python3 -m pytest studio-council/tests/test_org_evolve.py -q	f111139e2649f489938f42526da7e35361c3f80b
+104.09	DONE	studio-council/docs/build_log/104_R-80.txt	python3 -m pytest studio-council/tests/test_org_evolve.py -q	f111139e2649f489938f42526da7e35361c3f80b
+110.02	DONE	studio-council/docs/build_log/110_R-92.txt	python3 -m pytest studio-council/tests/test_replan_once.py -q	f111139e2649f489938f42526da7e35361c3f80b
+112	DONE	studio-council/docs/build_log/112_R-94.txt	python3 -m pytest studio-council/tests/test_pass_rate.py -q	f111139e2649f489938f42526da7e35361c3f80b
+112.02	DONE	studio-council/docs/build_log/112_R-94.txt	python3 -m pytest studio-council/tests/test_pass_rate.py -q	f111139e2649f489938f42526da7e35361c3f80b
+122	DONE	studio-council/docs/build_log/122_R-13.txt	python3 -m pytest studio-council/tests/test_kpi.py -q	f111139e2649f489938f42526da7e35361c3f80b
+122.01	DONE	studio-council/docs/build_log/122_R-13.txt	python3 -m pytest studio-council/tests/test_kpi.py -q	f111139e2649f489938f42526da7e35361c3f80b
+122.14	DONE	studio-council/docs/build_log/122_R-13.txt	python3 -m pytest studio-council/tests/test_kpi.py -q	f111139e2649f489938f42526da7e35361c3f80b
+122.15	DONE	studio-council/docs/build_log/122_R-13.txt	python3 -m pytest studio-council/tests/test_kpi.py -q	f111139e2649f489938f42526da7e35361c3f80b
+122.16	DONE	studio-council/docs/build_log/122_R-13.txt	python3 -m pytest studio-council/tests/test_kpi.py -q	f111139e2649f489938f42526da7e35361c3f80b
+122.48	DONE	studio-council/docs/build_log/122_R-13.txt	python3 -m pytest studio-council/tests/test_kpi.py -q	f111139e2649f489938f42526da7e35361c3f80b
+123	DONE	studio-council/docs/build_log/123_R-14.txt	python3 -m pytest studio-council/tests/test_priority.py -q	f111139e2649f489938f42526da7e35361c3f80b
+123.01	DONE	studio-council/docs/build_log/123_R-14.txt	python3 -m pytest studio-council/tests/test_priority.py -q	f111139e2649f489938f42526da7e35361c3f80b
+123.02	DONE	studio-council/docs/build_log/123_R-14.txt	python3 -m pytest studio-council/tests/test_priority.py -q	f111139e2649f489938f42526da7e35361c3f80b
+124	DONE	studio-council/docs/build_log/123_R-14.txt	python3 -m pytest studio-council/tests/test_priority.py -q	f111139e2649f489938f42526da7e35361c3f80b
+124.01	DONE	studio-council/docs/build_log/123_R-14.txt	python3 -m pytest studio-council/tests/test_priority.py -q	f111139e2649f489938f42526da7e35361c3f80b
+124.02	DONE	studio-council/docs/build_log/123_R-14.txt	python3 -m pytest studio-council/tests/test_priority.py -q	f111139e2649f489938f42526da7e35361c3f80b
+124.03	DONE	studio-council/docs/build_log/123_R-14.txt	python3 -m pytest studio-council/tests/test_priority.py -q	f111139e2649f489938f42526da7e35361c3f80b
+124.04	DONE	studio-council/docs/build_log/123_R-14.txt	python3 -m pytest studio-council/tests/test_priority.py -q	f111139e2649f489938f42526da7e35361c3f80b
+124.34	DONE	studio-council/docs/build_log/123_R-14.txt	python3 -m pytest studio-council/tests/test_priority.py -q	f111139e2649f489938f42526da7e35361c3f80b
+125	DONE	studio-council/docs/build_log/125_R-81.txt	python3 -m pytest studio-council/tests/test_ladder.py -q	f111139e2649f489938f42526da7e35361c3f80b
+125.01	DONE	studio-council/docs/build_log/125_R-81.txt	python3 -m pytest studio-council/tests/test_ladder.py -q	f111139e2649f489938f42526da7e35361c3f80b
+125.02	DONE	studio-council/docs/build_log/125_R-81.txt	python3 -m pytest studio-council/tests/test_ladder.py -q	f111139e2649f489938f42526da7e35361c3f80b
+125.03	DONE	studio-council/docs/build_log/125_R-81.txt	python3 -m pytest studio-council/tests/test_ladder.py -q	f111139e2649f489938f42526da7e35361c3f80b
+126	DONE	studio-council/docs/build_log/126_R-122.txt	python3 -m pytest studio-council/tests/test_injection.py -q	f111139e2649f489938f42526da7e35361c3f80b
+126.01	DONE	studio-council/docs/build_log/126_R-122.txt	python3 -m pytest studio-council/tests/test_injection.py -q	f111139e2649f489938f42526da7e35361c3f80b
+126.02	DONE	studio-council/docs/build_log/126_R-122.txt	python3 -m pytest studio-council/tests/test_injection.py -q	f111139e2649f489938f42526da7e35361c3f80b
+098	MAC_ONLY	studio-council/docs/build_log/098_mac.txt	the full Part G list is not in this checkout	f111139e2649f489938f42526da7e35361c3f80b
+098.04	MAC_ONLY	studio-council/docs/build_log/098_mac.txt	the full Part G list is not in this checkout	f111139e2649f489938f42526da7e35361c3f80b
+099	MAC_ONLY	studio-council/docs/build_log/099_mac.txt	the 43 focus-area names from principle P-01 are not in this checkout	f111139e2649f489938f42526da7e35361c3f80b
+099.02	MAC_ONLY	studio-council/docs/build_log/099_mac.txt	the 43 focus-area names from principle P-01 are not in this checkout	f111139e2649f489938f42526da7e35361c3f80b
+110	MAC_ONLY	studio-council/docs/build_log/110_mac.txt	the Owner's measured query times are not on this VM	f111139e2649f489938f42526da7e35361c3f80b
+110.01	MAC_ONLY	studio-council/docs/build_log/110_mac.txt	the Owner's measured query times are not on this VM	f111139e2649f489938f42526da7e35361c3f80b
+110.04	MAC_ONLY	studio-council/docs/build_log/110_mac.txt	the 6000 and 60000 task timings need the Owner database	f111139e2649f489938f42526da7e35361c3f80b
+110.05	MAC_ONLY	studio-council/docs/build_log/110_mac.txt	the 60000 task grouped-query timing needs the Owner database	f111139e2649f489938f42526da7e35361c3f80b
+121	MAC_ONLY	studio-council/docs/build_log/121_mac.txt	the 257-row ripple source is not in this checkout	f111139e2649f489938f42526da7e35361c3f80b
+121.01	MAC_ONLY	studio-council/docs/build_log/121_mac.txt	the 257-row ripple source is not in this checkout	f111139e2649f489938f42526da7e35361c3f80b
+121.02	MAC_ONLY	studio-council/docs/build_log/121_mac.txt	the 257-row ripple source is not in this checkout	f111139e2649f489938f42526da7e35361c3f80b
