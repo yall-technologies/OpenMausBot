@@ -24,7 +24,7 @@ def cautious(passed: int, n: int) -> float:
 
 def pick(cell: list[dict], *, risk: str, needs_vision: bool, cloud_up: set[str], council: str, offline: bool, index: int) -> dict:
     if needs_vision:
-        return {"model": VISION, "rule": "bar"}
+        return {"model": VISION, "rule": "failover"}
     chair = chair_model(council)
     if offline:
         return {"model": LOCAL, "rule": "offline"}

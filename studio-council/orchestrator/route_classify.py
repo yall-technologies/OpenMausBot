@@ -28,6 +28,7 @@ def classify(text: str, files: int = 1, lines: int = 1, image: bool = False, sai
     if any(word in lower for word in HIGH):
         risk = "high"
     needs_vision = image
+    needs_long_context = lines > 800 or "long context" in lower
     if said:
         order_risk = {"low": 0, "medium": 1, "high": 2}
         order_size = {"S": 0, "M": 1, "L": 2}
@@ -36,6 +37,10 @@ def classify(text: str, files: int = 1, lines: int = 1, image: bool = False, sai
         if order_size[said.get("size", size)] > order_size[size]:
             size = said["size"]
         needs_vision = needs_vision or bool(said.get("needs_vision"))
+        needs_long_context = needs_long_context or bool(said.get("needs_long_context"))
     if kind not in KINDS:
         kind = "chore"
-    return {"task_kind": kind, "size": size, "risk": risk, "needs_vision": needs_vision}
+    return {
+        "task_kind": kind, "size": size, "risk": risk,
+        "needs_vision": needs_vision, "needs_long_context": needs_long_context,
+    }
