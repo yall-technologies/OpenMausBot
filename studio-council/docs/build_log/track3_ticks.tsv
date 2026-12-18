@@ -104,3 +104,5 @@ box_id	status	proof_file	test_cmd	commit_sha
 145.09	MAC_ONLY	studio-council/docs/build_log/mac_only_track3.txt	skipped: needs the Mac, the live proxy, or the Owner on live HorseGPT	a4cf402499706c2d5113f53038e846408ec06fff
 145.10	MAC_ONLY	studio-council/docs/build_log/mac_only_track3.txt	skipped: needs the Mac, the live proxy, or the Owner on live HorseGPT	a4cf402499706c2d5113f53038e846408ec06fff
 175	MAC_ONLY	studio-council/docs/build_log/mac_only_track3.txt	skipped: needs the Mac, the live proxy, or the Owner on live HorseGPT	a4cf402499706c2d5113f53038e846408ec06fff
+127.15	DONE	studio-council/docs/build_log/guardrails_dummy_ui.txt	python3 -m pytest tests/test_guardrails.py --tb=short	4da6a3a7ece93742205c424967576ffc55c313c2
+127.16	DONE	studio-council/docs/build_log/guardrails_dummy_ui.txt	python3 -m pytest tests/test_guardrails.py --tb=short	4da6a3a7ece93742205c424967576ffc55c313c2
