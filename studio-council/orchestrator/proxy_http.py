@@ -1,50 +1,61 @@
-"""OpenAI-compatible front for the council. OpenMausBot calls this with the openai-compat engine."""
+"""OpenAI-compatible front. One council request fans out to four keyed APIs."""
 
 import json
 from orchestrator.bot_route import council_models
-from orchestrator.cloud_seats import HANDS_MODEL, OLLAMA_CHAT_URL, cloud_models
+from orchestrator.cloud_seats import (
+    HANDS_MODEL,
+    cloud_models,
+    key_for_model,
+    missing_seat_keys,
+    url_for_model,
+)
 from orchestrator.council_turn import calls, execute
 
-MISSING_KEY = "OLLAMA_API_KEY is not set"
+MISSING_KEYS = "each cloud seat needs its own API key"
 
 
 def models_payload() -> dict:
-    ids = council_models() + cloud_models() + [HANDS_MODEL]
-    seen = []
-    for model_id in ids:
-        if model_id not in seen:
-            seen.append(model_id)
-    return {"object": "list", "data": [{"id": model_id, "object": "model"} for model_id in seen]}
+    ids = []
+    for model_id in council_models() + cloud_models() + [HANDS_MODEL]:
+        if model_id not in ids:
+            ids.append(model_id)
+    return {"object": "list", "data": [{"id": model_id, "object": "model"} for model_id in ids]}
 
 
-def chat_completion(body: dict, *, key_present: bool, complete) -> tuple[int, dict]:
+def chat_completion(body: dict, *, env: dict[str, str], complete) -> tuple[int, dict]:
     model = str(body.get("model") or "")
     if model.startswith("council-"):
         if model not in council_models():
             return 404, {"error": f"unknown council model {model}"}
-        if not key_present:
-            return 503, {"error": MISSING_KEY}
-        text = execute(calls(False), complete)
-        return 200, _message(model, text)
+        missing = missing_seat_keys(env)
+        if missing:
+            return 503, {"error": MISSING_KEYS, "missing": missing}
+        verdict, records = execute(calls(False), lambda call: _complete_call(call, env, complete, hands=False))
+        return 200, _message(model, verdict, records)
     if model in cloud_models():
-        if not key_present:
-            return 503, {"error": MISSING_KEY}
-        text = complete(model, "hands")
+        if not key_for_model(model, env, hands=model == HANDS_MODEL):
+            return 503, {"error": MISSING_KEYS, "missing": [model]}
+        text = complete({"stage": "hands", "seat": "hands", "model": model}, env, True)
         if not str(text).strip():
             return 502, {"error": "empty cloud reply"}
-        return 200, _message(model, text)
+        return 200, _message(model, text, [{"seat": "hands", "stage": "hands", "model": model, "text": text}])
     return 404, {"error": f"unknown model {model}"}
 
 
-def ollama_complete(model: str, stage: str, *, key: str, post) -> str:
+def _complete_call(call: dict, env: dict[str, str], complete, *, hands: bool) -> str:
+    if call["seat"] == "grounding":
+        return complete(call, env, False)
+    return complete(call, env, hands)
+
+
+def ollama_complete(call: dict, env: dict[str, str], hands: bool, *, post) -> str:
+    if call["seat"] == "grounding":
+        raise ValueError("grounding is local and is not an Ollama Cloud call")
+    model = call["model"]
     response = post(
-        OLLAMA_CHAT_URL,
-        {
-            "model": model,
-            "messages": [{"role": "user", "content": stage}],
-            "stream": False,
-        },
-        key,
+        url_for_model(model, env),
+        {"model": model, "messages": [{"role": "user", "content": call["stage"]}], "stream": False},
+        key_for_model(model, env, hands=hands),
     )
     content = response["choices"][0]["message"]["content"]
     if not isinstance(content, str):
@@ -52,11 +63,12 @@ def ollama_complete(model: str, stage: str, *, key: str, post) -> str:
     return content
 
 
-def _message(model: str, text: str) -> dict:
+def _message(model: str, text: str, records: list[dict]) -> dict:
     return {
         "id": "council-turn",
         "object": "chat.completion",
         "model": model,
+        "council_calls": records,
         "choices": [{"index": 0, "message": {"role": "assistant", "content": text}, "finish_reason": "stop"}],
     }
 

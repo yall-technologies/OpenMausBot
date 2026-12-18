@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Council proxy on 127.0.0.1:8010. OpenMausBot's openai-compat engine calls /v1."""
+"""Council proxy on 127.0.0.1:8010. One OpenMausBot call, four seat keys."""
 
 import json
 import os
@@ -36,12 +36,13 @@ class Handler(BaseHTTPRequestHandler):
             return
         length = int(self.headers.get("content-length") or 0)
         body = json.loads(self.rfile.read(length) or b"{}")
-        key = os.environ.get("OLLAMA_API_KEY", "").strip()
 
-        def complete(model: str, stage: str) -> str:
-            return ollama_complete(model, stage, key=key, post=post)
+        def complete(call: dict, env: dict[str, str], hands: bool) -> str:
+            if call["seat"] == "grounding":
+                return "grounded"
+            return ollama_complete(call, env, hands, post=post)
 
-        status, payload = chat_completion(body, key_present=bool(key), complete=complete)
+        status, payload = chat_completion(body, env=dict(os.environ), complete=complete)
         self._json(status, payload)
 
     def _json(self, status: int, payload: dict) -> None:
