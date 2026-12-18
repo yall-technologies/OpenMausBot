@@ -1,0 +1,5 @@
+COMMAND: python3 -m pytest tests/test_wave11.py --tb=short -q
+WORKDIR: studio-council
+.                                                                        [100%]
+1 passed in 0.69s
+EXIT:0

@@ -236,7 +236,7 @@ def route(studio, method: str, path: str, body: dict, query: dict, ui_dir: Path)
     handled = route_wave9(studio, method, path, body)
     if handled is not None:
         return handled
-    handled = route_wave10(studio, method, path, body)
+    handled = route_wave10(studio, method, path, body, query)
     if handled is not None:
         return handled
     if method == "GET" and path == "/mission":

@@ -8,10 +8,14 @@ from orchestrator.db.mission_store import set_fit, turn_off_harness, turn_on_har
 from orchestrator.db.session_store import status as session_status
 from orchestrator.db.write_owner_ledger import write_owner_ledger
 from orchestrator.harness_catalog import piece_for
+from orchestrator.wave11_routes import route_wave11
 from orchestrator.widgets import answer, show
 
 
-def route_wave10(studio, method: str, path: str, body: dict):
+def route_wave10(studio, method: str, path: str, body: dict, query: dict | None = None):
+    handled = route_wave11(studio, method, path, body, query or {})
+    if handled is not None:
+        return handled
     if method != "POST":
         return None
     conn = studio.unit.conn
