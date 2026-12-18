@@ -8,7 +8,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from orchestrator.db.ids import new_id
 from orchestrator.db.mission_store import chaos_for, record_chaos
 from orchestrator.db.session_store import issue, status
-from orchestrator.db.unit import open_db
+from orchestrator.db.unit import open_db, ping_db
 
 FAULTS = ("database", "third_party", "slow", "session")
 
@@ -27,7 +27,7 @@ def probe_database(studio) -> dict:
     try:
         live.close()
         try:
-            live.execute("PRAGMA user_version")
+            ping_db(live)
         except sqlite3.ProgrammingError as exc:
             failed = True
             error_type = type(exc).__name__
@@ -35,7 +35,7 @@ def probe_database(studio) -> dict:
         restored = open_db(studio.db_path)
         _bind(studio, restored)
     try:
-        restored.execute("PRAGMA user_version").fetchone()
+        ping_db(restored)
         recovered = True
     except sqlite3.Error:
         recovered = False

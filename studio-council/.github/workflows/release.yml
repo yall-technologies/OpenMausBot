@@ -1,0 +1,13 @@
+name: release
+on:
+  workflow_dispatch:
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: backup
+        run: python3 -m orchestrator.release_path
+      - name: migrate
+        run: python3 -m orchestrator.release_path
+      - name: deploy
+        run: python3 -m orchestrator.release_path

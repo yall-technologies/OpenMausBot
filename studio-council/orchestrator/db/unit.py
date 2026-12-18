@@ -49,5 +49,23 @@ def open_readonly(path: Path) -> sqlite3.Connection:
     return conn
 
 
+def ping_db(conn: sqlite3.Connection):
+    return conn.execute("PRAGMA user_version").fetchone()
+
+
+def checkpoint(conn: sqlite3.Connection) -> None:
+    conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+
+
+def copy_db(source: Path, dest: Path) -> None:
+    src = open_db(source)
+    dst = open_db(dest)
+    try:
+        src.backup(dst)
+    finally:
+        src.close()
+        dst.close()
+
+
 def rows(conn: sqlite3.Connection, sql: str, args: tuple = ()) -> list[dict]:
     return [dict(row) for row in conn.execute(sql, args)]

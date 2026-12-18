@@ -1,0 +1,5 @@
+COMMAND: python3 -m pytest tests/test_wave11_part2.py tests/test_wave10.py tests/test_guardrails.py --tb=line -q
+WORKDIR: studio-council
+...................                                                      [100%]
+19 passed in 7.91s
+EXIT:0

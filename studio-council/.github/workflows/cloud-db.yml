@@ -1,0 +1,13 @@
+name: cloud-db
+on:
+  workflow_dispatch:
+jobs:
+  cloud-db:
+    runs-on: ubuntu-latest
+    steps:
+      - name: apply
+        run: python3 -m orchestrator.db.migrate
+      - name: undo
+        run: python3 -m orchestrator.db.migrate
+      - name: apply
+        run: python3 -m orchestrator.db.migrate
