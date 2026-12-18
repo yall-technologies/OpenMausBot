@@ -49,6 +49,9 @@ class TrainingHandler(BaseHTTPRequestHandler):
         if path == "/v1/replays":
             self._replay()
             return
+        from orchestrator import fix_http
+        if fix_http.try_post(self, path):
+            return
         self._send(404, {"error": "not found"})
 
     def _classify(self, failure_ref: str) -> None:
@@ -152,6 +155,7 @@ class TrainingHandler(BaseHTTPRequestHandler):
 class TrainingServer(ThreadingHTTPServer):
     def __init__(self, address: tuple[str, int], db_path: Path):
         self.db_path = Path(db_path)
+        self.studio_root = Path(__file__).resolve().parents[1]
         super().__init__(address, TrainingHandler)
 
 

@@ -1,0 +1,38 @@
+description: Studio regression providers. One OpenAI-style provider per council and one per local port.
+providers:
+  - id: council-ceo
+    config: {apiBaseUrl: http://127.0.0.1:8010/v1, model: council-ceo}
+  - id: council-office
+    config: {apiBaseUrl: http://127.0.0.1:8010/v1, model: council-office}
+  - id: council-product
+    config: {apiBaseUrl: http://127.0.0.1:8010/v1, model: council-product}
+  - id: council-design
+    config: {apiBaseUrl: http://127.0.0.1:8010/v1, model: council-design}
+  - id: council-architect
+    config: {apiBaseUrl: http://127.0.0.1:8010/v1, model: council-architect}
+  - id: council-engineering
+    config: {apiBaseUrl: http://127.0.0.1:8010/v1, model: council-engineering}
+  - id: council-qa-release
+    config: {apiBaseUrl: http://127.0.0.1:8010/v1, model: council-qa-release}
+  - id: council-ai-council
+    config: {apiBaseUrl: http://127.0.0.1:8010/v1, model: council-ai-council}
+  - id: council-growth
+    config: {apiBaseUrl: http://127.0.0.1:8010/v1, model: council-growth}
+  - id: council-money
+    config: {apiBaseUrl: http://127.0.0.1:8010/v1, model: council-money}
+  - id: council-legal-safety
+    config: {apiBaseUrl: http://127.0.0.1:8010/v1, model: council-legal-safety}
+  - id: council-ops-support
+    config: {apiBaseUrl: http://127.0.0.1:8010/v1, model: council-ops-support}
+  - id: council-inspector
+    config: {apiBaseUrl: http://127.0.0.1:8010/v1, model: council-inspector}
+  - id: local-8001
+    config: {apiBaseUrl: http://127.0.0.1:8001/v1, model: qwen3-vl-235b}
+  - id: local-8002
+    config: {apiBaseUrl: http://127.0.0.1:8002/v1, model: gpt-oss-120b}
+  - id: local-8003
+    config: {apiBaseUrl: http://127.0.0.1:8003/v1, model: nemotron-3.5-super-120b}
+  - id: local-8006
+    config: {apiBaseUrl: http://127.0.0.1:8006/v1, model: mistral-medium-3.5}
+  - id: local-8007
+    config: {apiBaseUrl: http://127.0.0.1:8007/v1, model: qwen3-8b}

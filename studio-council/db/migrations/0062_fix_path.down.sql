@@ -1,0 +1,5 @@
+DROP TABLE IF EXISTS shadow_runs;
+DROP TABLE IF EXISTS role_metrics;
+DROP TABLE IF EXISTS complaints;
+DROP TABLE IF EXISTS work_items;
+DROP TABLE IF EXISTS procedures;

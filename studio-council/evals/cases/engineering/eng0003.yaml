@@ -1,0 +1,6 @@
+id: eng0003
+role: engineering
+input: {"task": "ship the gate"}
+assertions:
+  - kind: banned
+    phrase: NEVER_BAN_THIS
