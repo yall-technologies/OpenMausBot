@@ -1,0 +1,13 @@
+command: python3 -m unittest tests.test_studio_core -q
+exit:0
+--- column proof ---
+project_sheet ['workspace', 'goal', 'users_roles', 'done_when', 'using', 'fixed_rules_json', 'owner_wishes', 'money_limits', 'release_rule', 'proof_accounts_json', 'switched_off_json']
+v_items ['id', 'kind', 'text', 'status', 'workspace', 'workspace_state']
+journey_grid ['workspace', 'journey', 'role', 'principle', 'grade', 'proof_ref']
+decision_log ['id', 'question', 'options_json', 'seats_for', 'seats_against', 'chain', 'decision', 'reasons_for_no', 'owner_seat', 'can_undo', 'governs', 'logged_at', 'logged_after_work']
+approvals ['id', 'change', 'owner_words_or_link', 'at', 'backup', 'undo_tried']
+attorney_list ['question', 'cited_rule', 'item', 'answer', 'at']
+guards ['name', 'where_set', 'state', 'last_wrong_move_test', 'result']
+organizational_memory ['id', 'kind', 'title', 'body', 'workspace', 'role', 'task_kind', 'source_ref', 'trust', 'embedding', 'embedding_model', 'embedding_dim', 'uses', 'last_used', 'created_at']
+--- horsegpt diff ---
+no horsegpt paths
