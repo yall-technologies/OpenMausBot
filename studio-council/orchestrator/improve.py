@@ -6,6 +6,7 @@ from pathlib import Path
 from orchestrator.db import improve_io as io
 from orchestrator.evals_run import parse_case, run_case, run_suite
 from orchestrator.fix_files import apply_patch, commit_paths, unified_diff
+from orchestrator.rule_provenance import blocked_addition
 
 LOCK_TESTS = ("tool", "process", "unmeasured", "recall", "spec", "prompt")
 SOURCES = ("root_causes", "complaint", "night", "local_audit")
@@ -88,6 +89,9 @@ def _propose(conn, *, root, now, phoenix_url, kind, target_path, new_text, case_
     target = root / target_path
     old = target.read_text() if target.exists() else ""
     diff = unified_diff(target_path, old, new_text)
+    blocked = blocked_addition(conn, target_path, diff)
+    if blocked:
+        raise ProposalRefused("a stop with none of the Owner's words: " + blocked)
     case_path = root / "evals" / "cases" / "proposed" / f"{case_id}.yaml"
     case_path.parent.mkdir(parents=True, exist_ok=True)
     case_path.write_text(case_text)

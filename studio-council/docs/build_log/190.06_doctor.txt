@@ -1,0 +1,6 @@
+$ python3 -m pytest tests/test_shadow.py::ShadowTest::test_doctor_prints_the_installed_tuner_and_exporter -q --tb=line
+start: 2026-12-18T12:22:13Z
+.                                                                        [100%]
+1 passed in 0.09s
+exit:0
+end: 2026-12-18T12:22:13Z

@@ -92,6 +92,9 @@ def _write_report(conn, studio: Path, tracker: Path, now: str, canary_result: di
         "causes " + json.dumps(numbers["causes"], sort_keys=True),
         canary_line,
     ]
+    extra = studio / "reports" / "night" / now[:10] / "line13.txt"
+    if extra.is_file():
+        lines.append(extra.read_text().strip())
     text = "\n".join(lines) + "\n"
     folder = guard(studio / "reports" / "daily", studio, tracker)
     folder.mkdir(parents=True, exist_ok=True)
@@ -198,6 +201,7 @@ def run(conn, studio: Path, tracker: Path, now: str, *, crash_after: int | None 
         (3, lambda: _causes(conn, now)),
         (4, lambda: _turns(conn, studio, tracker, now, seats_from(config), proxy, night_log, False)),
         (5, lambda: _turns(conn, studio, tracker, now, seats_from(config), proxy, night_log, True)),
+        (9, lambda: _mine(conn, studio, now, day, proxy, seats_from(config))),
         (6, lambda: _fixes(conn, studio, now)),
         (7, lambda: housekeeping(conn, studio, tracker, now, lambda path: guard(path, studio, tracker), lambda line: _log(night_log, line))),
         (8, lambda: _write_report(conn, studio, tracker, now, _saved_canary(day))),
@@ -235,6 +239,15 @@ def _canary(conn, studio, tracker, now, day, name) -> dict:
     result = canary.run_case(conn, studio, now, name)
     guard(day / "canary.json", studio, tracker).write_text(json.dumps(result))
     return result
+
+
+def _mine(conn, studio: Path, now: str, day: Path, proxy: Path, seats: list[dict]) -> dict:
+    from orchestrator.reflective import propose_for_role
+    from orchestrator.transcript_miner import mine
+    mined = mine(conn, studio, now, proxy, seats)
+    for role in COUNCILS:
+        propose_for_role(conn, studio, role, now)
+    return mined
 
 
 def _causes(conn, now: str) -> int:

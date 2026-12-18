@@ -1,0 +1,6 @@
+$ python3 -m pytest tests/test_local_audit.py::LocalAuditTest::test_the_twenty_first_minute_escalates_and_targets_follow_the_rule -q --tb=line
+start: 2026-12-18T12:22:14Z
+.                                                                        [100%]
+1 passed in 0.06s
+exit:0
+end: 2026-12-18T12:22:14Z

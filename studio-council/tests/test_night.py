@@ -89,6 +89,7 @@ class NightTest(unittest.TestCase):
             self.assertEqual(result["canary"]["tag"], "tool")
             page = Path(result["report"]).read_text()
             self.assertIn("canary caught", page)
+            self.assertIn("13 MEMORY", page)
             self.assertNotIn("RED", page)
             order = planted["conn"].execute("SELECT complaint_id FROM improvements ORDER BY rowid").fetchall()
             self.assertGreaterEqual(len(order), 1)

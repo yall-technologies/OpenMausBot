@@ -1,0 +1,6 @@
+$ python3 -m pytest tests/test_local_audit.py::LocalAuditTest::test_three_signatures_two_wrongs_a_complaint_and_a_trigger_each_start_one -q --tb=line
+start: 2026-12-18T12:22:14Z
+.                                                                        [100%]
+1 passed in 0.06s
+exit:0
+end: 2026-12-18T12:22:14Z
