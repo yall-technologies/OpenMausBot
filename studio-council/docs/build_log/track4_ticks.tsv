@@ -525,23 +525,6 @@ box_id	status	proof_file	test_cmd	commit_sha
 225.03	MAC_ONLY	studio-council/docs/build_log/225.03_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
 225.07	MAC_ONLY	studio-council/docs/build_log/225.07_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
 242	MAC_ONLY	studio-council/docs/build_log/242_external.txt	uname -s	36bdba2967b6e04a2a6d1066c3752b5f05f94394
-028	DONE	studio-council/docs/build_log/028_R-104.txt	python3 -m pytest tests/test_desk.py -q	36bdba2967b6e04a2a6d1066c3752b5f05f94394
-030	DONE	studio-council/docs/build_log/030_R-139.txt	python3 -m pytest tests/test_stage_prompt.py -q	36bdba2967b6e04a2a6d1066c3752b5f05f94394
-041	DONE	studio-council/docs/build_log/041_R-36.txt	python3 -m pytest tests/test_router_vs_fixed.py -q	36bdba2967b6e04a2a6d1066c3752b5f05f94394
-042	DONE	studio-council/docs/build_log/042_R-143.txt	python3 -m pytest tests/test_debate_view.py -q	36bdba2967b6e04a2a6d1066c3752b5f05f94394
-049	DONE	studio-council/docs/build_log/049_R-37.txt	python3 -m pytest tests/test_ledger.py -q	36bdba2967b6e04a2a6d1066c3752b5f05f94394
-051	DONE	studio-council/docs/build_log/051_R-114.txt	python3 -m pytest tests/test_term_targets.py -q	36bdba2967b6e04a2a6d1066c3752b5f05f94394
-052	DONE	studio-council/docs/build_log/052_R-117.txt	python3 -m pytest tests/test_handoff_check.py -q	36bdba2967b6e04a2a6d1066c3752b5f05f94394
-053	DONE	studio-council/docs/build_log/053_R-38.txt	python3 -m pytest tests/test_supersede.py -q	36bdba2967b6e04a2a6d1066c3752b5f05f94394
-054	DONE	studio-council/docs/build_log/054_R-39.txt	python3 -m pytest tests/test_fresh.py -q	36bdba2967b6e04a2a6d1066c3752b5f05f94394
-055	DONE	studio-council/docs/build_log/055_R-40.txt	python3 -m pytest tests/test_gate_stale.py -q	36bdba2967b6e04a2a6d1066c3752b5f05f94394
-056	DONE	studio-council/docs/build_log/056_R-42.txt	python3 -m pytest tests/test_rule_provenance.py -q	36bdba2967b6e04a2a6d1066c3752b5f05f94394
-058	DONE	studio-council/docs/build_log/058_R-45.txt	python3 -m pytest tests/test_idea_index.py -q	36bdba2967b6e04a2a6d1066c3752b5f05f94394
-060	DONE	studio-council/docs/build_log/060_R-47.txt	python3 -m pytest tests/test_replug.py -q	36bdba2967b6e04a2a6d1066c3752b5f05f94394
-061	DONE	studio-council/docs/build_log/061_R-95.txt	python3 -m pytest tests/test_harness.py tests/test_council_checks.py -q	36bdba2967b6e04a2a6d1066c3752b5f05f94394
-062	DONE	studio-council/docs/build_log/062_R-98.txt	python3 -m pytest tests/test_loop_guard.py -q	36bdba2967b6e04a2a6d1066c3752b5f05f94394
-063	DONE	studio-council/docs/build_log/063_R-96.txt	python3 -m pytest tests/test_council_checks.py -q	36bdba2967b6e04a2a6d1066c3752b5f05f94394
-064	DONE	studio-council/docs/build_log/064_R-97.txt	python3 -m pytest tests/test_specialists.py -q	36bdba2967b6e04a2a6d1066c3752b5f05f94394
 196.01	DONE	studio-council/docs/build_log/196.01_andy_voice.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
 201.09	DONE	studio-council/docs/build_log/201.09_ported.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
 201.11	DONE	studio-council/docs/build_log/201.11_studio_tables.txt	python3 -m pytest tests/test_t4_wave12.py -q --tb=line	36bdba2967b6e04a2a6d1066c3752b5f05f94394
