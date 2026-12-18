@@ -9,6 +9,7 @@ from orchestrator import canary
 from orchestrator.bot_route import COUNCILS
 from orchestrator.day_pack import write_packs
 from orchestrator.db import improve_io, night_io
+from orchestrator.memory_review import recheck
 from orchestrator.night_house import run as housekeeping
 from orchestrator.night_turn import CLOUD, NightRefused, ask, cloud_call, keep, seats_from
 from orchestrator.root_cause import classify
@@ -156,6 +157,7 @@ def run(conn, studio: Path, tracker: Path, now: str, *, crash_after: int | None 
     night_log = day / "night.log"
     attempt = datetime.strptime(now, "%Y-%m-%d %H:%M:%S").timetuple().tm_yday
     night_io.ensure_night(conn, str(studio / "workspaces" / "nightrun"), "night-run", now)
+    recheck(conn, now)
     conn.commit()
     try:
         cloud_call(proxy, CLOUD)

@@ -1,0 +1,5 @@
+$ uname -s; test -d "$HOME/Library/Application Support" && echo mac-settings || echo no-mac-settings
+Linux
+no-mac-settings
+exit:0
+MAC_ONLY: MausBot Chatterbox settings live in the Mac app. This host has no Mac settings store, and those settings are not edited from here.

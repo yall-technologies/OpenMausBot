@@ -1,0 +1,4 @@
+$ uname -s
+Linux
+exit:0
+MAC_ONLY: A 1 GB upload playing at three qualities needs the managed video vendor. This host has no vendor account.

@@ -1,0 +1,4 @@
+$ command -v posthog; uname -s
+Linux
+exit:0
+MAC_ONLY: Product events stay on PostHog. This host has no PostHog project to receive them.

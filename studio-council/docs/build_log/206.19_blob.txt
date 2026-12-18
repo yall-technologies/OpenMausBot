@@ -1,0 +1,6 @@
+$ python3 -m pytest tests/test_t4_wave11.py -q --tb=line
+start: 2026-12-18T13:07:12Z
+..                                                                       [100%]
+2 passed in 1.58s
+exit:0
+end: 2026-12-18T13:07:14Z

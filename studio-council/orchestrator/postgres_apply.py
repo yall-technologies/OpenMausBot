@@ -7,12 +7,19 @@ ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "db" / "postgres"
 
 
+FORBIDDEN = "20261217170000_idea_to_operation.sql"
+
+
 def files(down: bool) -> list[Path]:
     if down:
-        found = sorted(FOLDER.glob("[0-9]*_*.down.sql"), reverse=True)
-    else:
-        found = sorted(path for path in FOLDER.glob("[0-9]*_*.sql") if not path.name.endswith(".down.sql"))
-    return found
+        found = sorted(
+            path for path in FOLDER.glob("[0-9]*_*.down.sql") if path.name != FORBIDDEN
+        )
+        return list(reversed(found))
+    return sorted(
+        path for path in FOLDER.glob("[0-9]*_*.sql")
+        if not path.name.endswith(".down.sql") and path.name != FORBIDDEN
+    )
 
 
 def psql(database: str, args: list[str]) -> subprocess.CompletedProcess[str]:

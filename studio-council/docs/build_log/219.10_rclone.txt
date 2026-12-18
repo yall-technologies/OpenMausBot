@@ -1,0 +1,4 @@
+$ command -v rclone; uname -s
+Linux
+exit:0
+MAC_ONLY: The nightly file copy is rclone to a second location. rclone is not installed here.

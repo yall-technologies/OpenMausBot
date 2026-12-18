@@ -1,0 +1,3 @@
+$ sudo -u postgres psql -d postgres -tAc "select name from pg_available_extensions where name = 'pgmq'"
+exit:0
+MAC_ONLY: pgmq is not available on this Postgres. Installing it is the live LLM Council database.

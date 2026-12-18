@@ -1,0 +1,12 @@
+alter table council.steps drop column if exists app_slug;
+alter table council.steps drop column if exists tenant_id;
+drop table if exists app_alpha.notes;
+drop view if exists platform.member_bridge;
+drop table if exists platform.group_members;
+drop table if exists platform.barn_members;
+drop table if exists platform.org_members;
+drop table if exists wheel.ripple_edges;
+drop table if exists wheel.wheel_seats;
+drop table if exists wheel.projects;
+drop role if exists migrator;
+drop role if exists anon;

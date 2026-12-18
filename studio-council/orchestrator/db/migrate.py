@@ -4,9 +4,13 @@ import sqlite3
 from pathlib import Path
 
 
+FORBIDDEN = "20261217170000_idea_to_operation.sql"
+
+
 def migration_files(folder: Path) -> list[Path]:
     return sorted(
-        path for path in folder.glob("[0-9]*.sql") if not path.name.endswith(".down.sql")
+        path for path in folder.glob("[0-9]*.sql")
+        if not path.name.endswith(".down.sql") and path.name != FORBIDDEN
     )
 
 
