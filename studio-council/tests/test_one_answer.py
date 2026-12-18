@@ -36,7 +36,9 @@ class OneAnswerTest(unittest.TestCase):
             self.assertEqual(held["spoken"], line)
             self.assertEqual(held["state"], "holding")
             self.assertIsNone(fact["spoken"])
-            done = finish_phone(conn, "call1", "The gate is caught.")
+            with self.assertRaises(PermissionError):
+                finish_phone(conn, "call1", "The gate is caught.")
+            done = finish_phone(conn, "call1", "The gate is caught.", pack_id="pack-1", gate_ok=True)
             self.assertEqual(done["state"], "answered")
             self.assertEqual(done["spoken"], "The gate is caught.")
             combined = interrupt(conn, "call2", "first words", "second words")

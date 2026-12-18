@@ -48,7 +48,9 @@ def phone(conn, message_id: str, text: str, when: str) -> dict:
     return {"spoken": text, "state": row["state"]}
 
 
-def finish_phone(conn, message_id: str, answer_text: str) -> dict:
+def finish_phone(conn, message_id: str, answer_text: str, *, pack_id: str | None = None, gate_ok: bool = False) -> dict:
+    if not pack_id or not gate_ok:
+        raise PermissionError("answer only after the pack and the gate")
     reply_io.set_claim(conn, message_id, "answered", json.dumps([answer_text]))
     return {"spoken": answer_text, "state": "answered"}
 
@@ -58,11 +60,26 @@ def interrupt(conn, message_id: str, first: str, second: str) -> dict:
     return {"spoken": f"{first} {second}".strip(), "state": "answered"}
 
 
-def bare_yes(conn, words: str) -> str | None:
+def bare_yes(conn, words: str, when: str = "2026-12-18 01:00:00"):
     if words.strip().lower() not in BARE:
         return None
     open_rows = reply_io.open_questions(conn)
-    if len(open_rows) <= 1:
-        return None
-    names = "; ".join(row["text"] for row in open_rows)
-    return f"Which of these: {names}?"
+    if len(open_rows) == 1:
+        reply_io.answer_question(conn, open_rows[0]["id"], words)
+        from orchestrator.db.turn_event import start_turn
+        start_turn(conn, "yes-" + open_rows[0]["id"], when)
+        return {"started": True, "question": open_rows[0]["text"]}
+    if len(open_rows) > 1:
+        names = "; ".join(row["text"] for row in open_rows)
+        return f"Which of these: {names}?"
+    return None
+
+
+def speak_council(status_line: str, reply: str, action_id: str) -> dict:
+    if not status_line or not action_id:
+        raise ValueError("the phone line says once what is running")
+    return {"spoken": reply, "status": status_line, "action_id": action_id}
+
+
+def write_ledger(*_args) -> None:
+    raise PermissionError("the phone line writes nothing to the ledger")

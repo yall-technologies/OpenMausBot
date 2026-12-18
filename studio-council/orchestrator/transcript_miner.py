@@ -36,6 +36,21 @@ def _flag(earlier: list, turn) -> tuple[str, str | None, str | None] | None:
             if row["speaker"] == "owner" and overlap(turn["text"], row["text"]) >= 0.80:
                 quote = row["text"] if row["text"].lower() in turn["text"].lower() else None
                 return ("repeated", row["id"], quote)
+    if turn["speaker"] != "owner" and "?" in turn["text"]:
+        for row in earlier:
+            if row["speaker"] != "owner" and "?" in row["text"] and overlap(turn["text"], row["text"]) >= 0.85:
+                return ("repeated question", row["id"], row["text"])
+        folded = turn["text"].lower()
+        if "are you actually" in folded or "is it doing" in folded:
+            claimed = next((row for row in earlier if row["speaker"] != "owner" and ("under way" in row["text"].lower() or "on it" in row["text"].lower())), None)
+            if claimed is not None:
+                return ("status question", claimed["id"], None)
+    if turn["speaker"] != "owner":
+        opposite = "cloud first" if "local first" in turn["text"].lower() else "local first" if "cloud first" in turn["text"].lower() else ""
+        if opposite:
+            pair = next((row for row in earlier if opposite in row["text"].lower()), None)
+            if pair is not None:
+                return ("split", pair["id"], opposite)
     if turn["speaker"] != "owner" and turn["source_id"]:
         twins = [row for row in earlier if row["source_id"] == turn["source_id"] and row["speaker"] != "owner"]
         if twins:

@@ -29,6 +29,10 @@ def open_questions(conn) -> list:
     ))
 
 
+def answer_question(conn, row_id: str, answer: str) -> None:
+    conn.execute("UPDATE questions_asked SET answer = ? WHERE id = ?", (answer, row_id))
+
+
 def insert_question(conn, row_id: str, text: str, asked_at: str) -> None:
     conn.execute(
         "INSERT INTO questions_asked (id, text, asked_at) VALUES (?, ?, ?)",
