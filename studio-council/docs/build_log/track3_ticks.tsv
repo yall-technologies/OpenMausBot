@@ -233,3 +233,80 @@ box_id	status	proof_file	test_cmd	commit_sha
 144.04	MAC_ONLY	studio-council/docs/build_log/mac_only_track3.txt	skipped: HorseGPT untouched per owner boundary	d7281272c6853a5ab08c541537432727a5fcda15
 144.07	MAC_ONLY	studio-council/docs/build_log/mac_only_track3.txt	skipped: HorseGPT untouched per owner boundary	d7281272c6853a5ab08c541537432727a5fcda15
 144.26	MAC_ONLY	studio-council/docs/build_log/mac_only_track3.txt	skipped: HorseGPT untouched per owner boundary	d7281272c6853a5ab08c541537432727a5fcda15
+138.07	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.08	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.09	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.10	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.11	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.13	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.14	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.15	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.16	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.17	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.18	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.19	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.20	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.21	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.23	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.24	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.25	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.26	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.27	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.28	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.29	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.30	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.31	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.33	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.35	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.36	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.37	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.38	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.39	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.40	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.41	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.42	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.43	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.44	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.45	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.46	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.47	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.48	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.49	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.50	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.52	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.53	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.54	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.55	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.56	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.57	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.58	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+141	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+141.01	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+141.02	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+141.03	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+141.04	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+142.01	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+144.27	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+144.28	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+146	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+146.01	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+146.02	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+146.03	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+146.04	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+146.05	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+146.06	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+146.07	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+146.08	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+146.09	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+146.10	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+146.11	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+146.12	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+146.13	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+146.14	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+146.16	DONE	studio-council/docs/build_log/wave6.txt	python3 -m pytest tests/test_wave6.py --tb=short	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.12	MAC_ONLY	studio-council/docs/build_log/mac_only_track3.txt	skipped: HorseGPT untouched per owner boundary	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.22	MAC_ONLY	studio-council/docs/build_log/mac_only_track3.txt	skipped: HorseGPT untouched per owner boundary	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.32	MAC_ONLY	studio-council/docs/build_log/mac_only_track3.txt	skipped: HorseGPT untouched per owner boundary	5dd389d423a838e745d5b1a8b6ae38f19797276a
+138.34	MAC_ONLY	studio-council/docs/build_log/mac_only_track3.txt	skipped: HorseGPT untouched per owner boundary	5dd389d423a838e745d5b1a8b6ae38f19797276a
+142	MAC_ONLY	studio-council/docs/build_log/mac_only_track3.txt	skipped: HorseGPT untouched per owner boundary	5dd389d423a838e745d5b1a8b6ae38f19797276a
+142.02	MAC_ONLY	studio-council/docs/build_log/mac_only_track3.txt	skipped: HorseGPT untouched per owner boundary	5dd389d423a838e745d5b1a8b6ae38f19797276a
