@@ -5,6 +5,7 @@ from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from orchestrator.phase7_routes import route_phase7
+from orchestrator.wave6_routes import route_wave6
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
@@ -213,6 +214,9 @@ def route(studio, method: str, path: str, body: dict, query: dict, ui_dir: Path)
     if method == "POST" and path == "/api/design":
         return 200, {"problems": studio.design(Path(body["root"]), body["now"])}, "application/json"
     handled = route_phase7(studio, method, path, body)
+    if handled is not None:
+        return handled
+    handled = route_wave6(studio, method, path, body)
     if handled is not None:
         return handled
     if method == "GET" and path == "/mission":

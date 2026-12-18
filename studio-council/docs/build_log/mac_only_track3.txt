@@ -23,3 +23,11 @@ Wave 5 HorseGPT boundary. These boxes need a file, command, or database in the r
 144.01 and 144.02 web/scripts/policy-templates and web/tests/unit/miniapp-table.test.mjs.
 144.07 templates derived from the HorseGPT CI database policies.
 144.26 a migration proved on a Supabase preview branch.
+
+Wave 6 HorseGPT boundary. HorseGPT untouched per owner boundary.
+
+138.12 npm run test:db on the HorseGPT app.
+138.22 apply, undo, apply on the CI Postgres.
+138.32 the slug route on today's live hosting.
+138.34 the Vercel release job adding a domain.
+142 and 142.02 a test subdomain served over HTTPS by HorseGPT.
