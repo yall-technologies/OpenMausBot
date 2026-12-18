@@ -1,5 +1,6 @@
 """HTTP for screen signals, a planted drop, and a design trial."""
 
+from orchestrator.preview_loop import answer_journey, close_note, open_preview, view
 from orchestrator.screen_signals import (
     from_audit, from_journey, from_owner, from_posthog, hold_level, night_score,
     plan_signals, ship_trial,
@@ -11,9 +12,22 @@ def route_wave11(studio, method: str, path: str, body: dict, query: dict):
     conn = studio.unit.conn
     if method == "GET" and path == "/api/signals/columns":
         return 200, {"columns": signal_columns(conn)}, "application/json"
+    if method == "GET" and path == "/api/preview":
+        return 200, view(studio, query.get("release", [""])[0], query.get("now", [""])[0]), "application/json"
     if method == "GET" and path == "/api/signals/recall":
         screen_type = query.get("screen_type", [""])[0]
         return 200, {"patterns": recall_patterns(conn, screen_type)}, "application/json"
+    if method == "POST" and path.startswith("/api/preview/"):
+        with studio.unit.transaction():
+            if path == "/api/preview/open":
+                return 200, open_preview(studio, body["release"], body["journeys"], body.get("verdict_at"), body["now"]), "application/json"
+            if path == "/api/preview/answer":
+                return 200, answer_journey(studio, body["release"], body["name"], body["kind"], body.get("note"), body["now"]), "application/json"
+            if path == "/api/preview/close":
+                return 200, close_note(
+                    studio, body["release"], body["item"], body["proof_ref"], body["proof_by"], body["worker"], body["now"],
+                ), "application/json"
+        return None
     if method != "POST" or not path.startswith("/api/signals/"):
         return None
     app, screen, period = body["app"], body["screen"], body.get("period", "2026-12-18")
