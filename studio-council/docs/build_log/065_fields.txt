@@ -1,0 +1,6 @@
+COMMAND: python3 -m pytest studio-council/tests/test_brief_fields.py -q
+START: 2026-12-18T11:50:49Z
+.                                                                        [100%]
+1 passed in 0.57s
+EXIT:0
+END: 2026-12-18T11:50:50Z

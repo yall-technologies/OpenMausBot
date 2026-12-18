@@ -12,8 +12,13 @@ from orchestrator.db.tx import open_db
 from orchestrator.escalation import EscalationError
 from orchestrator.paths import ROOT
 from orchestrator.plan_b import PlanError
+from orchestrator.db.demo_seed import seed_demo
+from orchestrator.model_probe import ProbeError, probe_models, write_notes
+from orchestrator.research_run import run_research
+from orchestrator.intent_check import validate_disagreement
+from orchestrator.serve_andy import andy_packet, store_intent
 from orchestrator.serve_brakes import apply_brake, apply_escalation, set_pause
-from orchestrator.serve_briefs import compile_many
+from orchestrator.serve_briefs import compile_many, jail, jail_new
 from orchestrator.serve_plans import simulate
 
 UI = ROOT / "ui"
@@ -21,6 +26,8 @@ MIGRATIONS = (
     "0001_studio_core.sql",
     "0020_briefs.sql",
     "0021_brakes.sql",
+    "0022_intent.sql",
+    "0023_memory_guard.sql",
     "0024_planner.sql",
     "0028_plan_graph.sql",
 )
@@ -96,6 +103,8 @@ class StudioHandler(BaseHTTPRequestHandler):
             status, body = 403, {"error": str(exc)}
         except ValueError as exc:
             status, body = 422, {"error": str(exc)}
+        except ProbeError as exc:
+            status, body = 422, {"error": str(exc)}
         self._send(status, body)
 
     def _post(self, path: str, payload: dict) -> tuple[int, dict]:
@@ -112,6 +121,26 @@ class StudioHandler(BaseHTTPRequestHandler):
             return 200, set_pause(app["conn"], True)
         if path == "/v1/resume":
             return 200, set_pause(app["conn"], False)
+        if path == "/v1/andy/packet":
+            return 200, andy_packet(app["conn"], str(payload.get("owner_text") or ""), str(payload.get("workspace") or ""))
+        if path == "/v1/intent":
+            return 200, store_intent(app["conn"], str(payload.get("text") or ""), str(payload.get("inbox_id") or ""))
+        if path == "/v1/disagreement":
+            validate_disagreement(payload)
+            return 200, {"ok": True}
+        if path == "/v1/models/probe":
+            notes = probe_models(str(payload.get("base_url") or ""))
+            target = jail_new(app["work_root"], str(payload.get("out") or "model_notes.json"))
+            if target.is_dir():
+                target = target / "model_notes.json"
+            write_notes(target, notes)
+            return 200, {"notes": notes, "path": str(target)}
+        if path == "/v1/research":
+            worktree = jail(app["work_root"], str(payload.get("worktree") or "demo"))
+            return 200, run_research(
+                app["conn"], worktree, str(payload.get("topic") or ""),
+                list(payload.get("urls") or []), str(payload.get("question") or ""),
+            )
         return 404, {"error": "not found"}
 
     def _send(self, status: int, body: dict) -> None:
@@ -134,6 +163,7 @@ def serve(db_path: Path, work_root: Path, host: str = "127.0.0.1", port: int = 0
     conn = open_db(db_path)
     prepare(conn)
     ensure_demo(work_root)
+    seed_demo(conn, work_root.resolve())
     httpd = ThreadingHTTPServer((host, port), StudioHandler)
     httpd.app = {
         "conn": conn,

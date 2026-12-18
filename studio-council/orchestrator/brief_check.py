@@ -84,9 +84,13 @@ def check_brief(brief: dict, owner_text: str, worktree: Path, schemas: Path) -> 
         if value is None or value == "" or value == []:
             raise BriefError(f"empty field {field}")
     if brief["role"] not in ROLES and brief["role"] != "hands":
-        raise BriefError("role")
+        raise BriefError("role is not one of the 16")
     if word_count(str(brief["goal"])) > 40 or "and also" in str(brief["goal"]).lower():
         raise BriefError("goal")
+    if not str(brief["constraints"]).strip():
+        raise BriefError("constraints")
+    if not str(brief["out_of_scope"]).strip():
+        raise BriefError("out_of_scope")
     if _same_sentence(str(brief["why"]), owner_text):
         raise BriefError("why")
     for rel in context_paths(brief["context"]):

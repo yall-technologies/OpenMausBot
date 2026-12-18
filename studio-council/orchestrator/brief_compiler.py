@@ -8,6 +8,7 @@ from orchestrator.brief_check import BriefError, check_brief
 from orchestrator.brief_roles import BP3, RACE_LINES, template_name
 from orchestrator.brief_text import render_brief, similarity
 from orchestrator.code_pack import pack_text
+from orchestrator.model_probe import apply_notes
 from orchestrator.db.briefs_io import briefs_for, insert_brief
 from orchestrator.paths import ROOT
 
@@ -51,12 +52,14 @@ def compile_brief(
     recall_ids: list[str] | None = None,
     ledger_rows: list[dict] | None = None,
     pack: dict | None = None,
+    model: str | None = None,
+    notes: dict | None = None,
     created_at: str = "2026-12-18T00:00:00Z",
 ) -> dict:
+    check_brief(brief, owner_text, worktree, SCHEMAS)
     template = TEMPLATES / f"{template_name(brief['role'])}.md"
     if not template.is_file():
         raise BriefError(f"missing template {template.name}")
-    check_brief(brief, owner_text, worktree, SCHEMAS)
     rendered = render_brief(
         brief,
         template.read_text(),
@@ -68,6 +71,8 @@ def compile_brief(
         rendered += BP3 + "\nChain: " + (brief.get("chain") or "this item moves the named number") + "\n"
     if pack:
         rendered += "\n" + pack_text(pack) + "\n"
+    if model and notes and model in notes:
+        rendered = apply_notes(rendered, notes[model], str(brief.get("constraints", "")))
     rendered = strip_unsourced(rendered, [row.get("quote", "") for row in (ledger_rows or [])])
     for other in siblings or []:
         if similarity(rendered, other) > 0.80:

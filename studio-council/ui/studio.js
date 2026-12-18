@@ -102,6 +102,23 @@ document.querySelector("#pause").addEventListener("click", async () => {
   }
 });
 
+document.querySelector("#packet").addEventListener("click", async () => {
+  const error = document.querySelector("#packet-error");
+  error.hidden = true;
+  try {
+    const body = await post("/v1/andy/packet", {
+      owner_text: document.querySelector("#owner").value,
+      workspace: "barn",
+    });
+    const roles = body.roles.join(", ");
+    show("#packet-result", `Source material. Workspace ${body.workspace.slug}. ${body.lessons.length} lessons. Roles ${roles}.`, false);
+  } catch (err) {
+    error.hidden = false;
+    error.textContent = err.message;
+    document.querySelector("#packet-result").textContent = "No packet yet.";
+  }
+});
+
 document.querySelector("#forecast").addEventListener("click", async () => {
   const error = document.querySelector("#forecast-error");
   error.hidden = true;

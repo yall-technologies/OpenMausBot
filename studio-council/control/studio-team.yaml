@@ -1,3 +1,35 @@
 skills:
   - file: control/skills/playbook_import.md
     enabled: true
+
+bots:
+  ceo:
+    soul: control/souls/ceo.md
+  engineering:
+    soul: control/souls/engineering.md
+  office:
+    soul: control/souls/office.md
+  product:
+    soul: control/souls/product.md
+  design:
+    soul: control/souls/design.md
+  architect:
+    soul: control/souls/architect.md
+  qa-release:
+    soul: control/souls/qa-release.md
+  ai-council:
+    soul: control/souls/ai-council.md
+  growth:
+    soul: control/souls/growth.md
+  money:
+    soul: control/souls/money.md
+  legal-safety:
+    soul: control/souls/legal-safety.md
+  ops-support:
+    soul: control/souls/ops-support.md
+  inspector:
+    soul: control/souls/inspector.md
+  hands:
+    soul: control/souls/hands.md
+  andy-voice:
+    soul: control/souls/andy-voice.md

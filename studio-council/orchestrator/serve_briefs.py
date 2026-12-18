@@ -7,6 +7,15 @@ from orchestrator.brief_compiler import compile_brief
 from orchestrator.db.tx import transaction
 
 
+def jail_new(work_root: Path, raw: str) -> Path:
+    root = work_root.resolve()
+    candidate = Path(raw)
+    path = candidate.resolve() if candidate.is_absolute() else (root / candidate).resolve()
+    if path != root and root not in path.parents:
+        raise PermissionError("path is outside the studio root")
+    return path
+
+
 def jail(work_root: Path, raw: str) -> Path:
     root = work_root.resolve()
     candidate = Path(raw)
@@ -44,6 +53,8 @@ def compile_many(conn, work_root: Path, payload: dict) -> list[dict]:
                 recall_ids=list(payload.get("recall_ids") or []),
                 ledger_rows=list(payload.get("ledger_rows") or []),
                 pack=payload.get("pack"),
+                model=payload.get("model"),
+                notes=payload.get("model_notes") or {},
             )
             texts.append(compiled["text"])
             results.append({
