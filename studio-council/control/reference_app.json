@@ -1,0 +1,7 @@
+{
+  "paths": [
+    "web/app/(app)/barn/",
+    "web/lib/barn/",
+    "web/components/barn/"
+  ]
+}

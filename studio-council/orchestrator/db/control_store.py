@@ -60,6 +60,11 @@ class ControlStore:
             (row_id, workspace, seq, title),
         )
 
+    def set_state(self, slug: str, state: str) -> None:
+        updated = self.conn.execute("UPDATE workspaces SET state = ? WHERE slug = ?", (state, slug))
+        if updated.rowcount != 1:
+            raise InboxError(404, "no such workspace")
+
     def pause_workspace(self, slug: str) -> None:
         updated = self.conn.execute("UPDATE workspaces SET paused = 1 WHERE slug = ?", (slug,))
         if updated.rowcount != 1:

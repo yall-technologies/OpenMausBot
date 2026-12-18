@@ -175,7 +175,10 @@ class Studio:
 
     def react_preview(self, preview_id: str, journey: str, answer: str, note: str | None) -> dict:
         with self.unit.transaction():
-            return Preview(self.unit).react(preview_id, journey, answer, note)
+            state = Preview(self.unit).react(preview_id, journey, answer, note)
+            if answer != "yes":
+                self.inbox.file_item(new_id(), "task", note or journey, None, [preview_id])
+            return state
 
     def save_reaction(self, journey: str, answer: str) -> str:
         folder = self.context_root / "acceptance"
