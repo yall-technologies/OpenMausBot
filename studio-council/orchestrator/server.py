@@ -8,6 +8,7 @@ from orchestrator.phase7_routes import route_phase7
 from orchestrator.wave6_routes import route_wave6
 from orchestrator.wave7_routes import route_wave7
 from orchestrator.wave8_routes import route_wave8
+from orchestrator.wave9_routes import route_wave9
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
@@ -90,7 +91,7 @@ def route(studio, method: str, path: str, body: dict, query: dict, ui_dir: Path)
         return 200, {"ok": True, "paused": _paused(studio)}, "application/json"
     if method == "GET" and path == "/":
         return 200, _page(studio, ui_dir), "text/html; charset=utf-8"
-    if method == "GET" and path in {"/inbox.css", "/inbox.js"}:
+    if method == "GET" and path in {"/inbox.css", "/inbox.js", "/tokens.css"}:
         return _static(ui_dir, path[1:])
     if method == "GET" and path == "/api/inbox":
         return 200, _read_items(studio), "application/json"
@@ -148,6 +149,8 @@ def route(studio, method: str, path: str, body: dict, query: dict, ui_dir: Path)
     if method == "POST" and path == "/api/gate-runs":
         return 201, {"id": studio.record_gate(body["workspace"], body["command"], int(body["exit_code"]), body["output_path"], body["now"])}, "application/json"
     if method == "POST" and path == "/api/pause":
+        if not body.get("confirm"):
+            return 409, {"error": "confirm pause"}, "application/json"
         studio.pause_all()
         return 200, {"paused": studio.control.control("paused")}, "application/json"
     if method == "POST" and path == "/api/loops/propose":
@@ -227,9 +230,12 @@ def route(studio, method: str, path: str, body: dict, query: dict, ui_dir: Path)
     handled = route_wave8(studio, method, path, body)
     if handled is not None:
         return handled
+    handled = route_wave9(studio, method, path, body)
+    if handled is not None:
+        return handled
     if method == "GET" and path == "/mission":
         from orchestrator.mission_control import render
-        return 200, render(studio), "text/html; charset=utf-8"
+        return 200, render(studio, query.get("item", [None])[0]), "text/html; charset=utf-8"
     if method == "GET" and path == "/mission.js":
         return _static(ui_dir, "mission.js")
     return 404, {"error": "not found"}, "application/json"

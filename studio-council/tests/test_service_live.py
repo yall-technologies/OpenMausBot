@@ -149,7 +149,7 @@ def test_context_readback_idle_guard_and_pause(tmp_path):
         assert str(extra) in report["unknown_trees"] and extra.exists() and (projects / "rogue").exists()
         assert report["deleted"] == []
         assert any("unregistered worktree" in row["reason"] for row in studio.control.escalations())
-        assert call(base, "POST", "/api/pause", {})[1]["paused"] == "1"
+        assert call(base, "POST", "/api/pause", {"confirm": True})[1]["paused"] == "1"
         assert call(base, "GET", "/health")[1]["paused"] == "1"
         call(base, "POST", "/api/gate-runs", {"workspace": "haybarn", "command": "pytest gates", "exit_code": 0, "output_path": "/tmp/out", "now": NOW})
         assert b"pytest gates" in call(base, "GET", "/")[1]

@@ -49,9 +49,19 @@ async function refresh() {
   }
 }
 
+let pauseAsked = false;
 document.querySelector("#pause").addEventListener("click", async () => {
+  if (!pauseAsked) {
+    pauseAsked = true;
+    showError("Confirm pause");
+    return;
+  }
   try {
-    await readJson(await fetch("/api/pause", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }));
+    await readJson(await fetch("/api/pause", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ confirm: true }),
+    }));
     await refresh();
   } catch (error) {
     showError(error.message);
