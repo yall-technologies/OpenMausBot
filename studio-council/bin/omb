@@ -1,0 +1,2 @@
+#!/bin/sh
+cd "${OMB_DIR:-$HOME/Desktop/AI/06_Projects/01_OpenMausBot}" && exec pnpm --silent omb "$@"
