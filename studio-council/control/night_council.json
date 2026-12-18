@@ -1,0 +1,8 @@
+{
+  "lenses": [
+    {"model": "gpt-oss-120b", "port": 8002},
+    {"model": "nemotron-3.5-super-120b", "port": 8003},
+    {"model": "mistral-medium-3.5", "port": 8006}
+  ],
+  "chairman": {"model": "qwen3-vl-235b", "port": 8001}
+}

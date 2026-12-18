@@ -1,0 +1,10 @@
+{
+  "ref": "vaguebrief",
+  "expect": "prompt",
+  "text": "the brief ignored the owner",
+  "signature": "",
+  "skipped": false,
+  "with_check": true,
+  "rule": "owner_words",
+  "memory": false
+}

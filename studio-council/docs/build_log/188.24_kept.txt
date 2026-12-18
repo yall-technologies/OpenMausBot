@@ -1,0 +1,6 @@
+$ python3 -m pytest tests/test_improve_finish.py::ImproveFinishTest::test_a_trial_that_holds_is_kept_and_its_complaint_is_fixed -q --tb=line
+start: 2026-12-18T12:12:35Z
+.                                                                        [100%]
+1 passed in 0.10s
+exit:0
+end: 2026-12-18T12:12:35Z

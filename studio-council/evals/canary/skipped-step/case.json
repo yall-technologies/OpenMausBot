@@ -1,0 +1,10 @@
+{
+  "ref": "skippedstep",
+  "expect": "process",
+  "text": "the gate step was skipped",
+  "signature": "assertion failed",
+  "skipped": true,
+  "with_check": true,
+  "rule": "none",
+  "memory": false
+}

@@ -1,0 +1,10 @@
+$ tests/e2e/test_night.sh
+start: 2026-12-18T12:12:36Z
+{"paused": false, "report": "/tmp/tmp.UNeLnYlhVK/studio/reports/daily/2026-12-18.md"}
+{"crashed_after": 2}
+{"paused": false, "report": "/tmp/tmp.soEUVeGjU6/studio/reports/daily/2026-12-18.md"}
+{"paused": true, "report": null}
+{"paused": false, "report": "/tmp/tmp.Gerlf2FaEb/studio/reports/daily/2026-12-18.md"}
+night fixture passed
+exit:0
+end: 2026-12-18T12:12:37Z

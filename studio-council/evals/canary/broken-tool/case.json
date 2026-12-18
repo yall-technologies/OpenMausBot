@@ -1,0 +1,10 @@
+{
+  "ref": "brokentool",
+  "expect": "tool",
+  "text": "the tool timed out",
+  "signature": "timeout",
+  "skipped": false,
+  "with_check": true,
+  "rule": "none",
+  "memory": false
+}

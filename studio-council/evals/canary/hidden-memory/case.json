@@ -1,0 +1,10 @@
+{
+  "ref": "hiddenmemory",
+  "expect": "recall",
+  "text": "the proven lesson was hidden",
+  "signature": "",
+  "skipped": false,
+  "with_check": true,
+  "rule": "memory",
+  "memory": true
+}
