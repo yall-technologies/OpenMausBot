@@ -67,6 +67,13 @@ class DailyTest(unittest.TestCase):
             self.assertEqual(conn.total_changes, before)
             for key, value in data["nine"].items():
                 self.assertIn(str(value), html)
+            from orchestrator.db.insert_workspace import insert_workspace
+            insert_workspace(conn, "alphaone", "Alpha", "one", str(studio / "alphaone"), "branch-alpha", NOW)
+            insert_workspace(conn, "betatwo", "Beta", "two", str(studio / "betatwo"), "branch-beta", NOW)
+            html = render(studio, "2026-12-18 01:00:00", conn)
+            self.assertIn('data-audit="everything"', html)
+            self.assertIn('data-audit="alphaone"', html)
+            self.assertIn('data-audit="betatwo"', html)
             press_audit(conn, "studiohello", NOW)
             self.assertEqual(conn.execute("SELECT COUNT(*) FROM audits WHERE trigger = 'button'").fetchone()[0], 1)
             body = packet("the gate is done", "the test failed", "the office council")
@@ -175,6 +182,8 @@ class DailyTest(unittest.TestCase):
                 self.assertIsNotNone(conn.execute("SELECT id FROM audits WHERE trigger = ?", (name,)).fetchone())
             self.assertLess(text.index("RED OR STOPPED"), text.index("1 FOLLOWING"))
             self.assertIn("redloop", text)
+            self.assertIn("bluffs 1", text)
+            self.assertIn("repeated 1", text)
             self.assertIn("VERDICT: RED", text)
             conn.close()
 

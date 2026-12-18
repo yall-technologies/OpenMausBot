@@ -17,6 +17,10 @@ def clear_pause(conn, slug: str) -> None:
     conn.execute("UPDATE system_controls SET value = '0' WHERE key = ?", (f"paused.{slug}",))
 
 
+def count_audits(conn) -> int:
+    return conn.execute("SELECT COUNT(*) FROM audits").fetchone()[0]
+
+
 def insert_audit(conn, row: dict) -> None:
     conn.execute(
         "INSERT INTO audits (id, workspace, started_by, trigger, state, cause_id, report_path, started_at, ended_at)"

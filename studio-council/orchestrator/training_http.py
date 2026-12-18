@@ -7,6 +7,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 
+from orchestrator.db.connect import enable_foreign_keys
 from orchestrator.db import root_cause_io as io
 from orchestrator.replay import ReplayQueued, ReplayRefused, run as replay_run
 from orchestrator.root_cause import classify
@@ -18,7 +19,7 @@ _MAX_BODY = 1_000_000
 def open_tracker(path: Path) -> sqlite3.Connection:
     conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA foreign_keys = ON")
+    enable_foreign_keys(conn)
     return conn
 
 

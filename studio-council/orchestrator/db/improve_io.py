@@ -93,25 +93,16 @@ def file_uses(conn, target_path: str, since: str) -> int:
 
 
 def insert_shadow(conn, *, improvement_id: str, message_id: str, live_result: str, shadow_result: str, now: str) -> str:
-    shadow_id = new_id()
-    conn.execute(
-        "INSERT INTO shadow_runs (id, improvement_id, message_id, live_result, shadow_result, ran_at)"
-        " VALUES (?, ?, ?, ?, ?, ?)",
-        (shadow_id, improvement_id, message_id, live_result, shadow_result, now),
+    from orchestrator.db.shadow_runs import insert_shadow as write_shadow
+    return write_shadow(
+        conn, improvement_id=improvement_id, message_id=message_id,
+        live_result=live_result, shadow_result=shadow_result, now=now,
     )
-    return shadow_id
 
 
 def shadow_won(conn, improvement_id: str) -> bool:
-    rows = list(conn.execute(
-        "SELECT live_result, shadow_result FROM shadow_runs WHERE improvement_id = ?",
-        (improvement_id,),
-    ))
-    if not rows:
-        return False
-    live_hits = sum(row["live_result"] == "hit" for row in rows)
-    shadow_hits = sum(row["shadow_result"] == "hit" for row in rows)
-    return shadow_hits >= live_hits
+    from orchestrator.db.shadow_runs import shadow_won as won
+    return won(conn, improvement_id)
 
 
 def metric_averages(conn, start: str, end: str) -> dict:

@@ -1,0 +1,6 @@
+$ python3 -m pytest tests/test_daily.py::DailyTest::test_each_re_audit_trigger_starts_an_audit -q --tb=line
+start: 2026-12-18T12:34:29Z
+.                                                                        [100%]
+1 passed in 0.06s
+exit:0
+end: 2026-12-18T12:34:30Z

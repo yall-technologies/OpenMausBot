@@ -1,0 +1,9 @@
+{
+  "host": "127.0.0.1",
+  "port": 8012,
+  "speech_model": "not installed",
+  "start_command": "mlx_audio.server --host 127.0.0.1 --port 8012",
+  "call_target": "andy-voice",
+  "auto_speak": false,
+  "address": "http://127.0.0.1:8012"
+}

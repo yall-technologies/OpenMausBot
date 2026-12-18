@@ -8,6 +8,7 @@ from plants import NOW, connect
 from test_improve import _studio
 from orchestrator.db import improve_io as io
 from orchestrator.db import mining_io
+from orchestrator.db import shadow_runs as shadow_table
 from orchestrator.doctor import facts
 from orchestrator.fix_files import unified_diff
 from orchestrator.improve import ProposalRefused, merge, shadow
@@ -50,7 +51,8 @@ class ShadowTest(unittest.TestCase):
             self.assertEqual(watched["won"], 0)
             self.assertEqual(live.read_bytes(), before)
             self.assertEqual(live.stat().st_mtime_ns, stamp)
-            self.assertEqual(conn.execute("SELECT COUNT(*) FROM shadow_runs").fetchone()[0], 50)
+            self.assertEqual(len(shadow_table.rows_for(conn, improvement)), 50)
+            self.assertFalse(shadow_table.shadow_won(conn, improvement))
             with self.assertRaises(ProposalRefused) as caught:
                 merge(conn, improvement, root, now=NOW, reviewer="inspector", decision="approve")
             self.assertIn("shadow has not been won", str(caught.exception))

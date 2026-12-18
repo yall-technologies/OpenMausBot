@@ -23,6 +23,15 @@ class DailyRefused(Exception):
     pass
 
 
+def _repeated(questions: list[str]) -> bool:
+    for index in range(1, len(questions)):
+        left = set(questions[index].lower().split())
+        right = set(questions[index - 1].lower().split())
+        if left and len(left & right) / len(left) >= 0.85:
+            return True
+    return False
+
+
 def _since(now: str) -> str:
     moment = datetime.strptime(now, "%Y-%m-%d %H:%M:%S") - timedelta(days=7)
     return moment.strftime("%Y-%m-%d %H:%M:%S")
@@ -64,12 +73,7 @@ def fired(conn, now: str) -> list[str]:
         names.append("complaint")
     questions = conduct_io.owner_questions(conn)
     bluffs, replies = conduct_io.bluff_rate(conn)
-    repeated = any(
-        len(set(questions[index].lower().split()) & set(questions[index - 1].lower().split()))
-        / max(len(questions[index].split()), 1) >= 0.85
-        for index in range(1, len(questions))
-    )
-    if repeated or (replies and bluffs / replies > 0.05):
+    if _repeated(questions) or (replies and bluffs / replies > 0.05):
         names.append("straight answers")
     return names
 
@@ -140,6 +144,9 @@ def write(conn, studio: Path, now: str, canary: dict | None = None, sentences: l
         f"canary caught tag {canary.get('tag')} expect {canary.get('expect')}" if caught
         else f"canary miss tag {canary.get('tag')} expect {canary.get('expect')}"
     )
+    bluffs, replies = conduct_io.bluff_rate(conn)
+    questions = conduct_io.owner_questions(conn)
+    repeated_questions = _repeated(questions)
     line13 = studio / "reports" / "night" / now[:10] / "line13.txt"
     line14 = studio / "reports" / "night" / now[:10] / "line14.txt"
     sprawl = studio / "reports" / "night" / now[:10] / "sprawl.txt"
@@ -160,7 +167,7 @@ def write(conn, studio: Path, now: str, canary: dict | None = None, sentences: l
         "8 NEEDS A RE-AUDIT " + (", ".join(names) if names else "none"),
         "9 NEEDS YOU Nothing.",
         f"10 LOOPS live UNKNOWN / tripped UNKNOWN / broken {len(loops)}; {sprawl_line}",
-        "11 STRAIGHT ANSWERS replies UNKNOWN / bluffs UNKNOWN / questions UNKNOWN / repeated 0",
+        f"11 STRAIGHT ANSWERS replies {replies} / bluffs {bluffs} / questions {len(questions)} / repeated {int(repeated_questions)}",
         "12 ROUTING jobs UNKNOWN / fell back UNKNOWN / escalations UNKNOWN",
         memory if memory.startswith("13 ") else "13 " + memory,
         conduct if conduct.startswith("14 ") else "14 " + conduct,
