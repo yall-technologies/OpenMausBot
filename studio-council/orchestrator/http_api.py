@@ -1,0 +1,145 @@
+"""Loopback HTTP API for briefs, brakes, and the planner."""
+
+import json
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlparse
+
+from orchestrator.brief_check import BriefError
+from orchestrator.db.apply_sql import apply_dir
+from orchestrator.db.tx import open_db
+from orchestrator.escalation import EscalationError
+from orchestrator.paths import ROOT
+from orchestrator.plan_b import PlanError
+from orchestrator.serve_brakes import apply_brake, apply_escalation, set_pause
+from orchestrator.serve_briefs import compile_many
+from orchestrator.serve_plans import simulate
+
+UI = ROOT / "ui"
+MIGRATIONS = (
+    "0001_studio_core.sql",
+    "0020_briefs.sql",
+    "0021_brakes.sql",
+    "0024_planner.sql",
+    "0028_plan_graph.sql",
+)
+MAX_BODY = 1_000_000
+
+
+def prepare(conn) -> None:
+    apply_dir(conn, ROOT / "db" / "migrations", list(MIGRATIONS))
+
+
+def ensure_demo(work_root: Path) -> Path:
+    demo = work_root / "demo"
+    barn = demo / "web" / "app" / "(app)" / "barn"
+    components = demo / "web" / "components" / "barn"
+    barn.mkdir(parents=True, exist_ok=True)
+    components.mkdir(parents=True, exist_ok=True)
+    page = barn / "page.tsx"
+    stock = components / "Stock.tsx"
+    listing = components / "List.tsx"
+    if not page.exists():
+        page.write_text("export function BarnPage() { return null }\n")
+    if not stock.exists():
+        stock.write_text("export function Stock(level) { return level }\n")
+    if not listing.exists():
+        listing.write_text("export function List() { return null }\n")
+    return demo
+
+
+class StudioHandler(BaseHTTPRequestHandler):
+    server_version = "Studio/1"
+
+    def log_message(self, fmt, *args):
+        return
+
+    def do_GET(self):
+        path = urlparse(self.path).path
+        if path == "/health":
+            self._send(200, {"ok": True})
+            return
+        if path == "/studio.js":
+            self._bytes(200, (UI / "studio.js").read_bytes(), "text/javascript; charset=utf-8")
+            return
+        if path == "/studio.css":
+            self._bytes(200, (UI / "studio.css").read_bytes(), "text/css; charset=utf-8")
+            return
+        if path in ("/", "/studio"):
+            self._bytes(200, (UI / "studio.html").read_bytes(), "text/html; charset=utf-8")
+            return
+        self._send(404, {"error": "not found"})
+
+    def do_POST(self):
+        path = urlparse(self.path).path
+        length = int(self.headers.get("Content-Length") or 0)
+        if length > MAX_BODY:
+            self._send(413, {"error": "body too large"})
+            return
+        raw = self.rfile.read(length) if length else b"{}"
+        try:
+            payload = json.loads(raw.decode())
+        except json.JSONDecodeError:
+            self._send(400, {"error": "body is not json"})
+            return
+        try:
+            with self.server.app["lock"]:
+                status, body = self._post(path, payload)
+        except BriefError as exc:
+            status, body = 422, {"error": str(exc)}
+        except PlanError as exc:
+            status, body = 422, {"error": str(exc)}
+        except EscalationError as exc:
+            status, body = 422, {"error": str(exc)}
+        except PermissionError as exc:
+            status, body = 403, {"error": str(exc)}
+        except ValueError as exc:
+            status, body = 422, {"error": str(exc)}
+        self._send(status, body)
+
+    def _post(self, path: str, payload: dict) -> tuple[int, dict]:
+        app = self.server.app
+        if path == "/v1/briefs":
+            return 200, {"briefs": compile_many(app["conn"], app["work_root"], payload)}
+        if path == "/v1/brakes":
+            return 200, apply_brake(app["conn"], payload)
+        if path == "/v1/escalations":
+            return 200, apply_escalation(app["conn"], payload, app["council"])
+        if path == "/v1/plans/simulate":
+            return 200, simulate(app["conn"], payload)
+        if path == "/v1/pause":
+            return 200, set_pause(app["conn"], True)
+        if path == "/v1/resume":
+            return 200, set_pause(app["conn"], False)
+        return 404, {"error": "not found"}
+
+    def _send(self, status: int, body: dict) -> None:
+        raw = json.dumps(body).encode()
+        self._bytes(status, raw, "application/json; charset=utf-8")
+
+    def _bytes(self, status: int, raw: bytes, content_type: str) -> None:
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(raw)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.end_headers()
+        self.wfile.write(raw)
+
+
+def serve(db_path: Path, work_root: Path, host: str = "127.0.0.1", port: int = 0) -> ThreadingHTTPServer:
+    if host != "127.0.0.1":
+        raise PermissionError("the studio API binds to loopback only")
+    conn = open_db(db_path)
+    prepare(conn)
+    ensure_demo(work_root)
+    httpd = ThreadingHTTPServer((host, port), StudioHandler)
+    httpd.app = {
+        "conn": conn,
+        "work_root": work_root.resolve(),
+        "council": None,
+        "db": Path(db_path),
+        "lock": threading.Lock(),
+    }
+    return httpd

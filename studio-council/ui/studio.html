@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio</title>
+  <link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+  <main>
+    <h1>Studio</h1>
+    <p class="lede">Compile a brief, record a gate, and read the forecast.</p>
+
+    <section aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Brief</h2>
+      <form id="brief-form">
+        <label for="owner">Owner message</label>
+        <textarea id="owner" name="owner" required>I want a barn supply tracker so people stop running out of feed. Low stock should text them. Make it look sharp.</textarea>
+        <label for="goal">Goal for engineering</label>
+        <textarea id="goal" name="goal" required rows="3">Add a supplies module that records stock per barn and flags items below a reorder level.</textarea>
+        <div class="row">
+          <button type="submit" data-testid="compile">Compile brief</button>
+        </div>
+      </form>
+      <p id="brief-error" role="alert" hidden></p>
+      <p id="brief-result" role="status" data-testid="brief-hash">No brief yet.</p>
+    </section>
+
+    <section aria-labelledby="brake-heading">
+      <h2 id="brake-heading">Gate</h2>
+      <form id="brake-form">
+        <label for="signature">Failing check</label>
+        <input id="signature" name="signature" required value="council-json">
+        <div class="row">
+          <button type="submit" data-testid="record-gate">Record gate result</button>
+          <button type="button" class="secondary" id="pause" data-testid="pause">Pause all</button>
+        </div>
+      </form>
+      <p id="brake-error" role="alert" hidden></p>
+      <p id="brake-result" role="status" data-testid="brake-result">No gate result yet.</p>
+    </section>
+
+    <section aria-labelledby="forecast-heading">
+      <h2 id="forecast-heading">Forecast</h2>
+      <p>Six tasks. The long chain is A, B, C, then F.</p>
+      <button type="button" id="forecast" data-testid="forecast">Run forecast</button>
+      <p id="forecast-error" role="alert" hidden></p>
+      <p id="forecast-result" role="status" data-testid="forecast-p50">No forecast yet.</p>
+    </section>
+  </main>
+  <script src="/studio.js"></script>
+</body>
+</html>

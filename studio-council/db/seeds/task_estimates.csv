@@ -1,0 +1,12 @@
+kind,p50_min,p90_min,samples,source
+brief,20,40,0,seed
+work_order,30,60,0,seed
+migration,40,90,0,seed
+server_action,45,90,0,seed
+screen,60,120,0,seed
+component,40,80,0,seed
+e2e_test,30,70,0,seed
+rls_test,25,50,0,seed
+review,20,40,0,seed
+heal,30,70,0,seed
+pr_ci,15,30,0,seed

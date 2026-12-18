@@ -1,0 +1,28 @@
+{
+  "title": "Brief",
+  "type": "object",
+  "required": [
+    "role",
+    "goal",
+    "why",
+    "context",
+    "constraints",
+    "out_of_scope",
+    "output_format",
+    "acceptance",
+    "questions",
+    "expert_frame"
+  ],
+  "properties": {
+    "role": {"type": "string"},
+    "goal": {"type": "string"},
+    "why": {"type": "string"},
+    "context": {},
+    "constraints": {"type": "string"},
+    "out_of_scope": {"type": "string"},
+    "output_format": {"type": "string"},
+    "acceptance": {"type": "array", "minItems": 3},
+    "questions": {"type": "array"},
+    "expert_frame": {"type": "string"}
+  }
+}

@@ -1,0 +1,6 @@
+COMMAND: python3 -m pytest studio-council/tests/planner/test_tables.py -q
+START: 2026-12-18T11:45:04Z
+.                                                                        [100%]
+1 passed in 0.02s
+EXIT:0
+END: 2026-12-18T11:45:04Z

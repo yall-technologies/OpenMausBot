@@ -1,0 +1,108 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f4f1ea;
+  --ink: #1c1915;
+  --muted: #5c564c;
+  --line: #d9d2c5;
+  --paper: #fffdf8;
+  --accent: #0f6b4c;
+  --accent-ink: #ffffff;
+  --danger: #8c2f2f;
+  --danger-bg: #f8e8e4;
+  --focus: #0b57d0;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161410;
+    --ink: #f4f1ea;
+    --muted: #c4bbaa;
+    --line: #3a342c;
+    --paper: #221f1a;
+    --accent: #7dcea8;
+    --accent-ink: #10241b;
+    --danger: #f0b4ae;
+    --danger-bg: #3a2422;
+    --focus: #9ec1ff;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+main {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+h1 { font-size: 1.75rem; font-weight: 600; margin: 0 0 0.25rem; }
+
+.lede { color: var(--muted); margin: 0 0 1.5rem; }
+
+section {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1rem 1.25rem;
+  margin: 0 0 1rem;
+}
+
+h2 { font-size: 1.1rem; margin: 0 0 0.75rem; }
+
+label { display: block; font-size: 0.95rem; margin: 0.75rem 0 0.25rem; }
+
+input, textarea, button {
+  font: inherit;
+  color: inherit;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+textarea { min-height: 6rem; resize: vertical; }
+
+button {
+  margin-top: 0.9rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 0;
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  margin-right: 0.5rem;
+}
+
+button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+[role="status"], [role="alert"] {
+  margin-top: 0.8rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+[role="alert"] { background: var(--danger-bg); color: var(--danger); }
+
+.row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }

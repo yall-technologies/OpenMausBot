@@ -1,0 +1,14 @@
+{
+  "title": "Work order",
+  "type": "object",
+  "required": ["milestone", "files", "steps", "tests", "done_when", "locked_tests", "self_test"],
+  "properties": {
+    "milestone": {"type": "string"},
+    "files": {"type": "array"},
+    "steps": {"type": "array"},
+    "tests": {"type": "array", "minItems": 3},
+    "done_when": {"type": "string"},
+    "locked_tests": {"type": "array"},
+    "self_test": {"type": "string"}
+  }
+}

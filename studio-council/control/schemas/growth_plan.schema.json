@@ -1,0 +1,15 @@
+{
+  "title": "Growth plan",
+  "type": "object",
+  "required": ["promise", "headlines", "announcement", "channel_tests"],
+  "properties": {
+    "promise": {"type": "string"},
+    "headlines": {"type": "array", "minItems": 3, "maxItems": 3},
+    "announcement": {"type": "string", "maxWords": 60},
+    "channel_tests": {
+      "type": "array",
+      "minItems": 3,
+      "items": {"required": ["channel", "target"]}
+    }
+  }
+}

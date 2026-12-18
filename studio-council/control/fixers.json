@@ -1,0 +1,5 @@
+[
+  "npm run lint -- --fix",
+  "formatter",
+  "knip --fix"
+]
