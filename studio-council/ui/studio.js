@@ -1,14 +1,23 @@
 const briefForm = document.querySelector("#brief-form");
 const brakeForm = document.querySelector("#brake-form");
+const packetForm = document.querySelector("#packet-form");
+const forecastForm = document.querySelector("#forecast-form");
 
-function show(id, text, isError) {
+function lines(value) {
+  return value.split("\n").map((line) => line.trim()).filter(Boolean);
+}
+
+function show(id, text) {
   const node = document.querySelector(id);
   node.hidden = false;
   node.textContent = text;
-  if (!isError) {
-    const alert = document.querySelector(id.replace("result", "error"));
-    if (alert) alert.hidden = true;
-  }
+}
+
+function fail(errorId, statusId, message, emptyText) {
+  const error = document.querySelector(errorId);
+  error.hidden = false;
+  error.textContent = message;
+  document.querySelector(statusId).textContent = emptyText;
 }
 
 async function post(url, payload) {
@@ -18,123 +27,139 @@ async function post(url, payload) {
     body: JSON.stringify(payload),
   });
   const body = await response.json();
-  if (!response.ok) {
-    throw new Error(body.error || "request failed");
-  }
+  if (!response.ok) throw new Error(body.error || "request failed");
   return body;
 }
 
-function engineeringBrief(owner, goal) {
-  return {
-    owner_text: owner,
-    milestone: "m1",
-    worktree: "demo",
-    briefs: [{
-      role: "engineering",
-      goal: goal,
-      why: "Barn managers run out of feed because nobody sees stock falling.",
-      context: ["web/app/(app)/barn/", "web/components/barn/"],
-      constraints: "No new login. No new table if inventory_items fits. Files stay at or under 300 lines.",
-      out_of_scope: "Sending SMS this milestone. Pricing. Visual restyle.",
-      output_format: "work_order.schema.json",
-      acceptance: [
-        "A barn member adds an item and sees it listed.",
-        "Stock below the reorder level creates one notification row, not two.",
-        "A member of another barn gets zero rows from the supplies query.",
-      ],
-      questions: [{
-        text: "Does inventory_items already carry a reorder level column?",
-        ask_whom: "council:architect",
-        default: "add reorder_level numeric",
-      }],
-      expert_frame: "A senior full-stack engineer checks data ownership and the security rule before any screen.",
-    }],
-  };
+async function loadBoard() {
+  const [mission, team] = await Promise.all([
+    fetch("/v1/mission").then((response) => response.json()),
+    fetch("/v1/team").then((response) => response.json()),
+  ]);
+  const flight = document.querySelector("#flight");
+  const ideaCount = mission.ideas.length;
+  flight.textContent = mission.paused
+    ? `Paused. ${ideaCount} ideas.`
+    : `${ideaCount} ideas in flight.`;
+  const ideas = document.querySelector("#ideas");
+  ideas.replaceChildren();
+  if (!mission.ideas.length) {
+    ideas.textContent = "No ideas yet.";
+  } else {
+    for (const idea of mission.ideas) {
+      const row = document.createElement("p");
+      row.textContent = `${idea.title} (${idea.slug}) is ${idea.state}.`;
+      ideas.append(row);
+    }
+  }
+  const brakes = document.querySelector("#brakes");
+  brakes.replaceChildren();
+  if (!mission.brakes.length) {
+    brakes.textContent = "No brake row yet.";
+  } else {
+    for (const brake of mission.brakes) {
+      const row = document.createElement("p");
+      row.textContent = `${brake.milestone}: plan ${brake.plan}, attempt ${brake.attempt}, escalations ${brake.escalations}.`;
+      brakes.append(row);
+    }
+  }
+  const council = document.querySelector("#council");
+  council.replaceChildren();
+  for (const bot of team.bots) {
+    const row = document.createElement("p");
+    row.textContent = `${bot.name}: ${bot.title}. ${bot.model}.`;
+    council.append(row);
+  }
 }
 
 briefForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const error = document.querySelector("#brief-error");
-  error.hidden = true;
-  briefForm.setAttribute("aria-busy", "true");
+  document.querySelector("#brief-error").hidden = true;
   try {
-    const owner = document.querySelector("#owner").value;
-    const goal = document.querySelector("#goal").value;
-    const body = await post("/v1/briefs", engineeringBrief(owner, goal));
+    const acceptance = lines(document.querySelector("#acceptance").value);
+    const body = await post("/v1/briefs", {
+      owner_text: document.querySelector("#owner").value,
+      milestone: document.querySelector("#milestone").value || "m1",
+      worktree: "demo",
+      briefs: [{
+        role: document.querySelector("#role").value.trim(),
+        goal: document.querySelector("#goal").value.trim(),
+        why: document.querySelector("#why").value.trim(),
+        context: lines(document.querySelector("#context").value),
+        constraints: document.querySelector("#constraints").value.trim(),
+        out_of_scope: document.querySelector("#out").value.trim(),
+        output_format: document.querySelector("#format").value.trim(),
+        acceptance,
+        questions: [{
+          text: document.querySelector("#question").value.trim(),
+          ask_whom: document.querySelector("#whom").value.trim(),
+          default: "use the stated default",
+        }],
+        expert_frame: document.querySelector("#expert").value.trim(),
+      }],
+    });
     const row = body.briefs[0];
-    show("#brief-result", `Stored ${row.role} brief ${row.hash.slice(0, 12)}.`, false);
+    show("#brief-result", `Stored ${row.role} brief ${row.hash.slice(0, 12)}.`);
+    document.querySelector("#brief-error").hidden = true;
   } catch (err) {
-    error.hidden = false;
-    error.textContent = err.message;
-    document.querySelector("#brief-result").textContent = "Not stored.";
-  } finally {
-    briefForm.removeAttribute("aria-busy");
+    fail("#brief-error", "#brief-result", err.message, "Not stored.");
   }
 });
 
 brakeForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const error = document.querySelector("#brake-error");
-  error.hidden = true;
+  document.querySelector("#brake-error").hidden = true;
   try {
     const body = await post("/v1/brakes", {
-      milestone: "m1",
-      workspace: "barn",
+      milestone: document.querySelector("#milestone").value,
+      workspace: document.querySelector("#workspace").value,
       signature: document.querySelector("#signature").value,
       has_plan_b: true,
     });
     const lead = body.heal_brief && body.heal_brief.length ? ` Next: ${body.heal_brief[0]}.` : "";
-    show("#brake-result", `Plan ${body.plan}, attempt ${body.attempt}, ${body.action}.${lead}`, false);
+    show("#brake-result", `Plan ${body.plan}, attempt ${body.attempt}, ${body.action}.${lead}`);
+    await loadBoard();
   } catch (err) {
-    error.hidden = false;
-    error.textContent = err.message;
+    fail("#brake-error", "#brake-result", err.message, "No gate result yet.");
   }
 });
 
 document.querySelector("#pause").addEventListener("click", async () => {
-  const error = document.querySelector("#brake-error");
   try {
     const body = await post("/v1/pause", {});
-    show("#brake-result", body.claimed.length ? "Still claiming work." : "Paused. Claims nothing.", false);
+    show("#brake-result", body.claimed.length ? "Still claiming work." : "Paused. Claims nothing.");
+    await loadBoard();
   } catch (err) {
-    error.hidden = false;
-    error.textContent = err.message;
+    fail("#brake-error", "#brake-result", err.message, "No gate result yet.");
   }
 });
 
-document.querySelector("#packet").addEventListener("click", async () => {
-  const error = document.querySelector("#packet-error");
-  error.hidden = true;
+packetForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  document.querySelector("#packet-error").hidden = true;
   try {
     const body = await post("/v1/andy/packet", {
       owner_text: document.querySelector("#owner").value,
-      workspace: "barn",
+      workspace: document.querySelector("#packet-workspace").value.trim(),
     });
-    const roles = body.roles.join(", ");
-    show("#packet-result", `Source material. Workspace ${body.workspace.slug}. ${body.lessons.length} lessons. Roles ${roles}.`, false);
+    show("#packet-result", `Source material. Workspace ${body.workspace.slug}. ${body.lessons.length} lessons. Roles ${body.roles.join(", ")}.`);
   } catch (err) {
-    error.hidden = false;
-    error.textContent = err.message;
-    document.querySelector("#packet-result").textContent = "No packet yet.";
+    fail("#packet-error", "#packet-result", err.message, "No packet yet.");
   }
 });
 
-document.querySelector("#forecast").addEventListener("click", async () => {
-  const error = document.querySelector("#forecast-error");
-  error.hidden = true;
-  const tasks = [
-    { id: "A", p50: 10, p90: 20, deps: [] },
-    { id: "B", p50: 10, p90: 20, deps: ["A"] },
-    { id: "C", p50: 10, p90: 20, deps: ["B"] },
-    { id: "D", p50: 5, p90: 8, deps: [] },
-    { id: "E", p50: 5, p90: 8, deps: ["D"] },
-    { id: "F", p50: 30, p90: 50, deps: ["C"] },
-  ];
+forecastForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  document.querySelector("#forecast-error").hidden = true;
   try {
-    const body = await post("/v1/plans/simulate", { tasks, seed: 0, lanes: 1, runs: 1000, workspace: "barn" });
-    show("#forecast-result", `P50 ${body.p50.toFixed(1)} minutes. Critical path ${body.critical_path.join(" → ")}.`, false);
+    const tasks = JSON.parse(document.querySelector("#tasks").value);
+    const body = await post("/v1/plans/simulate", { tasks, seed: 0, lanes: 1, runs: 1000 });
+    show("#forecast-result", `P50 ${body.p50.toFixed(1)} minutes. Critical path ${body.critical_path.join(" → ")}.`);
   } catch (err) {
-    error.hidden = false;
-    error.textContent = err.message;
+    fail("#forecast-error", "#forecast-result", err.message, "No forecast yet.");
   }
+});
+
+loadBoard().catch((err) => {
+  document.querySelector("#flight").textContent = err.message;
 });

@@ -1,5 +1,7 @@
 """Heal loop and stuck detectors."""
 
+from orchestrator.guardrails import find_defect
+
 FIXERS = ("npm run lint -- --fix", "formatter", "knip --fix")
 TIMEOUT_EXIT = 4
 QUESTION_EXIT = 3
@@ -40,7 +42,14 @@ def _escalate(state: dict) -> dict:
     return state
 
 
-def on_result(state: dict, *, signature: str = "", lint_only: bool = False, passed_on_rerun: bool = False, exit_code: int = 1, committed: bool = True, diff_hash: str = "", root_cause: str = "", minutes: int = 0) -> dict:
+def on_result(state: dict, *, signature: str = "", lint_only: bool = False, passed_on_rerun: bool = False, exit_code: int = 1, committed: bool = True, diff_hash: str = "", root_cause: str = "", minutes: int = 0, output: str = "") -> dict:
+    defect = find_defect(output)
+    if defect:
+        state["action"] = "guardrail"
+        state["signatures"].append(defect)
+        state["root_causes"].append(defect)
+        state["attempt"] = min(4, state["attempt"] + 1)
+        return state
     if lint_only:
         state["action"] = "fixers"
         state["attempt"] = 0

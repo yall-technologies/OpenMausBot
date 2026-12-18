@@ -1,6 +1,9 @@
 """Refuse a work order that names a path outside the code pack."""
 
+import json
+
 from orchestrator.code_pack import known_paths
+from orchestrator.guardrails import find_defect
 
 
 class OrderError(ValueError):
@@ -8,6 +11,9 @@ class OrderError(ValueError):
 
 
 def check_order(order: dict, pack: dict) -> None:
+    defect = find_defect(json.dumps(order))
+    if defect:
+        raise OrderError(f"guardrail: {defect}")
     known = known_paths(pack)
     for item in list(order.get("files", [])) + list(order.get("steps", [])):
         path = item["path"] if isinstance(item, dict) else str(item)

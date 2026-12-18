@@ -5,6 +5,7 @@ from pathlib import Path
 
 from orchestrator.brief_roles import ROLES
 from orchestrator.brief_text import consecutive_match
+from orchestrator.guardrails import find_defect
 
 FIELDS = (
     "role",
@@ -111,3 +112,6 @@ def check_brief(brief: dict, owner_text: str, worktree: Path, schemas: Path) -> 
     blob = " ".join(str(brief[field]) for field in FIELDS)
     if consecutive_match(owner_text, blob) > 12:
         raise BriefError("The brief repeats the owner's words. Restate it.")
+    defect = find_defect(blob)
+    if defect:
+        raise BriefError(f"guardrail: {defect}")

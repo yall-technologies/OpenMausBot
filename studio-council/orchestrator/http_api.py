@@ -13,6 +13,7 @@ from orchestrator.escalation import EscalationError
 from orchestrator.paths import ROOT
 from orchestrator.plan_b import PlanError
 from orchestrator.db.demo_seed import seed_demo
+from orchestrator.db.mission_io import snapshot as mission_snapshot
 from orchestrator.model_probe import ProbeError, probe_models, write_notes
 from orchestrator.research_run import run_research
 from orchestrator.intent_check import validate_disagreement
@@ -20,6 +21,7 @@ from orchestrator.serve_andy import andy_packet, store_intent
 from orchestrator.serve_brakes import apply_brake, apply_escalation, set_pause
 from orchestrator.serve_briefs import compile_many, jail, jail_new
 from orchestrator.serve_plans import simulate
+from orchestrator.team_file import load as load_team
 
 UI = ROOT / "ui"
 MIGRATIONS = (
@@ -66,6 +68,15 @@ class StudioHandler(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         if path == "/health":
             self._send(200, {"ok": True})
+            return
+        if path == "/v1/mission":
+            with self.server.app["lock"]:
+                self._send(200, mission_snapshot(self.server.app["conn"]))
+            return
+        if path == "/v1/team":
+            doc = load_team()
+            bots = [{"name": bot["name"], "title": bot["title"], "model": bot["model"]} for bot in doc["bots"]]
+            self._send(200, {"bots": bots})
             return
         if path == "/studio.js":
             self._bytes(200, (UI / "studio.js").read_bytes(), "text/javascript; charset=utf-8")

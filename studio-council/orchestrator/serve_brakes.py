@@ -35,6 +35,7 @@ def apply_brake(conn, payload: dict) -> dict:
             diff_hash=str(payload.get("diff_hash") or ""),
             root_cause=str(payload.get("root_cause") or ""),
             minutes=int(payload.get("minutes") or 0),
+            output=str(payload.get("output") or ""),
         )
         save_brake(conn, milestone, workspace, state)
         lead = []

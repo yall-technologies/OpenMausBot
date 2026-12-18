@@ -1,35 +1,320 @@
-skills:
-  - file: control/skills/playbook_import.md
-    enabled: true
-
+version: 1
+teams:
+  - name: Studio
+    prune: false
+    brief: { file: team_brief.md }
 bots:
-  ceo:
-    soul: control/souls/ceo.md
-  engineering:
-    soul: control/souls/engineering.md
-  office:
-    soul: control/souls/office.md
-  product:
-    soul: control/souls/product.md
-  design:
-    soul: control/souls/design.md
-  architect:
-    soul: control/souls/architect.md
-  qa-release:
-    soul: control/souls/qa-release.md
-  ai-council:
-    soul: control/souls/ai-council.md
-  growth:
-    soul: control/souls/growth.md
-  money:
-    soul: control/souls/money.md
-  legal-safety:
-    soul: control/souls/legal-safety.md
-  ops-support:
-    soul: control/souls/ops-support.md
-  inspector:
-    soul: control/souls/inspector.md
-  hands:
-    soul: control/souls/hands.md
-  andy-voice:
-    soul: control/souls/andy-voice.md
+  - name: ceo
+    team: Studio
+    title: Andy, planning chief of staff
+    description: Reads the Owner's words, compiles briefs, and decides continue, change course, or cannot build.
+    chief: true
+    soul: { file: souls/ceo.md }
+    model: studio-council/council-ceo
+    approval: ask
+    computer: "off"
+    browser: false
+    tools:
+      allow: []
+      deny:
+        - mcp:agents:deploy
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+  - name: office
+    team: Studio
+    title: Office council
+    description: Files what was decided, where it lives, and which proof is attached.
+    chief: false
+    soul: { file: souls/office.md }
+    model: studio-council/council-office
+    approval: ask
+    computer: "off"
+    browser: false
+    tools:
+      allow: []
+      deny:
+        - mcp:agents:deploy
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+  - name: product
+    team: Studio
+    title: Product council
+    description: Names who uses a change and writes the acceptance checks in plain words.
+    chief: false
+    soul: { file: souls/product.md }
+    model: studio-council/council-product
+    approval: ask
+    computer: "off"
+    browser: false
+    tools:
+      allow: []
+      deny:
+        - mcp:agents:deploy
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+  - name: design
+    team: Studio
+    title: Design council
+    description: Lists screens and states, and reuses a component that already exists.
+    chief: false
+    soul: { file: souls/design.md }
+    model: studio-council/council-design
+    approval: ask
+    computer: "off"
+    browser: false
+    tools:
+      allow: []
+      deny:
+        - mcp:agents:deploy
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+  - name: architect
+    team: Studio
+    title: Architect council
+    description: Fits the change to existing tables and names the security rule.
+    chief: false
+    soul: { file: souls/architect.md }
+    model: studio-council/council-architect
+    approval: ask
+    computer: "off"
+    browser: false
+    tools:
+      allow: []
+      deny:
+        - mcp:agents:deploy
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+  - name: engineering
+    team: Studio
+    title: Engineering council
+    description: "Writes the work order: paths, names, tests, and locked checks."
+    chief: false
+    soul: { file: souls/engineering.md }
+    model: studio-council/council-engineering
+    approval: ask
+    computer: "off"
+    browser: false
+    tools:
+      allow: []
+      deny:
+        - mcp:agents:deploy
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+  - name: qa-release
+    team: Studio
+    title: Quality and reliability
+    description: Says pass or fail from the diff, the gates, and the live error budget.
+    chief: false
+    soul: { file: souls/qa-release.md }
+    model: studio-council/council-qa-release
+    approval: ask
+    computer: "off"
+    browser: false
+    tools:
+      allow: []
+      deny:
+        - mcp:agents:deploy
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+  - name: ai-council
+    team: Studio
+    title: Model council
+    description: Scores prompt and route changes on a fixed set and records the cost of a call.
+    chief: false
+    soul: { file: souls/ai-council.md }
+    model: studio-council/council-ai-council
+    approval: ask
+    computer: "off"
+    browser: false
+    tools:
+      allow: []
+      deny:
+        - mcp:agents:deploy
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+  - name: growth
+    team: Studio
+    title: Growth council
+    description: Names the audience, the one promise, and three channel tests with numbers.
+    chief: false
+    soul: { file: souls/growth.md }
+    model: studio-council/council-growth
+    approval: ask
+    computer: "off"
+    browser: false
+    tools:
+      allow: []
+      deny:
+        - mcp:agents:deploy
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+  - name: money
+    team: Studio
+    title: Money council
+    description: Writes unit cost, and keeps cash received separate from promised revenue.
+    chief: false
+    soul: { file: souls/money.md }
+    model: studio-council/council-money
+    approval: ask
+    computer: "off"
+    browser: false
+    tools:
+      allow: []
+      deny:
+        - mcp:agents:deploy
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+  - name: legal-safety
+    team: Studio
+    title: Security and privacy
+    description: Names what data is stored, whose it is, and whether a minor is involved.
+    chief: false
+    soul: { file: souls/legal-safety.md }
+    model: studio-council/council-legal-safety
+    approval: ask
+    computer: "off"
+    browser: false
+    tools:
+      allow: []
+      deny:
+        - mcp:agents:deploy
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+  - name: ops-support
+    team: Studio
+    title: Customer desk and keys
+    description: Answers from a written source and keeps the key registry without the secret.
+    chief: false
+    soul: { file: souls/ops-support.md }
+    model: studio-council/council-ops-support
+    approval: ask
+    computer: "off"
+    browser: false
+    tools:
+      allow: []
+      deny:
+        - mcp:agents:deploy
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+  - name: inspector
+    team: Studio
+    title: Inspector
+    description: Judges from test output, screenshots, and the diff, not from the builders' story.
+    chief: false
+    soul: { file: souls/inspector.md }
+    model: studio-council/council-inspector
+    approval: ask
+    computer: "off"
+    browser: false
+    tools:
+      allow: []
+      deny:
+        - mcp:agents:deploy
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+  - name: eng-exec
+    team: Studio
+    title: Engineering hands
+    description: Types what the work order says inside the engineering jail. Does not decide scope.
+    chief: false
+    soul: { file: souls/eng-exec.md }
+    model: studio-hands/default
+    approval: full
+    computer: local
+    cwd: /Users/andysuperstudio/Desktop/AI/06_Projects/_worktrees
+    browser: false
+    tools:
+      allow:
+        - native:read
+        - native:edit
+        - native:write
+      deny:
+        - native:browser
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+  - name: qa-exec
+    team: Studio
+    title: Release hands
+    description: Runs the release checks in the read-only jail. Does not edit the product.
+    chief: false
+    soul: { file: souls/qa-exec.md }
+    model: studio-audit/default
+    approval: full
+    computer: local
+    cwd: /Users/andysuperstudio/Desktop/AI/06_Projects/_worktrees
+    browser: false
+    tools:
+      allow:
+        - native:read
+      deny:
+        - native:edit
+        - native:write
+        - native:browser
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+  - name: ops-exec
+    team: Studio
+    title: Operations hands
+    description: Carries out the operations order. Changes a file only when the order names it.
+    chief: false
+    soul: { file: souls/ops-exec.md }
+    model: studio-audit/default
+    approval: full
+    computer: local
+    cwd: /Users/andysuperstudio/Desktop/AI/06_Projects/_worktrees
+    browser: false
+    tools:
+      allow:
+        - native:read
+      deny:
+        - native:edit
+        - native:write
+        - native:browser
+    skills:
+      - file: skills/playbook_import.md
+        enabled: true
+rooms:
+  - name: Studio floor
+    team: Studio
+    members:
+      - ceo
+      - office
+      - product
+      - design
+      - architect
+      - engineering
+      - qa-release
+      - ai-council
+      - growth
+      - money
+      - legal-safety
+      - ops-support
+      - inspector
+    responder: ceo
+    brief: { file: team_brief.md }
+routines:
+  - name: Weekly upkeep
+    bot: ops-support
+    schedule:
+      type: cron
+      expression: "0 9 * * 1"
+      timeZone: America/Denver
+    prompt: { file: routines/weekly_upkeep.md }
+    enabled: true
+    overlap: skip
+    timeoutMinutes: 60
