@@ -97,7 +97,7 @@ THE BOXES
     [ ] 003.07 · 15 MIN · PRD line 1057 B0 · check · Step 0.2 re-prove Mac finding 6: Step 0.2 re-proves and reports whether still true: @ceo did not run the full council || DONE WHEN: DERIVED: step 0.2 report states for finding 6 whether it is still true
     [ ] 003.08 · 15 MIN · PRD line 1058 B0 · check · Step 0.2 re-prove Mac finding 7: Step 0.2 re-proves and reports whether still true: Mac repo 20261217170000_idea_to_operation.sql would skip against live tables and its down file drops council_votes and projects (B48.2 item 4) || DONE WHEN: DERIVED: step 0.2 report states for finding 7 whether it is still true
     [ ] 003.09 · 15 MIN · PRD line 1060 B0 · check · Step 0.2 stale-symptom checks: Step 0.2 checks whether all three @ceo turns still error, every work item sits at step 1, the app lists 3 of 12 council models, and that the Mac restarts by itself after a power cut || DONE WHEN: DERIVED: step 0.2 report answers each of the four symptoms
-    [ ] 003.10 · 15 MIN · PRD line 1237 B3.4 · rule · Team file imports playbooks as skills: The team file's skills field names the playbooks in 03_Control/skills/ (step 0.2 lists them); team apply imports each SKILL.md as a copy, so apply again whenever a playbook changes; each entry carries enabled: true || DONE WHEN: DERIVED: each skill entry has enabled true and apply is re-run on playbook change
+    [x] 003.10 · 15 MIN · PRD line 1237 B3.4 · rule · Team file imports playbooks as skills: The team file's skills field names the playbooks in 03_Control/skills/ (step 0.2 lists them); team apply imports each SKILL.md as a copy, so apply again whenever a playbook changes; each entry carries enabled: true || DONE WHEN: DERIVED: each skill entry has enabled true and apply is re-run on playbook change
     [x] 003.11 · 15 MIN · PRD line 1369 B5.4 · rule · Paths come from control/paths.env: Both paths come from `control/paths.env` (written in step 0.2), never typed by hand. || DONE WHEN: DERIVED: the code reads HORSEGPT_DIR and WORKTREES_DIR from control/paths.env
     [x] 003.12 · 15 MIN · PRD line 1638 B13 · table · workspaces: CREATE TABLE IF NOT EXISTS workspaces in tracker.db via db/migrations/0001_studio_core.sql with columns: slug primary key (lowercase/digits, length 3 to 40), title, summary, embedding, unique path, unique branch, state on the Standard's ladder of 12 values default 'Not started', verified_at set only by the inspector identity, deadline, created_at. || DONE WHEN: DERIVED: the table workspaces exists in tracker.db with those columns and constraints.
     [x] 003.13 · 15 MIN · PRD line 1648 B13 · table · milestones: CREATE TABLE IF NOT EXISTS milestones in tracker.db via db/migrations/0001_studio_core.sql with columns: id, workspace FK, seq, title, state (pending..failed, 9 values), attempt 0 to 4, plan 'A' or 'B', unique (workspace, seq). || DONE WHEN: DERIVED: the table milestones exists in tracker.db with those columns and constraints.
@@ -114,7 +114,7 @@ THE BOXES
     [x] 003.24 · 15 MIN · PRD line 1736 B13 · table · approvals: Create in 0001_studio_core.sql the Standard tab as approvals(id, change, owner_words_or_link, at, backup, undo_tried). || DONE WHEN: DERIVED: approvals exists with exactly those columns.
     [x] 003.25 · 15 MIN · PRD line 1737 B13 · table · attorney_list: Create in 0001_studio_core.sql the Standard tab as attorney_list(question, cited_rule, item, answer, at); advisory, no blocking column; stays empty until outside users (S-35). || DONE WHEN: DERIVED: attorney_list exists with exactly those columns.
     [x] 003.26 · 15 MIN · PRD line 1739 B13 · table · guards: Create in 0001_studio_core.sql the Standard tab as guards(name, where_set, state, last_wrong_move_test, result). || DONE WHEN: DERIVED: guards exists with exactly those columns.
-    [ ] 003.27 · 20 MIN · PRD line 1767 B14 · file · SC/docs/GROUND_TRUTH.md: Create or change this file as the row says || DONE WHEN: the file exists, holds one job, is 300 lines or fewer, and the row's test uses it
+    [x] 003.27 · 20 MIN · PRD line 1767 B14 · file · SC/docs/GROUND_TRUTH.md: Create or change this file as the row says || DONE WHEN: the file exists, holds one job, is 300 lines or fewer, and the row's test uses it
     [x] 003.28 · 20 MIN · PRD line 1767 B14 · file · SC/control/paths.env: Create or change this file as the row says || DONE WHEN: the file exists, holds one job, is 300 lines or fewer, and the row's test uses it
     [x] 003.29 · 15 MIN · PRD line 1767 B14 · check · Make this true || DONE WHEN: `python3 SC/tests/test_ground_truth.py`: every required key present and non-empty
     [x] 003.30 · 15 MIN · PRD line 1767 B14 · check · Make this true || DONE WHEN: every path in `paths.env` exists
@@ -129,27 +129,27 @@ THE BOXES
     [ ] 003.39 · 15 MIN · PRD line 6775 A7 · check · no build row in the PRD · Mac check 7.8 script routine runs tools.shell: Check 7.8: script routine runs tools.shell. How: Create the 5.7 watcher, press Run now. If it fails: Put the check in the daemon. || DONE WHEN: Check 7.8 passes: Create the 5.7 watcher, press Run now
     [ ] 003.40 · 15 MIN · PRD line 6776 A7 · check · no build row in the PRD · Mac check 7.9 Chief incident report appears: Check 7.9: Chief incident report appears. How: Stop a hands run by killing its process; look for 'Problems to look at' on ceo. If it fails: Escalation stays fully in the daemon. || DONE WHEN: Check 7.9 passes: Stop a hands run by killing its process; look for 'Problems to look at' on ceo
 
-[ ] 004 · 30 MIN · R-1 · PRD: B14, Build steps and rows: run side
+[x] 004 · 30 MIN · R-1 · PRD: B14, Build steps and rows: run side
     DO: Inventory lists each outside account (uptime, errors, mail sender, payments, accounting, support inbox, vault) as present or absent
     FILES AND CODE: named in DO, or in the PRD section this row points to
     UI: no screen changes
     DONE WHEN: The inventory file has all seven lines
     RIDES WITH: step 0.2
     PROOF: SC/docs/build_log/004_R-1.txt
-    [ ] 004.01 · 15 MIN · PRD line 1905 B14 · check · Make this true || DONE WHEN: The inventory file has all seven lines
+    [x] 004.01 · 15 MIN · PRD line 1905 B14 · check · Make this true || DONE WHEN: The inventory file has all seven lines
 
-[ ] 005 · 30 MIN · R-20 · PRD: B14, Build steps and rows: run-side lock
+[x] 005 · 30 MIN · R-20 · PRD: B14, Build steps and rows: run-side lock
     DO: `race.json` with the defaults; the long-lead cards seeded with `lead_days` and `needed_by`; `family.json` frozen from the account list in the inventory
     FILES AND CODE: named in DO, or in the PRD section this row points to
     UI: no screen changes
     DONE WHEN: The file validates; every long-lead card has both dates; a card whose send date has passed is next in the queue even though its stage is not live
     RIDES WITH: step 0.2
     PROOF: SC/docs/build_log/005_R-20.txt
-    [ ] 005.01 · 15 MIN · PRD line 1944 B14 · check · Make this true || DONE WHEN: The file validates
-    [ ] 005.02 · 15 MIN · PRD line 1944 B14 · check · Make this true || DONE WHEN: every long-lead card has both dates
-    [ ] 005.03 · 15 MIN · PRD line 1944 B14 · check · Make this true || DONE WHEN: a card whose send date has passed is next in the queue even though its stage is not live
+    [x] 005.01 · 15 MIN · PRD line 1944 B14 · check · Make this true || DONE WHEN: The file validates
+    [x] 005.02 · 15 MIN · PRD line 1944 B14 · check · Make this true || DONE WHEN: every long-lead card has both dates
+    [x] 005.03 · 15 MIN · PRD line 1944 B14 · check · Make this true || DONE WHEN: a card whose send date has passed is next in the queue even though its stage is not live
 
-[ ] 006 · 30 MIN · R-48 · PRD: B14, Build steps and rows: back end
+[x] 006 · 30 MIN · R-48 · PRD: B14, Build steps and rows: back end
     DO: `SC/orchestrator/db/` (one file per function); writer-made UUIDs; output saved by hash
     FILES AND CODE: named in DO, or in the PRD section this row points to
     UI: no screen changes
@@ -157,10 +157,10 @@ THE BOXES
     RIDES WITH: Phase 0 to 2
     NOTE: This is step M0 of the back-end path: three habits from the first line of code, so the later move is mechanical
     PROOF: SC/docs/build_log/006_R-48.txt
-    [ ] 006.01 · 15 MIN · PRD line 2006 B14 · check · Make this true || DONE WHEN: `grep` finds no SQL outside `db/`
-    [ ] 006.02 · 15 MIN · PRD line 2006 B14 · check · Make this true || DONE WHEN: the unit test for each function passes
-    [ ] 006.03 · 15 MIN · PRD line 3996 C3 · rule · M0 tracker.db writes through one module: Now during v3.2 Phases 0 to 2: every write to tracker.db goes through one module (SC/orchestrator/db/, one file per function); ids are UUIDs made by the writer; big output saved by hash. || DONE WHEN: R-48
-    [ ] 006.04 · 20 MIN · PRD line 3996 C3 · file · SC/orchestrator/db/ module: Create SC/orchestrator/db/ with one file per function as the only path for tracker.db writes. || DONE WHEN: R-48
+    [x] 006.01 · 15 MIN · PRD line 2006 B14 · check · Make this true || DONE WHEN: `grep` finds no SQL outside `db/`
+    [x] 006.02 · 15 MIN · PRD line 2006 B14 · check · Make this true || DONE WHEN: the unit test for each function passes
+    [x] 006.03 · 15 MIN · PRD line 3996 C3 · rule · M0 tracker.db writes through one module: Now during v3.2 Phases 0 to 2: every write to tracker.db goes through one module (SC/orchestrator/db/, one file per function); ids are UUIDs made by the writer; big output saved by hash. || DONE WHEN: R-48
+    [x] 006.04 · 20 MIN · PRD line 3996 C3 · file · SC/orchestrator/db/ module: Create SC/orchestrator/db/ with one file per function as the only path for tracker.db writes. || DONE WHEN: R-48
 
 [ ] 007 · 30 MIN · STEP 0.3 · PRD: B14, Phase 0 — Know the ground (no behaviour changes)
     DO: Create private repo `yall-technologies/studio-council`; clone to `SC`; add `studio-council/` to the fork clone's `.git/info/exclude`; move existing custom code from `03_Control/` and `04_Orchestrator/` into `SC/control/` and `SC/orchestrator/` and leave symlinks at the old paths; CI file `SC/.github/workflows/ci.yml` running `pytest` and `gitleaks`
@@ -195,7 +195,7 @@ THE BOXES
     DONE WHEN: `pytest SC/tests/contract -q`: `doctor --json` ok; `status --json` parses; `team apply --dry-run` on a one-bot file prints a plan; `events --kind message` yields a line within 10 s of a test message; a `run` with a repeated `--send-id` creates one thread, not two
     NOTE: Start MausBot from source with the recorded command and make it start after a reboot (launchd plist in SC/launchd/). A verb that behaves differently from the PRD goes in GROUND_TRUTH.md and the wrapper is written to what is real
     PROOF: SC/docs/build_log/009_0.4.txt
-    [ ] 009.01 · 20 MIN · PRD line 1769 B14 · file · SC/bin/omb: Create or change this file as the row says || DONE WHEN: the file exists, holds one job, is 300 lines or fewer, and the row's test uses it
+    [x] 009.01 · 20 MIN · PRD line 1769 B14 · file · SC/bin/omb: Create or change this file as the row says || DONE WHEN: the file exists, holds one job, is 300 lines or fewer, and the row's test uses it
     [ ] 009.02 · 20 MIN · PRD line 1769 B14 · file · SC/tests/contract/test_omb_cli.py: Create or change this file as the row says || DONE WHEN: the file exists, holds one job, is 300 lines or fewer, and the row's test uses it
     [ ] 009.03 · 15 MIN · PRD line 1769 B14 · check · Make this true || DONE WHEN: `pytest SC/tests/contract -q`: `doctor --json` ok
     [ ] 009.04 · 15 MIN · PRD line 1769 B14 · check · Make this true || DONE WHEN: `status --json` parses

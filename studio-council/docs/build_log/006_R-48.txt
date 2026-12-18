@@ -1,0 +1,8 @@
+006
+test_db_functions_and_no_sql_outside_db (tests.test_run_side.RunSideTest.test_db_functions_and_no_sql_outside_db) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.008s
+
+OK
+exit:0

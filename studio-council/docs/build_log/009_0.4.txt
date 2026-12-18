@@ -1,0 +1,7 @@
+test_wrapper_runs_pnpm_omb_in_omb_dir (tests.test_omb_wrapper.OmbWrapperTest.test_wrapper_runs_pnpm_omb_in_omb_dir) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK
+exit:0

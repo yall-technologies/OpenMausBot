@@ -110,6 +110,12 @@ class GroundTruthTest(unittest.TestCase):
             )
             self.assertIn("horsegpt clones 2", problems(env, root))
 
+    def test_ground_truth_file_is_one_short_record(self):
+        text = (ROOT / "docs" / "GROUND_TRUTH.md").read_text().splitlines()
+        self.assertLessEqual(len(text), 300)
+        self.assertGreater(len(text), 0)
+        self.assertIn("Mac-only", "\n".join(text))
+
 
 if __name__ == "__main__":
     if os.environ.get("GROUND_TRUTH_SELFTEST") == "1":

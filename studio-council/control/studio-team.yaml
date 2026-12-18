@@ -1,0 +1,3 @@
+skills:
+  - file: control/skills/playbook_import.md
+    enabled: true

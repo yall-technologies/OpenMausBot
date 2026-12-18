@@ -1,0 +1,19 @@
+Left unticked. This checkout cannot see the Mac Studio, and these lines need that machine or a live local service.
+
+003.01 council proxy on :8010 and tracker.db
+003.02 finding 1, inspector Verified trigger
+003.03 finding 2, ui_proof.py
+003.04 finding 3, three_way_match.py
+003.05 finding 4, vision server on :8003
+003.06 finding 5, uchg locks
+003.07 finding 6, @ceo council turns
+003.08 finding 7, live SQL skip and down file
+003.09 four stale symptoms, including reboot after power cut
+003.32 council proxy answering with four models
+003.33 local Ollama with nomic-embed-text
+003.34 one HorseGPT clone and a worktree folder
+003.35 gh rights on the HorseGPT repo
+003.39 Mac check 7.8, press Run now
+003.40 Mac check 7.9, kill a hands process
+007.02 private studio-council repo view
+007.03 curl 127.0.0.1:8010 after a move
