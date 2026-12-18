@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+"""List replaced ledger rows for one topic."""
+
+import argparse
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from orchestrator.db.connect import connect
+from orchestrator.db.list_ledger import history
+from orchestrator.db.migrate import apply_all
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Owner ledger history")
+    parser.add_argument("--db", required=True)
+    parser.add_argument("--history", required=True)
+    args = parser.parse_args()
+    conn = connect(Path(args.db))
+    apply_all(conn, Path(__file__).resolve().parents[1] / "db" / "migrations")
+    try:
+        rows = history(conn, args.history)
+    finally:
+        conn.close()
+    for row in rows:
+        print(f"{row['id']}\t{row['statement']}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

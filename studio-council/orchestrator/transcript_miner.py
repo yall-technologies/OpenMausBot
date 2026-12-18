@@ -123,12 +123,18 @@ def _families(conn, made: list[dict]) -> None:
                 break
 
 
+def report(conn, studio: Path) -> dict:
+    line = _line(conn, studio)
+    red = line.endswith(" RED")
+    return {"line": line, "red": red, "re_audit": red}
+
+
 def _line(conn, studio: Path) -> str:
     counts = mining_io.memory_counts(conn)
     unlinked = _unlinked(conn, studio)
     def show(value) -> str:
         return "UNKNOWN" if value is None else str(value)
-    return (
+    line = (
         "13 MEMORY logged {logged} / replaced {replaced} / corrections {corrections}"
         " / came back {came_back} / two answers {two_answers}"
         " / rules with none of your words {rules_none} / stale {stale}"
@@ -137,6 +143,9 @@ def _line(conn, studio: Path) -> str:
         **{key: value for key, value in counts.items() if key not in ("stale", "ideas_asked")},
         unlinked=unlinked, stale=show(counts["stale"]), ideas=show(counts["ideas_asked"]),
     )
+    if counts["came_back"] or counts["two_answers"] or counts["rules_none"]:
+        return line + " RED"
+    return line
 
 
 def _unlinked(conn, studio: Path) -> int:
