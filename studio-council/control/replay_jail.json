@@ -1,0 +1,8 @@
+{
+  "profile": "engineering",
+  "timeout_seconds": 30,
+  "network": false,
+  "bind": "/work",
+  "allowed_argv0": ["python3", "pytest"],
+  "path": "/usr/bin:/bin"
+}

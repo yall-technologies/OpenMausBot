@@ -1,0 +1,6 @@
+$ python3 -m pytest tests/test_root_cause.py::RootCauseTest::test_four_planted_failures_are_tagged_with_evidence_and_a_cap tests/test_training_service.py::TrainingServiceTest::test_http_and_cli_classify_and_refuse -q --tb=line
+start: 2026-12-18T11:42:37Z
+..                                                                       [100%]
+2 passed in 0.88s
+exit:0
+end: 2026-12-18T11:42:38Z

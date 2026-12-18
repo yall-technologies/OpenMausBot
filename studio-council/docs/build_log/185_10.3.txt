@@ -1,0 +1,6 @@
+$ python3 -m pytest tests/test_root_cause.py tests/test_training_service.py tests/test_replay_jail.py -q --tb=line
+start: 2026-12-18T11:42:35Z
+.......                                                                  [100%]
+7 passed in 1.09s
+exit:0
+end: 2026-12-18T11:42:36Z

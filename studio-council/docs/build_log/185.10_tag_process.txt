@@ -1,0 +1,6 @@
+$ python3 -m pytest tests/test_root_cause_tags.py::RootCauseTagTest::test_process_stops_before_unmeasured tests/test_root_cause_tags.py::RootCauseTagTest::test_coverage_gap_is_process -q --tb=line
+start: 2026-12-18T11:42:41Z
+..                                                                       [100%]
+2 passed in 0.05s
+exit:0
+end: 2026-12-18T11:42:42Z

@@ -1,0 +1,6 @@
+$ python3 -m pytest tests/test_replay.py::ReplayTest::test_replay_waits_unless_night_or_local_audit -q --tb=line
+start: 2026-12-18T11:42:41Z
+.                                                                        [100%]
+1 passed in 0.10s
+exit:0
+end: 2026-12-18T11:42:41Z
