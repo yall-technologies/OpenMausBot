@@ -1,0 +1,10 @@
+drop function if exists studio.claim_worker(uuid);
+drop table if exists studio.workers;
+drop function if exists studio.effect_once(text, text, jsonb, jsonb);
+drop table if exists studio.effect_acts;
+drop table if exists studio.effects;
+drop function if exists studio.append_event(uuid, text, int, text, text, jsonb, uuid, timestamptz);
+drop table if exists studio.event_state;
+drop table if exists studio.events;
+drop table if exists studio.event_kinds;
+drop schema if exists studio cascade;
