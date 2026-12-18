@@ -1,0 +1,6 @@
+$ python3 -m pytest tests/test_plan.py -q --tb=line
+start: 2026-12-18T13:02:10Z
+...                                                                      [100%]
+3 passed in 3.40s
+exit:0
+end: 2026-12-18T13:02:14Z

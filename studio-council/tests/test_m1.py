@@ -96,7 +96,7 @@ def test_recall_returns_the_planted_answer():
     _reset()
     apply(DB)
     _ok("insert into memory.recall_golden (question, answer) values ('gate', 'the gate ships on Friday')")
-    _ok("insert into memory.items (body, owner) values ('the gate ships on Friday', 'ceo')")
+    _ok("insert into memory.items (body, owner, source) values ('the gate ships on Friday', 'ceo', 'owner')")
     assert _ok("select memory.recall('gate')") == "the gate ships on Friday"
     _ok("update memory.items set valid_to = now()")
     assert _ok("select count(*) from memory.recall('gate')") == "0"
@@ -108,8 +108,8 @@ def test_recall_keeps_five_and_hides_another_tenant():
     owner = "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
     stranger = "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"
     for n in range(6):
-        _ok(f"insert into memory.items (body, tenant_id, uses) values ('barn fact {n}', '{owner}', {n})")
-    _ok(f"insert into memory.items (body, tenant_id) values ('secret barn fact', '{owner}')")
+        _ok(f"insert into memory.items (body, tenant_id, uses, owner, source) values ('barn fact {n}', '{owner}', {n}, 'ceo', 'owner')")
+    _ok(f"insert into memory.items (body, tenant_id, owner, source) values ('secret barn fact', '{owner}', 'ceo', 'owner')")
     assert len(_ok(f"select memory.recall('barn', '{owner}')").splitlines()) == 5
     assert _ok(f"select count(*) from memory.recall('barn', '{stranger}')") == "0"
 

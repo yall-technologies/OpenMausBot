@@ -32,7 +32,7 @@ def test_a_finished_step_is_not_run_again_and_events_cannot_be_edited():
     _refused("set role service_role; truncate studio.events")
     _refused("insert into platform.data_classes (schema_name, table_name, class) values ('app_alpha', 'secret', 'secret')")
     _refused("insert into memory.items (body) values ('" + " word" * 121 + "')")
-    _ok("insert into memory.items (body, owner) values ('a short fact', 'ceo')")
+    _ok("insert into memory.items (body, owner, source) values ('a short fact', 'ceo', 'owner')")
     _ok("update memory.items set valid_to = now() where body = 'a short fact'")
     assert _ok("select body from memory.memory_archive") == "a short fact"
 

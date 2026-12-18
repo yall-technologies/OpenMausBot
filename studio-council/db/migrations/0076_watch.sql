@@ -1,0 +1,44 @@
+CREATE TABLE IF NOT EXISTS signin_failures (
+  id TEXT PRIMARY KEY,
+  account TEXT NOT NULL,
+  at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS abuse_reports (
+  id TEXT PRIMARY KEY,
+  target TEXT NOT NULL,
+  body TEXT NOT NULL,
+  state TEXT NOT NULL,
+  appeal TEXT
+);
+CREATE TABLE IF NOT EXISTS alerts (
+  id TEXT PRIMARY KEY,
+  kind TEXT NOT NULL,
+  body TEXT NOT NULL,
+  at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS read_cache (
+  key TEXT PRIMARY KEY,
+  body TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS model_calls (
+  id TEXT PRIMARY KEY,
+  tenant_id TEXT NOT NULL,
+  app_slug TEXT NOT NULL,
+  cost_cents INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS customers (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS money_rows (
+  id TEXT PRIMARY KEY,
+  label TEXT NOT NULL,
+  amount_cents INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS spec_rows (
+  id TEXT PRIMARY KEY,
+  piece TEXT NOT NULL,
+  body TEXT NOT NULL,
+  source_line INTEGER NOT NULL,
+  valid_to TEXT
+);

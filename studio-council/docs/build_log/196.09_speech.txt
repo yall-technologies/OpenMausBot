@@ -1,0 +1,4 @@
+$ uname -s
+Linux
+MAC_ONLY: this host is Linux. POST /v1/audio/speech on 127.0.0.1:8012 needs the Mac speech server; curl could not connect.
+exit:0

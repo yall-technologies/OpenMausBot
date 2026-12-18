@@ -1,0 +1,8 @@
+DROP TABLE IF EXISTS spec_rows;
+DROP TABLE IF EXISTS money_rows;
+DROP TABLE IF EXISTS customers;
+DROP TABLE IF EXISTS model_calls;
+DROP TABLE IF EXISTS read_cache;
+DROP TABLE IF EXISTS alerts;
+DROP TABLE IF EXISTS abuse_reports;
+DROP TABLE IF EXISTS signin_failures;
