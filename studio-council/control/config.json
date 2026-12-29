@@ -30,17 +30,70 @@
   "instances": {
     "studio-council": {
       "driver": "openai-compat",
-      "tools": false
+      "displayName": "Studio Council (4-model)",
+      "config": {
+        "url": "http://127.0.0.1:8010/v1",
+        "apiKeyEnv": "STUDIO_PROXY_KEY",
+        "model": "council-ceo",
+        "managedModels": [
+          "council-ceo",
+          "council-office",
+          "council-product",
+          "council-design",
+          "council-architect",
+          "council-engineering",
+          "council-qa-release",
+          "council-ai-council",
+          "council-growth",
+          "council-money",
+          "council-legal-safety",
+          "council-ops-support",
+          "council-inspector"
+        ],
+        "tools": false,
+        "replyWaitMinutes": 10,
+        "localConcurrency": 3,
+        "customHeaders": {
+          "enabled": true,
+          "headers": [
+            {
+              "name": "x-studio-client",
+              "value": "mausbot"
+            },
+            {
+              "name": "x-studio-turn",
+              "value": "{turnId}",
+              "required": false
+            },
+            {
+              "name": "x-studio-thread",
+              "value": "{threadId}",
+              "required": false
+            }
+          ]
+        }
+      }
     },
     "studio-hands": {
       "driver": "customAcp",
       "displayName": "Studio Hands (jailed)",
-      "cli": "jail_exec.sh engineering opencode acp"
+      "enabled": false,
+      "config": {
+        "cli": "jail_exec.sh engineering opencode acp"
+      }
     },
     "studio-audit": {
       "driver": "customAcp",
       "displayName": "Studio Audit hands (read-only jail)",
-      "cli": "jail_exec.sh auditor opencode acp"
+      "enabled": false,
+      "config": {
+        "cli": "jail_exec.sh auditor opencode acp"
+      }
     }
+  },
+  "studio": {
+    "proxy_port": 8010,
+    "mission_port": 8811,
+    "mausbot_config": "~/.openmausbot/config.json"
   }
 }

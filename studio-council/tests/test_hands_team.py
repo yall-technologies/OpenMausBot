@@ -85,9 +85,9 @@ class HandsTeamTest(unittest.TestCase):
         config = load_config()
         self.assertEqual(config["rooms"]["turnTimeoutMinutes"], 10)
         found = instances()
-        self.assertEqual(found["studio-council"]["tools"], False)
-        self.assertEqual(found["studio-hands"]["cli"], "jail_exec.sh engineering opencode acp")
-        self.assertEqual(found["studio-audit"]["cli"], "jail_exec.sh auditor opencode acp")
+        self.assertEqual(found["studio-council"]["config"]["tools"], False)
+        self.assertEqual(found["studio-hands"]["config"]["cli"], "jail_exec.sh engineering opencode acp")
+        self.assertEqual(found["studio-audit"]["config"]["cli"], "jail_exec.sh auditor opencode acp")
         self.assertEqual(_calls(ROOT), [])
         program = ROOT / "bin" / "omb"
         event = {"id": "e1", "workspace": "app", "milestone": "m", "kind": "turn"}

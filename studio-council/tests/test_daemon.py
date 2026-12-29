@@ -10,7 +10,7 @@ from pathlib import Path
 from orchestrator.db.connect import connect
 from orchestrator.states import claim, reclaim
 from orchestrator.studio_daemon import main, run_once, serve
-from orchestrator.transport import read_events, send
+from orchestrator.transport import read_events, send, send_id
 
 CORE = Path(__file__).resolve().parents[1] / "db" / "migrations" / "0001_studio_core.sql"
 RUN = Path(__file__).resolve().parents[1] / "db" / "migrations" / "0014_run_side.sql"
@@ -51,7 +51,7 @@ class DaemonTest(unittest.TestCase):
             self.assertIn("--send-id", argv)
             self.assertIn("--timeout", argv)
             self.assertIn("45m", argv)
-            self.assertIn("e1", argv)
+            self.assertIn(send_id("e1"), argv)
             self.assertIn("run", argv)
             return subprocess.CompletedProcess(argv, 0, json.dumps({"thread_id": "thread-1"}), "")
 
@@ -104,7 +104,7 @@ class DaemonTest(unittest.TestCase):
                 run_once(conn, "daemon", "2026-12-18T00:00:00Z", "2026-12-18T01:00:00Z", bin_path=script, message_file=message),
                 "e1",
             )
-            self.assertEqual(conn.execute("SELECT thread_id FROM events").fetchone()[0], "thr-e1")
+            self.assertEqual(conn.execute("SELECT thread_id FROM events").fetchone()[0], "thr-" + send_id("e1"))
             rows = read_events(script, 5)
             self.assertEqual(rows, [{"message_id": "m1"}])
 
@@ -193,7 +193,7 @@ class DaemonTest(unittest.TestCase):
             code = main(["--db", str(db), "--once", "--no-migrate", "--omb", str(script), "--message-file", str(message), "--now", "2026-12-18T00:00:00Z", "--lease-until", "2026-12-18T01:00:00Z"])
             self.assertEqual(code, 0)
             check = connect(db)
-            self.assertEqual(check.execute("SELECT thread_id FROM events").fetchone()[0], "thr-e1")
+            self.assertEqual(check.execute("SELECT thread_id FROM events").fetchone()[0], "thr-" + send_id("e1"))
 
     def test_dead_lease_returns_to_queue_without_losing_the_row(self):
         conn = base()

@@ -1,3 +1,4 @@
+import json
 import unittest
 
 from orchestrator.bot_route import COUNCILS, council_model, council_models
@@ -63,9 +64,14 @@ class CouncilTurnTest(unittest.TestCase):
 
     def test_council_chat_returns_that_councils_chair_and_every_record(self):
         def complete(call, _env, _hands):
-            return f"{call['seat']}:{call['model']}:{call['stage']}"
+            if call["stage"] == "2":
+                return json.dumps({"objections": [], "ranking": ["X", "Y"]})
+            if call["stage"] == "4":
+                return json.dumps({"ruling": f"{call['seat']}:{call['model']}:{call['stage']}", "reasons": ["the drafts agree on the evidence"]})
+            return json.dumps({"claims": ["c"], "evidence": ["e"], "position": "ship it"})
 
-        status, body = chat_completion({"model": "council-design"}, env=FULL_ENV, complete=complete)
+        request = {"model": "council-design", "messages": [{"role": "user", "content": "What should we do?"}]}
+        status, body = chat_completion(request, env=FULL_ENV, complete=complete)
         self.assertEqual(status, 200)
         self.assertIn(chair_model("design"), body["choices"][0]["message"]["content"])
         self.assertEqual(len(body["council_calls"]), 8)

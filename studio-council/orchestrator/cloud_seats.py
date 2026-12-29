@@ -24,6 +24,8 @@ URL_ENV = {
 }
 
 HANDS_KEY_ENV = "OLLAMA_KEY_HANDS"
+SHARED_KEY_ENV = "OLLAMA_API_KEY"
+SHARED_KEY_SWITCH = "STUDIO_SHARED_OLLAMA_KEY"
 GROUNDING_MODEL = "qwen3-8b"
 DEFAULT_CHAT_URL = "https://ollama.com/v1/chat/completions"
 
@@ -51,8 +53,14 @@ def hands_model(council: str) -> str:
     raise ValueError("no hands model")
 
 
+def shared_key(env: dict[str, str]) -> str:
+    if env.get(SHARED_KEY_SWITCH, "").strip() != "1":
+        return ""
+    return env.get(SHARED_KEY_ENV, "").strip()
+
+
 def missing_model_keys(env: dict[str, str]) -> list[str]:
-    return [KEY_ENV[model] for model in MODELS if not env.get(KEY_ENV[model], "").strip()]
+    return [KEY_ENV[model] for model in MODELS if not key_for_model(model, env)]
 
 
 def key_for_model(model: str, env: dict[str, str], *, hands: bool = False) -> str:
@@ -60,7 +68,18 @@ def key_for_model(model: str, env: dict[str, str], *, hands: bool = False) -> st
         own = env.get(HANDS_KEY_ENV, "").strip()
         if own:
             return own
-    return env.get(KEY_ENV[model], "").strip()
+    return env.get(KEY_ENV[model], "").strip() or shared_key(env)
+
+
+def key_source(model: str, env: dict[str, str]) -> str:
+    if env.get(KEY_ENV[model], "").strip():
+        return KEY_ENV[model]
+    return SHARED_KEY_ENV if shared_key(env) else ""
+
+
+def secret_values(env: dict[str, str]) -> list[str]:
+    names = (*KEY_ENV.values(), HANDS_KEY_ENV, SHARED_KEY_ENV, "STUDIO_PROXY_KEY")
+    return [value for name in names if (value := env.get(name, "").strip())]
 
 
 def url_for_model(model: str, env: dict[str, str]) -> str:

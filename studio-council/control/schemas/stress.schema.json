@@ -1,0 +1,8 @@
+{
+  "type": "object",
+  "required": ["objections", "ranking"],
+  "properties": {
+    "objections": {"type": "array"},
+    "ranking": {"type": "array"}
+  }
+}

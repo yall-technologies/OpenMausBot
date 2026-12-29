@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""Mission Control on 127.0.0.1:8811."""
+
+import argparse
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from ui.mission_server import make_server
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="mission_control")
+    parser.add_argument("--db", type=Path, required=True)
+    parser.add_argument("--port", type=int, default=8811)
+    parser.add_argument("--no-migrate", action="store_true")
+    args = parser.parse_args(argv)
+    server = make_server(args.db, args.port, run_migrations=not args.no_migrate)
+    print(f"mission control on http://127.0.0.1:{server.server_address[1]}", flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
