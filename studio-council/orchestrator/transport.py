@@ -27,8 +27,9 @@ def send_id(event_id: str) -> str:
 
 
 class TransportError(RuntimeError):
-    def __init__(self, code: int, stderr: str):
+    def __init__(self, code: int, stderr: str, thread_id: str | None = None):
         self.code = code
+        self.thread_id = thread_id
         self.stderr = stderr[-4000:]
         super().__init__(f"omb exit {code}")
 
@@ -161,7 +162,11 @@ def _invoke(argv, timeout, runner, stop):
     except subprocess.TimeoutExpired as exc:
         raise TransportError(4, "timed out") from exc
     if completed.returncode != 0:
-        raise TransportError(completed.returncode, _reason(completed))
+        try:
+            thread_id = _thread_id(_result(completed.stdout))
+        except TransportError:
+            thread_id = None
+        raise TransportError(completed.returncode, _reason(completed), thread_id)
     return completed
 
 

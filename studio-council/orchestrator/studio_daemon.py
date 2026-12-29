@@ -130,7 +130,7 @@ def _fail_or_retry(conn, event: dict, exc: TransportError, now: str) -> None:
     if int(event["attempt"] or 0) + 1 < MAX_TRIES:
         requeue_event(conn, event["id"], exc.code)
         return
-    finish_event(conn, event["id"], "failed", None, exc.code, now)
+    finish_event(conn, event["id"], "failed", exc.thread_id, exc.code, now)
     record_dead_letter(conn, event["id"], exc.stderr or f"exit {exc.code}", exc.code, now)
 
 
